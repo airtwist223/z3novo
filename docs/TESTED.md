@@ -9,6 +9,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | [Ryzen 3 2200G](#ryzen-3-2200g) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1 | ✅ работает; разгон ядер до 3900 МГц |
 | [Ryzen 5 2400G](#ryzen-5-2400g) | Raven Ridge | T1.1 | ✅ работает, 2 × 16 ГБ до 3200 |
 | [Ryzen 5 2600](#ryzen-5-2600) | Pinnacle Ridge | T2.1, T2.2 | ✅ работает, деление слота x16 на четыре x4 |
+| [Ryzen 7 2700](#ryzen-7-2700) | Pinnacle Ridge | T2.2 | ✅ работает с видеокартами GT 710 и RTX 5050; ⚠️ меню тормозит в 4K |
 | [Ryzen 3 3200G](#ryzen-3-3200g) | Picasso | T1.1 | ✅ работает, память до 2933 |
 | [Ryzen 5 3400G](#ryzen-5-3400g) | Picasso | T1.1 | ✅ работает, сон и включения |
 | [Athlon PRO 300GE](#athlon-pro-300ge) | Picasso | T2.1, T2.2 | ✅ работает, на T2.2 вместе с видеокартой RX 6400 |
@@ -76,6 +77,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | **Память** | 1 × 8 ГБ Crucial 2400 |
 | ✅ **Работает** | деление слота x16 на x4+x4+x4+x4 через переходник: меню BIOS видит сразу видеокарту Radeon RX 6400 (x4), NVMe Micron (x4) и Intel Optane (x2) · запуск с видеокартой GeForce GT 1030 |
 | ⚠️ **Особенности** | на T2.1 при запуске Windows застывала картинка: видеокарта пропадала перед запуском системы (исправлено в T2.2; на этом процессоре после исправления ещё не проверяли) |
+
+## Ryzen 7 2700
+
+> Pinnacle Ridge · 8 ядер / 16 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Windows 11, Linux (тест-флешка) |
+| **Память** | 2 × 8 ГБ Kingston DDR4-3200, работают на 3200 |
+| ✅ **Работает** | видеокарты GeForce GT 710 и GeForce RTX 5050 (низкопрофильная): изображение с самого включения и в Windows · перезагрузки · сон (тест-флешка: 5 из 5) · USB · сеть · звук · SATA · M.2 · частота памяти вручную или XMP · Secure Boot · долгая проверка тест-флешкой без ошибок · проверка в системе (z3test) без замечаний |
+| ⚠️ **Особенности** | меню BIOS на мониторе 4K само выбирает 3840×2160 и сильно тормозит; в 1920×1080 (выбор разрешения в меню) работает нормально · звено к чипсету работает на 2,5 ГТ/с вместо 8: USB, SATA и сеть за чипсетом медленнее, чем могли бы · в корпусе штекеры HDMI и DisplayPort низкопрофильной RTX 5050 упирались в металл и не входили до конца — изображения не было (8 коротких сигналов) |
 
 ## Ryzen 3 3200G
 
@@ -214,6 +227,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | [Ryzen 3 2200G](#ryzen-3-2200g-1) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1 | ✅ works; core overclock up to 3900 MHz |
 | [Ryzen 5 2400G](#ryzen-5-2400g-1) | Raven Ridge | T1.1 | ✅ works, 2 × 16 GB up to 3200 |
 | [Ryzen 5 2600](#ryzen-5-2600-1) | Pinnacle Ridge | T2.1, T2.2 | ✅ works, the x16 slot split into four x4 |
+| [Ryzen 7 2700](#ryzen-7-2700-1) | Pinnacle Ridge | T2.2 | ✅ works with GT 710 and RTX 5050 cards; ⚠️ the menu is slow at 4K |
 | [Ryzen 3 3200G](#ryzen-3-3200g-1) | Picasso | T1.1 | ✅ works, memory up to 2933 |
 | [Ryzen 5 3400G](#ryzen-5-3400g-1) | Picasso | T1.1 | ✅ works, sleep and power-ons |
 | [Athlon PRO 300GE](#athlon-pro-300ge-1) | Picasso | T2.1, T2.2 | ✅ works, on T2.2 together with an RX 6400 card |
@@ -279,6 +293,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | **Memory** | 1 × 8 GB Crucial 2400 |
 | ✅ **Works** | the x16 slot split as x4+x4+x4+x4 through an adapter: the BIOS menu sees a Radeon RX 6400 card (x4), a Micron NVMe drive (x4) and an Intel Optane (x2) at the same time · starting with a GeForce GT 1030 card |
 | ⚠️ **Notes** | on T2.1 the picture froze while Windows started: the card dropped off before the system started (fixed in T2.2; not yet retested on this processor after the fix) |
+
+## Ryzen 7 2700
+
+> Pinnacle Ridge · 8 cores / 16 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Windows 11, Linux (test stick) |
+| **Memory** | 2 × 8 GB Kingston DDR4-3200, running at 3200 |
+| ✅ **Works** | GeForce GT 710 and GeForce RTX 5050 (low profile) cards: a picture from power-on and in Windows · restarts · sleep (test stick: 5 out of 5) · USB · network · sound · SATA · M.2 · a manual memory speed or XMP · Secure Boot · the test stick's long test without errors · the in-system test (z3test) with no notes |
+| ⚠️ **Notes** | on a 4K monitor the BIOS menu picks 3840×2160 by itself and is very slow; at 1920×1080 (the resolution list in the menu) it works normally · the link to the chipset runs at 2.5 GT/s instead of 8: USB, SATA and the network behind the chipset are slower than they could be · in the case the HDMI and DisplayPort plugs of the low-profile RTX 5050 hit the metal and did not go all the way in, so there was no picture (8 short beeps) |
 
 ## Ryzen 3 3200G
 
