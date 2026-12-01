@@ -131,6 +131,7 @@ Z3NOVO — это не «слегка переделанный Biostar». От �
 
 - [docs/FLASHING.md](docs/FLASHING.md) — установка, обновление, откат.
 - [docs/LIMITS.md](docs/LIMITS.md) — что плата может и чего не может.
+- [docs/HOW_TO_REPORT.md](docs/HOW_TO_REPORT.md) — как собрать отчёт, пошагово для новичков (F11, тест-флешка, скрипт).
 - [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md) — как собрать отчёт о проблеме.
 - Вопрос или отчёт о проблеме можно прислать и в Telegram-бот [@z3novo_bot](https://t.me/z3novo_bot).
 - Всё работает? Расскажите через форму **«Всё работает»** в разделе Issues — так собирается список проверенных сборок.
@@ -287,6 +288,7 @@ integrated graphics memory, DASH, Secure Boot and fans: [docs/LIMITS.md](docs/LI
 
 - [docs/FLASHING.md](docs/FLASHING.md) — installing, updating, going back.
 - [docs/LIMITS.md](docs/LIMITS.md) — what the board can and cannot do.
+- [docs/HOW_TO_REPORT.md](docs/HOW_TO_REPORT.md) — step-by-step report guide for beginners (F11, test stick, script; in Russian).
 - [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md) — how to collect a problem report.
 - Questions and problem reports can also go to the Telegram bot [@z3novo_bot](https://t.me/z3novo_bot).
 - Everything works? Tell us with the **"Works for me"** form under Issues — it builds the list of tested setups.
