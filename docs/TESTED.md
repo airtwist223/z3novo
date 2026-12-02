@@ -15,6 +15,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | [Athlon PRO 300GE](#athlon-pro-300ge) | Picasso | T2.1, T2.2 | ✅ работает, на T2.2 вместе с видеокартой RX 6400 |
 | [Ryzen 3 3100](#ryzen-3-3100) | Matisse | T1.1, T1.2, T2.1, T2.2 | ✅ работает с видеокартой GTX 470 на T2.2 |
 | [Ryzen 3 3300X](#ryzen-3-3300x) | Matisse | T2.1, T2.2 | ✅ работает с видеокартой RX 6400 на T2.2; ⚠️ слот x16 только PCIe 3.0 |
+| [Ryzen 5 3500](#ryzen-5-3500) | Matisse | T2.2 | ✅ работает с видеокартой RTX 3070 Laptop GPU на T2.2: сон, четыре планки памяти на 2667 |
 | [Ryzen 3 4300GE](#ryzen-3-4300ge) | Renoir | T1.1r | ✅ работает, память до 3200 |
 | [Ryzen 3 PRO 4350G](#ryzen-3-pro-4350g) | Renoir | T1.2, T2.0, T2.2 | ✅ работает: сон, четыре планки памяти, Resizable BAR, встроенная графика вместе с видеокартой; ⚠️ не работает PS/2 |
 | [Ryzen 5 4600G](#ryzen-5-4600g) | Renoir | T1.1, T1.2 | ✅ работает: перезагрузки, USB, четыре планки памяти на 3600 |
@@ -150,6 +151,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | ✅ **Работает** | на T2.2 с видеокартой Radeon RX 6400: изображение с самого включения (UEFI) и в системе · 15 стартов подряд дошли до системы или меню, сбоев нет · звук: система видит кодек Realtek и звук HDMI видеокарты · USB |
 | ⚠️ **Особенности** | на T2.1 видеокарта пропадала перед запуском системы и застывала заставка (исправлено в T2.2, подтверждено) · слот x16 работает на PCIe 3.0 (8 ГТ/с), PCIe 4.0 нет: так AMD ограничивает процессоры на платах этого класса (чипсет B350) · XMP нельзя выбрать: меню разрешает его только для одинаковых планок, а у этих разные названия, хотя обе — Kingston DDR4-3200 CL16 на 16 ГБ |
 
+## Ryzen 5 3500
+
+> Matisse · 6 ядер / 6 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Windows 11, Linux (тест-флешка) |
+| **Память** | 4 × 4 ГБ: три Micron 4ATF51264AZ-2G3H1R и одна A-DATA AM2P24HC4U1-B9QS (все DDR4-2400), вместе работают на 2667, выставлено вручную |
+| ✅ **Работает** | на T2.2 с видеокартой GeForce RTX 3070 Laptop GPU (настольная видеокарта на мобильном чипе): изображение с самого включения (UEFI) и в системе · включения и перезагрузки · сон: на тест-флешке 10 раз из 10, и в Windows · USB · сеть · накопитель M.2 NVMe · звук: система видит кодек Realtek и звук HDMI видеокарты · проверка памяти тест-флешкой (дважды по 15 минут) и 15 минут нагрузки на все ядра и память — ошибок нет |
+| ⚠️ **Особенности** | под долгой нагрузкой процессор нагревался до 94–95 °C, одну долгую проверку тест-флешка остановила на 95 °C; частота держалась около 3990 МГц, ошибок нет. Во всех заводских режимах вентилятора прошивка с 85 °C крутит вентилятор процессора на полную, так что, скорее всего, не хватает кулера или пора сменить термопасту · в меню видеокарта названа «NVIDIA 249D»: имён мобильных чипов NVIDIA меню пока не знает (исправлено для следующей версии) |
+
 ## Ryzen 3 4300GE
 
 > Renoir · 4 ядра / 8 потоков · встроенная Vega 5
@@ -233,6 +246,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | [Athlon PRO 300GE](#athlon-pro-300ge-1) | Picasso | T2.1, T2.2 | ✅ works, on T2.2 together with an RX 6400 card |
 | [Ryzen 3 3100](#ryzen-3-3100-1) | Matisse | T1.1, T1.2, T2.1, T2.2 | ✅ works with a GTX 470 card on T2.2 |
 | [Ryzen 3 3300X](#ryzen-3-3300x-1) | Matisse | T2.1, T2.2 | ✅ works with an RX 6400 card on T2.2; ⚠️ the x16 slot is PCIe 3.0 only |
+| [Ryzen 5 3500](#ryzen-5-3500-1) | Matisse | T2.2 | ✅ works with an RTX 3070 Laptop GPU card on T2.2: sleep, four memory sticks at 2667 |
 | [Ryzen 3 4300GE](#ryzen-3-4300ge-1) | Renoir | T1.1r | ✅ works, memory up to 3200 |
 | [Ryzen 3 PRO 4350G](#ryzen-3-pro-4350g-1) | Renoir | T1.2, T2.0, T2.2 | ✅ works: sleep, four memory sticks, Resizable BAR, built-in graphics together with a card; ⚠️ PS/2 does not work |
 | [Ryzen 5 4600G](#ryzen-5-4600g-1) | Renoir | T1.1, T1.2 | ✅ works: restarts, USB, four memory sticks at 3600 |
@@ -365,6 +379,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | **Memory** | 2 × 16 GB Kingston: HyperX Fury KHX3200C16D4/16GX and FURY Beast KF3200C16D4/16GX, running at 2400 |
 | ✅ **Works** | on T2.2 with a Radeon RX 6400 card: a picture from power-on (UEFI) and in the system · 15 starts in a row reached the system or the menu, no faults · sound: the system sees the Realtek codec and the card's HDMI sound · USB |
 | ⚠️ **Notes** | on T2.1 the card dropped off before the system started and the splash froze (fixed in T2.2, confirmed) · the x16 slot runs at PCIe 3.0 (8 GT/s), not 4.0: that is how AMD limits processors on boards of this class (B350 chipset) · XMP cannot be chosen: the menu allows it only for identical sticks, and these two have different names, though both are Kingston DDR4-3200 CL16 16 GB |
+
+## Ryzen 5 3500
+
+> Matisse · 6 cores / 6 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Windows 11, Linux (test stick) |
+| **Memory** | 4 × 4 GB: three Micron 4ATF51264AZ-2G3H1R and one A-DATA AM2P24HC4U1-B9QS (all DDR4-2400), together at 2667, set by hand |
+| ✅ **Works** | on T2.2 with a GeForce RTX 3070 Laptop GPU card (a desktop card built on the mobile chip): a picture from power-on (UEFI) and in the system · power-ons and restarts · sleep: 10 of 10 on the test stick, and in Windows · USB · network · an M.2 NVMe drive · sound: the system sees the Realtek codec and the card's HDMI sound · the test stick's memory check (twice for 15 minutes) and 15 minutes of load on all cores and the memory: no errors |
+| ⚠️ **Notes** | under long load the processor heated up to 94–95 °C, and the test stick stopped one long test at 95 °C; the clock held at about 3990 MHz, with no errors. In every factory fan mode the firmware runs the processor fan at full speed from 85 °C, so most likely the cooler is not enough or the thermal paste needs renewing · the menu shows the card as "NVIDIA 249D": it does not know the names of NVIDIA mobile chips yet (fixed for the next version) |
 
 ## Ryzen 3 4300GE
 
