@@ -1,8 +1,8 @@
 # Что плата может и чего не может / What the board can and cannot do
 
 Здесь то, что зависит от самой платы Lenovo M715s, а не от BIOS. Это не изменит ни Z3NOVO, ни любая другая прошивка.
-С раздела 6 — что из этого следует для разгона, датчиков, DASH, безопасной загрузки, вентиляторов, слота x16 и
-видеокарт.
+С раздела 6 — что из этого следует для разгона, датчиков, DASH, безопасной загрузки, вентиляторов, слота x16,
+видеокарт и PCIe 4.0.
 
 ## 1. Напряжение памяти всегда 1,2 В
 
@@ -241,13 +241,43 @@ Optimizer — что именно, зависит от процессора (т�
   видеокарте без него: тогда включите CSM сами.
 - Windows и Linux, установленные в режиме MBR, без CSM не загружаются.
 
+## 12. PCIe 4.0
+
+**На этой плате PCIe 4.0 не работает ни с каким процессором и ни с какой прошивкой.** Линии процессора (слот x16 и M.2)
+работают как PCIe 3.0 (8 ГТ/с) даже с Ryzen 3000 и 5000 и видеокартой или SSD с PCIe 4.0. У Ryzen 1000, 2000 и у
+процессоров со встроенной графикой (2000G–5000G, 4500, 5500) PCIe 4.0 нет и на других платах.
+
+**Кто ограничивает — AMD.** Скорость линий процессора выбирает не BIOS, а закрытая прошивка AMD внутри самого процессора
+(блоки SMU и DXIO, их запускает встроенный «процессор безопасности» PSP). Она подписана ключом AMD: изменить её нельзя,
+изменённую процессор не запустит. Эта прошивка сама смотрит, какой чипсет стоит на плате, и с чипсетами 300-й и 400-й
+серии (у M715s — B350) разрешает не больше PCIe 3.0. PCIe 4.0 AMD разрешает только с чипсетами X570 и B550. Решение
+принимается до того, как начинает работать код BIOS, а чипсет — микросхема, распаянная на плате.
+
+Так AMD решила в 2019 году: часть первых прошивок плат X470 и B450 для Ryzen 3000 включала PCIe 4.0, в AGESA 1.0.0.3 ABB его
+убрали, и с тех пор ни на одной плате с чипсетом 300-й или 400-й серии его нет. Объяснение AMD — эти платы не
+рассчитаны на сигнал PCIe 4.0.
+
+**Что проверено на этой плате** (с тестерами, Ryzen 5 3600 и Ryzen 7 5700X):
+- Заводской BIOS настоящей платы на B550 (Gigabyte B550M DS3H) прошит в M715s. На своей плате он даёт PCIe 4.0, здесь —
+  нет, ни с 5700X, ни с 3600. Прошивка та же, процессоры те же, отличается только чипсет.
+- Подписанные модули AMD из ранней прошивки X470, где PCIe 4.0 ещё был: с ними плата либо не запускается, либо
+  работает на PCIe 3.0.
+- Включение PCIe 4.0 из BIOS после запуска (запись в регистры порта и повторное согласование скорости): порт процессора
+  скорость 16 ГТ/с не принимает.
+- Сравнение прошивок B550 и X470 байт в байт: всё, что может влиять на скорость линий, у них одинаково.
+
+**Что это значит на практике.** PCIe 3.0 x16 — около 16 ГБ/с. Большинству видеокарт этого хватает, разница с PCIe 4.0
+обычно в пределах нескольких процентов. Заметнее она у карт всего на 4 или 8 линиях (например, Radeon RX 6400 и
+6500 XT — x4): на PCIe 3.0 у них вдвое меньше пропускная способность, и это видно в играх, которым не хватает
+видеопамяти. SSD с PCIe 4.0 работают со скоростью PCIe 3.0.
+
 ---
 
 # What the board can and cannot do
 
 These depend on the Lenovo M715s board itself, not on the BIOS. Neither Z3NOVO nor any other firmware can change them.
-From section 6 on: what follows from them for overclocking, sensors, DASH, Secure Boot, fans, the x16 slot and graphics
-cards.
+From section 6 on: what follows from them for overclocking, sensors, DASH, Secure Boot, fans, the x16 slot, graphics
+cards and PCIe 4.0.
 
 ## 1. The memory voltage is always 1.2 V
 
@@ -491,3 +521,34 @@ decides which splits there are:
 - The safety net does not fire when the processor's built-in graphics have a UEFI driver but the monitor is on an old
   card without one: turn CSM on yourself then.
 - Windows and Linux installed in MBR mode do not start without CSM.
+
+## 12. PCIe 4.0
+
+**PCIe 4.0 does not work on this board with any processor or any firmware.** The processor's lanes (the x16 slot and
+M.2) run as PCIe 3.0 (8 GT/s) even with a Ryzen 3000 or 5000 and a PCIe 4.0 graphics card or SSD. The Ryzen 1000, 2000
+and the processors with built-in graphics (2000G–5000G, 4500, 5500) have no PCIe 4.0 on other boards either.
+
+**AMD sets the limit.** The speed of the processor's lanes is chosen not by the BIOS but by AMD's closed firmware inside
+the processor itself (the SMU and DXIO blocks, started by its built-in security processor, the PSP). It is signed with
+AMD's key: it cannot be changed, and the processor will not run a changed copy. This firmware checks which chipset the
+board has, and with a 300- or 400-series chipset (the M715s has a B350) it allows PCIe 3.0 at most. AMD allows PCIe 4.0
+only with the X570 and B550 chipsets. The decision is made before any BIOS code runs, and the chipset is a chip soldered on the
+board.
+
+AMD decided this in 2019: some of the first X470 and B450 firmware for the Ryzen 3000 turned PCIe 4.0 on, AGESA 1.0.0.3 ABB took
+it out, and since then no board with a 300- or 400-series chipset has it. AMD's reason is that these boards were not
+designed for a PCIe 4.0 signal.
+
+**What was checked on this board** (with testers, Ryzen 5 3600 and Ryzen 7 5700X):
+- The factory BIOS of a real B550 board (Gigabyte B550M DS3H) flashed onto the M715s. On its own board it gives PCIe 4.0;
+  here it does not, with either the 5700X or the 3600. Same firmware, same processors; only the chipset differs.
+- AMD's signed modules from early X470 firmware that still had PCIe 4.0: with them the board either does not start or
+  runs at PCIe 3.0.
+- Turning PCIe 4.0 on from the BIOS after start (writing the port registers and retraining the link): the processor's
+  port does not accept 16 GT/s.
+- B550 and X470 firmware compared byte by byte: everything that could affect the lane speed is the same in both.
+
+**What it means in practice.** PCIe 3.0 x16 is about 16 GB/s. That is enough for most graphics cards; the difference from
+PCIe 4.0 is usually a few percent. It shows more on cards with only 4 or 8 lanes (for example the Radeon RX 6400 and
+6500 XT, x4): on PCIe 3.0 they get half the bandwidth, which shows in games that run out of video memory. PCIe 4.0 SSDs
+run at PCIe 3.0 speed.

@@ -70,7 +70,13 @@
   UEFI» и перезагрузки пункт показал «Только старые», со второго раза значение сохранилось. Ни прошивка, ни меню этот
   пункт сами не меняют, причина пока не найдена. Если у вас так — сразу сделайте отчёт F11 и пришлите его.
 - **PCIe 4.0 на Ryzen 3000 и 5000 без графики не включается:** слоты работают как PCIe 3.0 (8 ГТ/с), даже если видеокарта
-  или накопитель умеют 4.0. Так AMD ограничивает эти процессоры на платах этого класса; проверено на Ryzen 3 3300X.
+  или накопитель умеют 4.0. Это не ошибка прошивки: AMD запрещает PCIe 4.0 на платах с чипсетом B350, и обойти это
+  нельзя. Почему и что проверено — [ограничения, раздел 12](LIMITS.md#12-pcie-40).
+- **«Точное управление частотой» = «Вкл» на Ryzen 4000G: сон и синий экран** (одно сообщение: Ryzen 5 PRO 4650G,
+  T2.2). С «Вкл» компьютер не уходит в сон (экран гаснет, вентиляторы крутятся, компьютер не просыпается), а Windows
+  падает с синим экраном; с «Авто» всё работает. Оставьте «Авто» (Классика → Процессор → «Точное управление
+  частотой»). Вопреки описанию T2.0, с «Авто» драйвер amd-pstate в Linux на этом процессоре пока не запускается:
+  частотой управляет acpi-cpufreq, буст работает как обычно.
 - **Автор проверяет Z3NOVO только на своей плате AM4P2MS ревизии 1.1 с Ryzen 3 2200G.** Что тестеры проверили
   на других процессорах — в [списке проверенного](TESTED.md). Другие ревизии платы ещё никто не проверял.
 - **Не всякая память заводится на этой плате.** Одноранговый модуль 16 ГБ на чипах 16 Гбит (AMD R7 16G DDR4-2666, чипы
@@ -237,7 +243,13 @@
   the item showed Legacy only; the second time the value stayed. Neither the firmware nor the menu changes this item by
   itself, and the cause has not been found yet. If it happens to you, make an F11 report right away and send it.
 - **PCIe 4.0 does not turn on with the Ryzen 3000 and 5000 without graphics:** the slots run as PCIe 3.0 (8 GT/s) even
-  when the graphics card or drive supports 4.0. AMD limits these processors this way on boards of this class; checked on a Ryzen 3 3300X.
+  when the graphics card or drive supports 4.0. This is not a firmware bug: AMD forbids PCIe 4.0 on boards with a B350
+  chipset, and there is no way around it. Why, and what was checked: [limits, section 12](LIMITS.md#12-pcie-40-1).
+- **"Fine clock control" = "On" with the Ryzen 4000G: sleep and a blue screen** (one report: Ryzen 5 PRO 4650G,
+  T2.2). With "On" the computer does not go to sleep (the screen goes dark, the fans keep spinning, and it does not wake
+  up), and Windows crashes with a blue screen; with "Auto" everything works. Leave it at "Auto" (Classic → Processor →
+  "Fine clock control"). Contrary to the T2.0 notes, with "Auto" the Linux amd-pstate driver does not start on this
+  processor yet: acpi-cpufreq drives the clocks, and boost works as usual.
 - **The author tests Z3NOVO only on the author's own AM4P2MS revision 1.1 board with a Ryzen 3 2200G.** What
   testers have checked on other processors is in [the tested list](TESTED.md). Nobody has tried other board revisions
   yet.

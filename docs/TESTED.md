@@ -6,6 +6,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | Процессор | Поколение | Версии | Итог |
 |---|---|---|---|
 | [Ryzen 5 1500X](#ryzen-5-1500x) | Summit Ridge | T2.1, T2.2 | ✅ работает с видеокартой GT 710 на T2.2 |
+| [Ryzen 5 1600](#ryzen-5-1600) | Summit Ridge | T2.2 | ✅ работает с видеокартой RX 6400 на T2.2, Linux, четыре планки памяти |
 | [Ryzen 3 2200G](#ryzen-3-2200g) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1 | ✅ работает; разгон ядер до 3900 МГц |
 | [Ryzen 5 2400G](#ryzen-5-2400g) | Raven Ridge | T1.1 | ✅ работает, 2 × 16 ГБ до 3200 |
 | [Ryzen 5 2600](#ryzen-5-2600) | Pinnacle Ridge | T2.1, T2.2 | ✅ работает, деление слота x16 на четыре x4 |
@@ -20,6 +21,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | [Ryzen 3 PRO 4350G](#ryzen-3-pro-4350g) | Renoir | T1.2, T2.0, T2.2 | ✅ работает: сон, четыре планки памяти, Resizable BAR, встроенная графика вместе с видеокартой; ⚠️ не работает PS/2 |
 | [Ryzen 5 4600G](#ryzen-5-4600g) | Renoir | T1.1, T1.2 | ✅ работает: перезагрузки, USB, четыре планки памяти на 3600 |
 | [Ryzen 5 PRO 4650G](#ryzen-5-pro-4650g) | Renoir | T1.2, T2.0, T2.1, T2.2 | ✅ работает: Windows и Linux, сон, 2 × 16 ГБ на 3200, видеокарта вместе со встроенной графикой; ⚠️ в Linux частотой процессора управляет старый драйвер |
+| [Ryzen 5 5600](#ryzen-5-5600) | Vermeer | T2.2 | ✅ работает с видеокартой GTX 1050 Ti на T2.2: память на 3600, долгая нагрузка без сброса частоты; ⚠️ меню тормозит с видеокартой (исправлено для следующей версии) |
 | [Ryzen 5 5600G](#ryzen-5-5600g) | Cezanne | T1.1, T1.1r, T1.2, T2.0, T2.1, T2.2 | ✅ работает: сон, четыре планки памяти, видеокарта вместе со встроенной графикой, деление слота x16 |
 
 [English version](#what-has-been-tested)
@@ -35,6 +37,17 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | **Память** | 1 × 4 ГБ Micron 2400 |
 | ✅ **Работает** | на T2.2 видеокарта GeForce GT 710 в слоте x16 даёт изображение · тест-флешка на T2.1: 15 стартов подряд дошли до системы или меню, сбоев нет · звук (кодек Realtek) · USB, 16 портов из 16 |
 | ⚠️ **Особенности** | на T2.1 видеокарта пропадала перед запуском системы и застывала заставка (исправлено в T2.2, подтверждено) |
+
+## Ryzen 5 1600
+
+> Summit Ridge · 6 ядер / 12 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Linux (Fedora 45) |
+| **Память** | 4 × 8 ГБ Samsung M378A1K43CB2, вручную 2133 |
+| ✅ **Работает** | видеокарта Radeon RX 6400, изображение по HDMI на видеокарте · включение и перезагрузки · USB · сеть · SATA · частота памяти вручную · окно «Состояние» · 3 дня работы |
 
 ## Ryzen 3 2200G
 
@@ -218,6 +231,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | ✅ **Работает** | двое суток без зависаний и отвалов USB · Linux и Windows · переключение загрузочных дисков · сон и гибернация с T2.0 (в журнале запусков — удачные выходы из сна) · на T2.1: вентилятор после сна сам возвращается к кривой, корпусные вентиляторы (FAN2, AUX1, AUX2) идут по кривой, «Тихо» и «Минимум» у каждого вентилятора · на T2.2: видеокарта RX 560 и встроенная графика работают одновременно, сон 5 из 5, нагрузка на память и процессор без ошибок (тест-флешка), включение после пропадания света, сеть, звук, DisplayPort, SATA, M.2 (NVMe WD SN740), частота памяти вручную, вентиляторы FAN2 и FAN3 |
 | ⚠️ **Особенности** | на T1.2 с накопителем NVMe Western Digital в M.2 Windows зависала, с SATA — нет; в T2.0 тактовый сигнал слота M.2 сделан как в BIOS Lenovo, помогло ли — ещё не проверено · в Linux частотой процессора управляет старый драйвер (так и на T2.2), буст работает · иногда не сохранялись настройки (исправлено в T2.0) |
 
+## Ryzen 5 5600
+
+> Vermeer · 6 ядер / 12 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Windows 11, Linux |
+| **Память** | 2 × 4 ГБ Samsung M378A5244CB0-CTD (DDR4-2666), работают на 3600, выставлено вручную |
+| ✅ **Работает** | на T2.2 с видеокартой GeForce GTX 1050 Ti (низкопрофильная): изображение в меню и в Windows, слот x16 на PCIe 3.0 x16, драйвер NVIDIA · память на 3600: 15 минут проверки памяти, ошибок нет · в закрытом корпусе с блоком питания 210 Вт: 15 минут нагрузки на все ядра (84–85 °C, около 4170 МГц, частота не сбрасывалась), 15 минут нагрузки на видеокарту и 10 минут на процессор и видеокарту вместе — без перегрева и выключений |
+| ⚠️ **Особенности** | на T2.2 меню с этой видеокартой тормозит: прошивка не включала быстрый режим записи в видеопамять (исправлено для следующей версии, проверено на этой плате) · Windows без пакета драйверов чипсета AMD показывает два устройства без драйвера, ставятся из пакета |
+
 ## Ryzen 5 5600G
 
 > Cezanne · 6 ядер / 12 потоков · встроенная Vega 7
@@ -237,6 +262,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | Processor | Family | Versions | Result |
 |---|---|---|---|
 | [Ryzen 5 1500X](#ryzen-5-1500x-1) | Summit Ridge | T2.1, T2.2 | ✅ works with a GT 710 card on T2.2 |
+| [Ryzen 5 1600](#ryzen-5-1600-1) | Summit Ridge | T2.2 | ✅ works with an RX 6400 card on T2.2, Linux, four memory sticks |
 | [Ryzen 3 2200G](#ryzen-3-2200g-1) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1 | ✅ works; core overclock up to 3900 MHz |
 | [Ryzen 5 2400G](#ryzen-5-2400g-1) | Raven Ridge | T1.1 | ✅ works, 2 × 16 GB up to 3200 |
 | [Ryzen 5 2600](#ryzen-5-2600-1) | Pinnacle Ridge | T2.1, T2.2 | ✅ works, the x16 slot split into four x4 |
@@ -251,6 +277,7 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | [Ryzen 3 PRO 4350G](#ryzen-3-pro-4350g-1) | Renoir | T1.2, T2.0, T2.2 | ✅ works: sleep, four memory sticks, Resizable BAR, built-in graphics together with a card; ⚠️ PS/2 does not work |
 | [Ryzen 5 4600G](#ryzen-5-4600g-1) | Renoir | T1.1, T1.2 | ✅ works: restarts, USB, four memory sticks at 3600 |
 | [Ryzen 5 PRO 4650G](#ryzen-5-pro-4650g-1) | Renoir | T1.2, T2.0, T2.1, T2.2 | ✅ works: Windows and Linux, sleep, 2 × 16 GB at 3200, a card together with the built-in graphics; ⚠️ on Linux the older driver controls the processor clock |
+| [Ryzen 5 5600](#ryzen-5-5600-1) | Vermeer | T2.2 | ✅ works with a GTX 1050 Ti card on T2.2: memory at 3600, long load without clock drops; ⚠️ the menu is slow with the card (fixed for the next version) |
 | [Ryzen 5 5600G](#ryzen-5-5600g-1) | Cezanne | T1.1, T1.1r, T1.2, T2.0, T2.1, T2.2 | ✅ works: sleep, four memory sticks, a card together with the built-in graphics, x16 slot bifurcation |
 
 ## Ryzen 5 1500X
@@ -264,6 +291,17 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | **Memory** | 1 × 4 GB Micron 2400 |
 | ✅ **Works** | on T2.2 a GeForce GT 710 card in the x16 slot gives a picture · test stick on T2.1: 15 starts in a row reached the system or the menu, no faults · sound (Realtek codec) · USB, 16 ports out of 16 |
 | ⚠️ **Notes** | on T2.1 the card dropped off before the system started and the splash froze (fixed in T2.2, confirmed) |
+
+## Ryzen 5 1600
+
+> Summit Ridge · 6 cores / 12 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Linux (Fedora 45) |
+| **Memory** | 4 × 8 GB Samsung M378A1K43CB2, set by hand to 2133 |
+| ✅ **Works** | a Radeon RX 6400 card, picture over HDMI on the card · power-on and restarts · USB · network · SATA · manual memory speed · the Health window · 3 days of use |
 
 ## Ryzen 3 2200G
 
@@ -446,6 +484,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | **Memory** | 2 × 16 GB (Apacer + Crucial) at 3200 |
 | ✅ **Works** | two days without hangs or USB drop-outs · Linux and Windows · switching boot disks · sleep and hibernation from T2.0 (the boot log shows successful wakes from sleep) · on T2.1: the fan goes back to its curve by itself after sleep, the case fans (FAN2, AUX1, AUX2) follow their curve, Quiet and a minimum for each fan · on T2.2: an RX 560 card and the built-in graphics work at the same time, sleep 5 out of 5, memory and processor load without errors (test stick), power-on after a power cut, network, sound, DisplayPort, SATA, M.2 (a WD SN740 NVMe drive), a manual memory speed, fans on FAN2 and FAN3 |
 | ⚠️ **Notes** | on T1.2 Windows hung with a Western Digital NVMe drive in M.2, with SATA it did not; in T2.0 the M.2 slot clock works as in Lenovo's BIOS, whether that helps has not been tested yet · on Linux the older driver controls the processor clock (still so on T2.2), boost works · settings were sometimes not saved (fixed in T2.0) |
+
+## Ryzen 5 5600
+
+> Vermeer · 6 cores / 12 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Windows 11, Linux |
+| **Memory** | 2 × 4 GB Samsung M378A5244CB0-CTD (DDR4-2666), running at 3600, set by hand |
+| ✅ **Works** | on T2.2 with a GeForce GTX 1050 Ti card (low profile): a picture in the menu and in Windows, the x16 slot at PCIe 3.0 x16, the NVIDIA driver · memory at 3600: a 15-minute memory check, no errors · in a closed case with a 210 W power supply: 15 minutes of load on all cores (84–85 °C, about 4170 MHz, the clock never dropped), 15 minutes of load on the card and 10 minutes on the processor and the card together, with no overheating and no shutdowns |
+| ⚠️ **Notes** | on T2.2 the menu is slow with this card: the firmware did not turn on the fast write mode for video memory (fixed for the next version, checked on this board) · without AMD's chipset driver package Windows shows two devices with no driver; they install from the package |
 
 ## Ryzen 5 5600G
 
