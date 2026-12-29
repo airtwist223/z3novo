@@ -28,15 +28,21 @@
 | «Игровые» с XMP на 1,2 В (обычно 2666, бывает 2933–3200) | любой | XMP |
 | «Игровые» с XMP на 1,35 В (почти все 3000 и выше) | любой | вручную на ступень-две ниже профиля, задержки «Авто» |
 
-- «Вручную» — в меню «Режим памяти» → «Вручную» и нужная частота; задержки оставить «Авто». Верхний предел в меню:
-  DDR4-3200 для Ryzen 1000, 2000, 2000G и 3000G, DDR4-3600 для Ryzen 3000, 4000G, 5000 и 5000G. Основные задержки
-  тоже можно задать вручную. При сохранении меню предупредит и попросит отметить «Я понимаю риск».
+- «Вручную» — в меню «Режим памяти» → «Вручную» и нужная частота; задержки оставить «Авто». Верхний предел в меню
+  с T2.3: DDR4-4400 для Ryzen 3000, 4000G, 5000 и 5000G, DDR4-4200 для Ryzen 2000, DDR4-4000 для Ryzen 1000, 2000G, 3000G и
+  Athlon (в T2.2 было 3600 и 3200). Основные задержки тоже можно задать вручную. При сохранении меню предупредит и
+  попросит отметить «Я понимаю риск».
+- **Предел меню — не обещание.** Памяти здесь всегда достаётся 1,2 В, поэтому выше 3600 (а на Ryzen 1000, 2000, 2000G и 3000G
+  — выше 3200) заводятся немногие планки. На этой плате частоты выше 3600 ещё никто не проверял.
+- **Выше 3600 на Ryzen 3000, 4000G, 5000 и 5000G** поставьте «Частоту Infinity Fabric» вручную на половину скорости памяти
+  (3800 → 1900), иначе контроллер перейдёт в режим 2:1 и память станет медленнее. Выше 4000 так уже не выйдет: Infinity
+  Fabric в меню — до 2000 МГц, и память всегда работает в режиме 2:1.
 - У «игровых» планок обычная частота без XMP — часто 2133 или 2400. В режиме «Авто» они на ней и работают.
 - XMP можно выбрать, только если все планки одинаковые и у них есть профиль. Если профилю нужно больше 1,2 В,
   меню предупредит.
 - После замены планок сначала один раз включите компьютер с «Авто», и только потом выбирайте XMP или ручную частоту.
 - Если с новой частотой память не заработала, компьютер после трёх неудачных попыток запустится сам на безопасных
-  настройках и покажет надпись «Memory OC fail». Так он и будет работать на обычной скорости, пока вы не откроете
+  настройках и покажет надпись «Memory OC fail» (с T2.2 — жёлтую строку «Разгон памяти не прошёл» под логотипом). Так он и будет работать на обычной скорости, пока вы не откроете
   меню (Del): оно само предложит вернуть «Авто» и объяснит, что случилось. Если компьютер завис и ничего не пишет,
   поможет только сброс настроек BIOS перемычкой или батарейкой (сбросятся все настройки).
 - Четыре планки в «Авто» работают медленнее, чем две: обычно DDR4-1866–2133. Вручную часто можно больше: на Ryzen 7 2700
@@ -51,6 +57,14 @@
 - На Ryzen 3000 без G, 4000G, 5000 и 5000G в Классика → Память есть ещё «Контроллер памяти 1:1» и «Частота Infinity
   Fabric» (с T2.0). Они открываются только при своей скорости памяти, а когда память возвращается на «Авто», тоже
   возвращаются на «Авто».
+- **«Питание контроллера памяти»** (Классика → Память) с T2.3 — «Авто» или от 0,900 до 1,544 В, только вместе со своей
+  скоростью памяти. Выше 1,15 В постоянно держать не стоит: контроллер сильнее греется и со временем изнашивается.
+- **Память SO-DIMM в переходнике** с T2.3 работает по таблицам обычного образа, в том числе на Ryzen 1000, 2000, 2000G, 3000G и
+  Athlon; отдельный файл не нужен. Обычную планку и SO-DIMM в один канал не ставьте. На плате это ещё не проверено.
+- **ECC (исправление ошибок)** с T2.3 есть в меню: Классика → Память → «Исправление ошибок (ECC)». Нужны небуферизованные планки
+  с ECC (UDIMM) и процессор, который его умеет: Ryzen PRO со встроенной графикой (например, 4650G) или Ryzen без графики.
+  Разведены ли линии ECC к слотам на этой плате, **ещё никто не проверил**: пока не считайте, что ECC работает. Что вышло на деле,
+  покажет отчёт F11 (строки «канал A» и «канал B»).
 
 ## 3. Питание процессора и охлаждение
 
@@ -67,25 +81,31 @@ Lenovo выпускала эту плату под процессоры с TDP �
 - **Процессоры до 65 Вт** (2200G, 2700, 3600, 5600, 5600G, 5700G и подобные) — работают без оговорок.
 - **Процессоры на 95–105 Вт** (2700X, 3800X, 5800X, 5900X и подобные) с T2.0 по умолчанию работают в классе 65 Вт:
   прошивка ограничивает их до 88 Вт, 60 А и 90 А — на это рассчитана плата. Полную мощность можно включить: Классика →
-  Процессор → «Свои пределы мощности (PBO)» (только вместе с «Защитой от неудачного разгона»). Это на ваш страх и риск:
+  Процессор → «Полная мощность 95–105 Вт» (в T2.2 — «Свои пределы мощности (PBO)»), только вместе с «Защитой от неудачного
+  разгона». Это на ваш страх и риск:
   главный предел тут — схема питания на плате, без радиаторов и без датчика температуры; кулер и блок питания можно
   поменять, а её — только лучше охлаждать. Если включаете: мощный блок питания, радиаторы на транзисторы схемы питания,
   обдув платы вокруг сокета и предел температуры (например 75–80°). На Ryzen 1000 прошивка ограничивает только мощность
   (88 Вт), токи — нет. На этой плате такие процессоры не проверены.
-- **«Свои пределы мощности (PBO)»** (тот же пункт, для всех Ryzen): свои PPT/TDC/EDC, множитель PBO и прибавка буста до
-  +200 МГц (где их поддерживает прошивка AMD). При сохранении — предупреждение и галочка «Я понимаю риск». Три неудачных
-  запуска подряд возвращают заводские значения и выключают пункт.
+- **Свои пределы мощности (PBO)** — для всех Ryzen, где их поддерживает прошивка AMD: PPT (от 15 до 150 Вт), TDC и EDC,
+  множитель PBO и прибавка буста до +200 МГц (с T2.3 — и на Ryzen 4000G и 5000G). С T2.3 отдельного переключателя нет: пункты
+  открываются вместе с «Защитой от неудачного разгона», а PBO меню само ставит «Вручную» (раньше без этого свои числа
+  сохранялись, но не действовали). При сохранении — предупреждение и галочка «Я понимаю риск». Три неудачных запуска подряд
+  возвращают заводские значения. Пока «Полная мощность 95–105 Вт» выключена, на процессорах 95–105 Вт пределы выше 88 Вт, 60 А и
+  90 А не действуют. Прибавку буста на Ryzen 4000G и 5000G на плате ещё не проверяли.
 - **Предел температуры:** у Ryzen 3000 и 5000 без графики — Классика → Процессор → «Предел температуры» (Авто, 85°, 80°,
   75°); у Ryzen 2000G/3000G — пара пунктов AMD CBS. У Ryzen 1000/2000 без графики и 4000G/5000G его пока нет.
 - **Режим мощности** (Классика → Процессор): для Ryzen 2200G, 2400G, 3200G и 3400G — «Эко» (35 Вт — тише и холоднее),
   «Обычный» и «Повышенный» (до 88 Вт); на 2200G и 3200G «Повышенный» почти ничего не даёт: этим процессорам столько
-  обычно не нужно. С T2.0 и для 65-ваттных Ryzen 4000G и 5000G — «Эко» (до 60 Вт) и «Обычный». У моделей GE (35 Вт) и
-  на других процессорах пункт закрыт и объясняет почему.
-- **Модели GE (35 Вт): класс 65 Вт.** Под долгой нагрузкой процессор держит 35 Вт, и «Свои пределы мощности (PBO)» этого не
-  меняют. На Ryzen 3 4300GE (T2.2) проверено другое: Другое → AMD CBS → NBIO → SMU Common Options → «System Configuration
-  AM4» → 65 Вт (Consumer). Пределы становятся 88 Вт, 60 А и 90 А. Прибавка небольшая: на всех ядрах 3,92 ГГц вместо 3,83
-  (около 2 % в Cinebench R23), мощность около 42 Вт, 69 °C. AMD предупреждает, что с неподходящим классом компьютер может не
-  запуститься; тогда сбросьте настройки BIOS батарейкой.
+  обычно не нужно. С T2.0 и для 65-ваттных Ryzen 4000G и 5000G — «Эко» (до 60 Вт) и «Обычный». С T2.3 — и для Ryzen 3000 и
+  5000 без графики: «Эко» (до 61 Вт, 45 А и 65 А) и «Обычный» (на плате ещё не проверено), и для моделей GE серий 4000 и 5000
+  (следующий пункт). У 2200GE, 2400GE, 3200GE, 3400GE, Athlon и Ryzen 1000/2000 без графики пункт закрыт и объясняет почему.
+- **Модели GE серий 4000 и 5000 (35 Вт): 35, 45 или 65 Вт.** Под долгой нагрузкой такой процессор держит 35 Вт, и свои
+  пределы PBO этого не меняют. С T2.3 предел выбирается прямо в «Режиме мощности»: 35, 45 или 65 Вт; для 45 и 65 нужна
+  включённая «Защита от неудачного разгона». На 65 Вт пределы становятся 88 Вт, 60 А и 90 А. На плате проверено только 65 Вт на
+  Ryzen 3 4300GE, и ещё на T2.2 (та же настройка, но через меню AMD CBS). Прибавка там небольшая: на всех ядрах 3,92 ГГц вместо
+  3,83 (около 2 % в Cinebench R23), мощность около 42 Вт, 69 °C; на 6 и 8 ядрах должна быть больше. AMD предупреждает, что с
+  неподходящим значением компьютер может не запуститься; тогда после трёх неудачных запусков подряд 35 Вт вернутся сами.
 - **Пределы тока** с T2.0 — этой платы, а не платы-донора: прошивка сообщает процессору числа Lenovo для M715s. На
   Ryzen 2000G и 3000G ток встроенной графики и контроллера памяти ограничен 40 А, как у Lenovo.
 - Программы в Windows и Linux, которые сами меняют пределы процессора (Ryzen Master и подобные), работают мимо прошивки.
@@ -113,38 +133,48 @@ Lenovo выпускала эту плату под процессоры с TDP �
 - Процессоры A-серии (A6, A8, A10, A12, Athlon X4 9xx) с этой прошивкой не работают.
 - Процессорам без встроенной графики нужна видеокарта. Без неё изображения нет (8 коротких сигналов при включении —
   обычное «нет изображения»); с T2.0 плата в этом случае хотя бы не перезагружается по кругу. До T2.2 видеокарта на них
-  пропадала перед запуском системы и на мониторе застывала заставка — обновитесь на T2.2.
+  пропадала перед запуском системы и на мониторе застывала заставка — обновитесь на T2.3.
 
 ## 6. Разгон процессора
 
 С версии T2.0 можно задать свою частоту и напряжение ядер, своё напряжение и частоту встроенной графики и Curve
 Optimizer — что именно, зависит от процессора (таблица ниже). Всё это — Классика → Процессор.
 
+**С T2.3 меню больше не ставит своих запретов, а предупреждает.** Верхние числа в таблице — это то, что вообще можно
+записать в процессор, а не то, что он выдержит. Всё выше заводских значений — на ваш страх и риск: питание процессора на плате
+рассчитано на 65 Вт, без радиаторов и датчика температуры, а высокое напряжение со временем изнашивает процессор.
+
 **Сначала включите «Защиту от неудачного разгона»:** без неё эти строки закрыты. Защита включается сразу, а работает со
 следующего запуска — меню само предложит перезагрузиться; потом снова нажмите Del и задайте разгон. Если после разгона
 компьютер 3 раза подряд не дойдёт до загрузки системы, прошивка сама вернёт заводские значения разгона процессора и
-графики (а также Curve Optimizer и «Своих пределов мощности»); другие настройки она не трогает. Каждый такой запуск
+графики (а также Curve Optimizer, свои пределы мощности и режим мощности моделей GE); другие настройки она не трогает. Каждый такой запуск
 плата сама перезапускает через минуту, весь откат занимает около 4 минут. На плате автора откат проверен на ранней
 пробной сборке T2; в нынешнем виде (с Curve Optimizer и более ранним запуском) — ещё нет.
+
+Переключатель защиты записывается сразу при нажатии: в списке изменений и при выходе его нет, сохранять его отдельно не нужно
+([подробнее](KNOWN_ISSUES.md#открытые)).
 
 **Чего защита не ловит.** Если система запускается, но падает или зависает под нагрузкой (например, в играх) или в
 простое, откат не сработает. Тогда нажмите Del при включении и верните «Авто». Откат возвращает заводские значения, а не
 последние удачные: удачный разгон после отката придётся задать заново.
 
 **Напряжение ядер** задаётся как постоянное, а не как смещение: схема питания процессора на плате смещений не умеет.
-С заданной частотой буст выключается: ядра работают на ней.
+С заданной частотой буст выключается: ядра работают на ней. На Ryzen 3000, 4000G, 5000 и 5000G своя частота может снять и
+собственные пределы мощности процессора — следите за температурой.
 
 | Процессоры | Частота и напряжение ядер | Встроенная графика | Curve Optimizer |
 |---|---|---|---|
-| Ryzen 2000G (2200G, 2400G, их GE и PRO) | до 4000 МГц, до 1,40 В | 800–1600 МГц, 1,10–1,20 В | — |
-| Ryzen 3000G (3200G, 3400G, их GE и PRO), Athlon 3000G | до 4200 МГц, до 1,40 В | 800–1600 МГц, 1,10–1,20 В | — |
-| Athlon 200GE, 220GE, 240GE, 300GE, 320GE, 3050GE, 3150G | закрыто (множитель заблокирован AMD) | 800–1600 МГц, 1,10–1,20 В | — |
-| Ryzen 4000G (4300G, 4600G, 4650G и подобные) | 3000–4200 МГц, до 1,20 В | от заводской частоты модели до 2400 МГц, 1,10–1,25 В | — |
-| Ryzen 5000G (5600G, 5700G и подобные) | закрыто | от заводской частоты модели до 2400 МГц, 1,10–1,25 В | все ядра, −1…−30 |
-| Ryzen 5000 без графики | закрыто | — | все ядра, −1…−30 |
-| Ryzen 1000, 2000 и 3000 без графики | закрыто | — | — |
+| Ryzen 2000G и 3000G (2200G, 2400G, 3200G, 3400G, их GE и PRO), Athlon 3000G | до 6375 МГц, до 1,55 В | 800–3000 МГц, 1,10–1,55 В | — |
+| Athlon 200GE, 220GE, 240GE, 300GE, 320GE, 3050GE, 3150G | закрыто (множитель заблокирован AMD) | 800–3000 МГц, 1,10–1,55 В | — |
+| Ryzen 4000G (4300G, 4600G, 4650G и подобные) | 3000–6375 МГц, 1,00–1,55 В | 1000–3000 МГц, 1,10–1,55 В | — |
+| Ryzen 5000G (5600G, 5700G и подобные) | 3000–6375 МГц, 1,00–1,55 В | 1000–3000 МГц, 1,10–1,55 В | все ядра или каждое отдельно, от −30 до +30; графика — тоже |
+| Ryzen 5000 без графики, кроме X3D | 3000–6375 МГц, 1,00–1,55 В | — | все ядра или каждое отдельно, от −30 до +30 |
+| Ryzen 5000 X3D (5700X3D, 5800X3D и другие) | закрыто (множитель заблокирован AMD) | — | только если его даёт AMD |
+| Ryzen 1000, 2000 и 3000 без графики | до 6375 МГц, до 1,55 В | — | — |
 
-- Это пределы меню, а не обещание: каждый экземпляр процессора свой. Нижний предел частоты у каждой модели свой, меню
+- Это пределы меню T2.3, а не обещание: каждый экземпляр процессора свой, и до верхних чисел не дойдёт ни один. Меню T2.2
+  не пускало выше 1,40 В и 4000–4200 МГц (на Ryzen 4000G — 1,20 В и 4200 МГц), а на Ryzen 1000, 2000, 3000, 5000 и 5000G своя
+  частота ядер была закрыта. Нижний предел частоты у каждой модели свой, меню
   само показывает пределы для вашего процессора. На плате автора Ryzen 3 2200G стабильно работал на 3900 МГц при
   1,375 В (10 минут под нагрузкой без ошибок), а на 4000 МГц зависал при любом напряжении.
 - **Разгон встроенной графики** делает её частоту постоянной, и драйвер об этом не знает. На Ryzen 3 2200G автора частота
@@ -152,17 +182,20 @@ Optimizer — что именно, зависит от процессора (т�
   на такой частоте не тянет. В Linux драйвер amdgpu после такого разгона перестаёт договариваться с процессором (ошибки
   «Failed to send Message»); не включайте в Linux ручные режимы частот amdgpu. Поднимайте частоту по шагу и проверяйте
   под нагрузкой; если зависает — Del при включении и «Авто». То же предупреждение — в подсказке у этих пунктов в меню.
-- Встроенная графика Ryzen 2000G/3000G и контроллер памяти питаются от одной линии. Прошивка держит её ток в пределе
-  Lenovo для этой платы, 40 А, поэтому напряжение графики — от 1,10 до 1,20 В.
-- **Curve Optimizer** (Ryzen 5000) — снижение напряжения всех ядер на 1–30 ступеней, только общий для всех ядер и только в
-  минус; буст и пределы мощности остаются заводскими. Есть, только если сама AMD даёт его этому процессору. Слишком
-  большой Curve Optimizer обычно даёт сбои уже в системе — в простое и при лёгкой работе; их защита не ловит: Del при
-  включении и ближе к нулю.
-- **Почему закрыто.** У Ryzen 5000 своя частота выключила бы буст и при допустимом на плате напряжении была бы медленнее
-  заводской — поэтому у них Curve Optimizer. У Athlon, кроме 3000G, множитель заблокирован в самом процессоре. Ryzen без
-  графики работают только с видеокартой, а штатный блок питания — 180–210 Вт, и схема питания рассчитана на 65 Вт.
-- Свою частоту и напряжение на этой плате проверяли только на Ryzen 3 2200G; разгон Ryzen 4000G, 5000G и Athlon ещё никто не
-  проверял. Curve Optimizer −30 работает у тестера с Ryzen 5 PRO 5655G (T2.2), −20 — на Ryzen 7 5700X (там его задали
+- Встроенная графика и контроллер памяти питаются от одной линии. На Ryzen 2000G/3000G прошивка держит её ток в пределе Lenovo
+  для этой платы, 40 А. Первый шаг напряжения — 1,20 В; выше 1,15 В постоянно держать не стоит: контроллер памяти сильнее греется
+  и со временем изнашивается.
+- **Curve Optimizer** (Ryzen 5000) сдвигает напряжение на 1–30 ступеней: в минус — холоднее, в плюс — стабильнее, но горячее.
+  С T2.3 его можно задать общим для всех ядер или каждому ядру отдельно, а на Ryzen 5000G — ещё и графике; раньше был только
+  общий и только в минус. Буст и пределы мощности остаются заводскими. Есть, только если сама AMD даёт его этому процессору.
+  Слишком большой минус обычно даёт сбои уже в системе — в простое и при лёгкой работе; их защита не ловит: Del при включении и
+  ближе к нулю.
+- **На Ryzen 5000 обычно выгоднее Curve Optimizer, а не своя частота:** буст поднимает одно-два ядра выше любой постоянной
+  частоты, а своя частота его выключает.
+- **Почему закрыто.** У Athlon, кроме 3000G, и у моделей X3D множитель заблокирован самой AMD.
+- **Перед разгоном Ryzen без графики** вспомните про блок питания: штатный — 180–210 Вт на весь компьютер вместе с видеокартой.
+- Свою частоту и напряжение на этой плате проверяли только на Ryzen 3 2200G (T2.0); на остальных процессорах её ещё никто не
+  проверял, как и Curve Optimizer в плюс, по ядрам и для графики. Curve Optimizer −30 работает у тестера с Ryzen 5 PRO 5655G (T2.2), −20 — на Ryzen 7 5700X (там его задали
   программой Ryzen Master). Это их процессоры: ваш может столько не выдержать.
 
 ## 7. Датчики напряжения
@@ -243,10 +276,11 @@ Optimizer — что именно, зависит от процессора (т�
 - Изображение при включении выводит UEFI-драйвер видеокарты. Это нужно для Resizable BAR, памяти встроенной графики
   больше 2 ГБ и встроенной графики рядом с видеокартой.
 - **Страховка.** Если CSM выключен, ни одна видеокарта не дала изображения через UEFI, а видеокарта в слоте есть, прошивка
-  сама включает CSM со старым режимом видео и один раз перезапускает компьютер; меню потом объясняет, что случилось. Если
-  вы снова выключите CSM и сохраните, при следующем запуске страховка сработает снова. Две подряд — никогда.
+  сама включает CSM со старым режимом видео и один раз перезапускает компьютер; меню потом объясняет, что случилось. С T2.3,
+  если был включён Resizable BAR, прошивка сначала выключает его. Если вы снова выключите CSM и сохраните, при следующем запуске страховка сработает снова. Две подряд — никогда.
 - Страховка не срабатывает, если у встроенной графики процессора UEFI-драйвер есть, а монитор подключён к старой
-  видеокарте без него: тогда включите CSM сами.
+  видеокарте без него: тогда включите CSM сами. С T2.3 меню при открытии само говорит об этом и предлагает включить CSM одной
+  кнопкой.
 - Windows и Linux, установленные в режиме MBR, без CSM не загружаются.
 
 ## 12. PCIe 4.0
@@ -310,15 +344,21 @@ What this means in practice:
 | "Gaming" with XMP at 1.2 V (usually 2666, sometimes 2933–3200) | any | XMP |
 | "Gaming" with XMP at 1.35 V (nearly all 3000 and up) | any | by hand, one or two steps below the profile, timings on Auto |
 
-- "By hand" means: in the menu, Memory mode → Manual and the speed you want; leave the timings on Auto. The menu goes
-  up to DDR4-3200 for Ryzen 1000, 2000, 2000G and 3000G and DDR4-3600 for Ryzen 3000, 4000G, 5000 and 5000G. The main
-  timings can be set by hand too. When you save, the menu warns you and asks you to tick "I understand the risk".
+- "By hand" means: in the menu, Memory mode → Manual and the speed you want; leave the timings on Auto. From T2.3 the
+  menu goes up to DDR4-4400 for Ryzen 3000, 4000G, 5000 and 5000G, DDR4-4200 for Ryzen 2000 and DDR4-4000 for Ryzen 1000,
+  2000G, 3000G and Athlon (up to T2.2 it was 3600 and 3200). The main timings can be set by hand too. When you save, the menu
+  warns you and asks you to tick "I understand the risk".
+- **The menu's limit is not a promise.** The memory always gets 1.2 V here, so few sticks start above 3600 (above 3200 on the
+  Ryzen 1000, 2000, 2000G and 3000G). Nobody has tested speeds above 3600 on this board yet.
+- **Above 3600 on the Ryzen 3000, 4000G, 5000 and 5000G** set "Infinity Fabric clock" by hand to half the memory speed (3800 →
+  1900), or the controller goes into 2:1 mode and the memory gets slower. Above 4000 this no longer works: the menu's Infinity
+  Fabric goes up to 2000 MHz, and the memory always runs in 2:1 mode.
 - Without XMP, "gaming" sticks often run at an ordinary 2133 or 2400, and that is what they do on Auto.
 - XMP can be chosen only when all sticks are identical and have a profile. If the profile needs more than 1.2 V, the menu
   warns you.
 - After changing sticks, start the computer once on Auto before choosing XMP or a manual speed.
 - If memory does not work at the new speed, after three failed attempts the computer starts by itself on safe settings
-  and shows "Memory OC fail". It keeps running at the normal speed until you open the menu (Del), which then offers Auto
+  and shows "Memory OC fail" (from T2.2 a yellow line under the logo says the memory overclock failed). It keeps running at the normal speed until you open the menu (Del), which then offers Auto
   by itself and explains what happened. If the computer hangs with nothing on screen, only resetting the BIOS
   settings with the jumper or the battery helps (it resets all settings).
 - On Auto four sticks run slower than two, usually DDR4-1866–2133. By hand you can often get more: on a Ryzen 7 2700 four
@@ -333,6 +373,15 @@ What this means in practice:
 - On the Ryzen 3000 without G, 4000G, 5000 and 5000G, Classic → Memory also has "Memory controller 1:1" and "Infinity
   Fabric clock" (from T2.0). They open only with a memory speed of your own, and when the memory goes back to Auto, they
   go back to Auto too.
+- **"Memory controller voltage"** (Classic → Memory) from T2.3 is Auto or 0.900 to 1.544 V, only together with a memory speed of
+  your own. Do not keep it above 1.15 V all the time: the controller runs hotter and wears out over time.
+- **SO-DIMM memory in an adapter** from T2.3 uses the tables of the ordinary image, on the Ryzen 1000, 2000, 2000G, 3000G and
+  Athlon too; no separate file is needed. Do not put an ordinary stick and a SO-DIMM into the same channel. Not tested on the
+  board yet.
+- **ECC (error correction)** is in the menu from T2.3: Classic → Memory → "Error correction (ECC)". It needs unbuffered sticks with
+  ECC (UDIMM) and a processor that has it: a Ryzen PRO with built-in graphics (such as the 4650G) or a Ryzen without graphics.
+  Whether this board wires the ECC lines to the slots **nobody has checked yet**: do not count on ECC working for now. What came
+  of it, the F11 report shows (the lines «канал A» and «канал B», "channel A" and "channel B").
 
 ## 3. Processor power and cooling
 
@@ -349,27 +398,33 @@ What follows from that:
 - **Processors up to 65 W** (2200G, 2700, 3600, 5600, 5600G, 5700G and the like) work without caveats.
 - **95–105 W processors** (2700X, 3800X, 5800X, 5900X and the like) run in the 65 W class by default from T2.0: the
   firmware limits them to 88 W, 60 A and 90 A, which the board is built for. Full power can be turned on: Classic →
-  Processor → "Own power limits (PBO)" (only together with "Failed overclock protection"). It is at your own risk: the
+  Processor → "Full power, 95–105 W" (up to T2.2 "Own power limits (PBO)"), only together with "Failed overclock protection". It is at your own risk: the
   main limit here is the board's power circuit, with no heatsinks and no temperature sensor; the cooler and the power
   supply can be replaced, the circuit can only be cooled better. If you turn it on: a strong power supply, heatsinks on
   the power circuit's transistors, airflow over the board around the socket and a temperature limit (for example
   75–80°). On the Ryzen 1000 the firmware limits only the power (88 W), not the currents. Such processors have not been
   tested on this board.
-- **"Own power limits (PBO)"** (the same item, every Ryzen): your own PPT/TDC/EDC, the PBO scalar and a boost override up
-  to +200 MHz (where AMD's firmware supports them). Saving warns and asks you to tick "I understand the risk". Three
-  failed starts in a row put the factory values back and turn the item off.
+- **Your own power limits (PBO)**, on every Ryzen where AMD's firmware supports them: PPT (15 to 150 W), TDC and EDC, the PBO
+  scalar and a boost override up to +200 MHz (from T2.3 on the Ryzen 4000G and 5000G too). From T2.3 there is no separate switch:
+  the items open together with "Failed overclock protection", and the menu sets PBO to Manual by itself (before, without that,
+  your numbers were saved but did nothing). Saving warns and asks you to tick "I understand the risk". Three failed starts in a
+  row put the factory values back. While "Full power, 95–105 W" is off, limits above 88 W, 60 A and 90 A do nothing on 95–105 W
+  processors. The boost override on the Ryzen 4000G and 5000G has not been tested on the board yet.
 - **Temperature limit:** on the Ryzen 3000 and 5000 without graphics, Classic → Processor → "Temperature limit" (Auto, 85°,
   80°, 75°); on the Ryzen 2000G/3000G, a pair of AMD CBS items. The Ryzen 1000/2000 without graphics and the 4000G/5000G
   do not have it yet.
 - **Power mode** (Classic → Processor): for the Ryzen 2200G, 2400G, 3200G and 3400G, Eco (35 W, quieter and cooler),
   Normal and Boosted (up to 88 W); on the 2200G and 3200G Boosted makes little difference, these processors rarely need
-  that much. From T2.0 also for the 65 W Ryzen 4000G and 5000G: Eco (up to 60 W) and Normal. On the GE models (35 W) and
-  other processors the item is closed and says why.
-- **GE models (35 W): the 65 W class.** Under long load the processor holds 35 W, and "Own power limits (PBO)" does not
-  change that. Something else was tested on a Ryzen 3 4300GE (T2.2): Other → AMD CBS → NBIO → SMU Common Options → "System
-  Configuration AM4" → 65 W (Consumer). The limits become 88 W, 60 A and 90 A. The gain is small: 3.92 GHz on all cores
-  instead of 3.83 (about 2 % in Cinebench R23), about 42 W, 69 °C. AMD warns that the computer may not start with a class
-  that does not suit the processor; then reset the BIOS settings with the battery.
+  that much. From T2.0 also for the 65 W Ryzen 4000G and 5000G: Eco (up to 60 W) and Normal. From T2.3 also for the Ryzen 3000
+  and 5000 without graphics: Eco (up to 61 W, 45 A and 65 A) and Normal (not tested on the board yet), and for the GE models of
+  the 4000 and 5000 series (the next item). On the 2200GE, 2400GE, 3200GE, 3400GE, the Athlon and the Ryzen 1000/2000 without
+  graphics the item is closed and says why.
+- **GE models of the 4000 and 5000 series (35 W): 35, 45 or 65 W.** Under long load such a processor holds 35 W, and your own
+  PBO limits do not change that. From T2.3 the limit is chosen right in "Power mode": 35, 45 or 65 W; 45 and 65 need "Failed
+  overclock protection" on. At 65 W the limits become 88 W, 60 A and 90 A. Only 65 W on a Ryzen 3 4300GE has been tested on the
+  board, and that on T2.2 (the same setting, but through the AMD CBS menu). The gain there is small: 3.92 GHz on all cores instead
+  of 3.83 (about 2 % in Cinebench R23), about 42 W, 69 °C; with 6 and 8 cores it should be larger. AMD warns that the computer may
+  not start with a value that does not suit the processor; then after three failed starts in a row 35 W comes back by itself.
 - **Current limits** from T2.0 are this board's, not the donor's: the firmware gives the processor Lenovo's numbers for
   the M715s. On the Ryzen 2000G and 3000G the current of the built-in graphics and the memory controller is capped at
   40 A, as Lenovo does.
@@ -399,39 +454,49 @@ A processor with built-in graphics gives part of the main memory to it.
 - A-series processors (A6, A8, A10, A12, Athlon X4 9xx) do not work with this firmware.
 - Processors without built-in graphics need a graphics card. Without one there is no picture (eight short beeps at
   power-on are the usual "no picture"); from T2.0 the board at least no longer restarts in a loop then. Before T2.2 the
-  card dropped off on them before the system started, and the splash froze on the monitor: update to T2.2.
+  card dropped off on them before the system started, and the splash froze on the monitor: update to T2.3.
 
 ## 6. Processor overclocking
 
 From T2.0 you can set your own core clock and voltage, your own built-in graphics clock and voltage, and Curve
 Optimizer; which of them depends on the processor (table below). All of it is in Classic → Processor.
 
+**From T2.3 the menu sets no locks of its own but warns.** The top numbers in the table are what a processor can be asked for at
+all, not what it will take. Anything above the factory values is at your own risk: the board's processor power circuit is
+made for 65 W, with no heatsinks and no temperature sensor, and a high voltage wears a processor out over time.
+
 **First turn on "Failed overclock protection":** without it these items are locked. The protection is on at once and
 works from the next start; the menu offers a restart by itself, then press Del again and set the overclock. If after an
 overclock the computer fails to reach the system 3 times in a row, the firmware puts the processor and graphics
-overclock back to the factory values by itself (Curve Optimizer and "Own power limits" too); other settings stay. The
+overclock back to the factory values by itself (Curve Optimizer, your own power limits and the GE models' power mode too); other settings stay. The
 board restarts each such start after a minute; the whole rollback takes about 4 minutes. On the author's board the
 rollback was tested on an early T2 test build; in its current form (with Curve Optimizer and an earlier start) it has
 not been tested yet.
+
+The protection's switch is written at once when you press it: it is not in the list of changes or in the exit window, and there is
+no need to save it ([details](KNOWN_ISSUES.md#open)).
 
 **What the protection does not catch.** If the system starts but crashes or freezes under load (in games, for example)
 or at idle, the rollback does not kick in. Then press Del at power-on and set Auto again. The rollback puts back the
 factory values, not the last good ones: after a rollback a good overclock has to be set again.
 
 **The core voltage** is set as a fixed value, not as an offset: the board's processor power circuit cannot do offsets.
-With a clock of your own the boost is off: the cores run at that clock.
+With a clock of your own the boost is off: the cores run at that clock. On the Ryzen 3000, 4000G, 5000 and 5000G a clock of
+your own may also lift the processor's own power limits, so watch the temperature.
 
 | Processors | Core clock and voltage | Built-in graphics | Curve Optimizer |
 |---|---|---|---|
-| Ryzen 2000G (2200G, 2400G, their GE and PRO) | up to 4000 MHz, up to 1.40 V | 800–1600 MHz, 1.10–1.20 V | — |
-| Ryzen 3000G (3200G, 3400G, their GE and PRO), Athlon 3000G | up to 4200 MHz, up to 1.40 V | 800–1600 MHz, 1.10–1.20 V | — |
-| Athlon 200GE, 220GE, 240GE, 300GE, 320GE, 3050GE, 3150G | locked (AMD locks the multiplier) | 800–1600 MHz, 1.10–1.20 V | — |
-| Ryzen 4000G (4300G, 4600G, 4650G and the like) | 3000–4200 MHz, up to 1.20 V | from the model's own clock up to 2400 MHz, 1.10–1.25 V | — |
-| Ryzen 5000G (5600G, 5700G and the like) | locked | from the model's own clock up to 2400 MHz, 1.10–1.25 V | all cores, −1…−30 |
-| Ryzen 5000 without graphics | locked | — | all cores, −1…−30 |
-| Ryzen 1000, 2000 and 3000 without graphics | locked | — | — |
+| Ryzen 2000G and 3000G (2200G, 2400G, 3200G, 3400G, their GE and PRO), Athlon 3000G | up to 6375 MHz, up to 1.55 V | 800–3000 MHz, 1.10–1.55 V | — |
+| Athlon 200GE, 220GE, 240GE, 300GE, 320GE, 3050GE, 3150G | locked (AMD locks the multiplier) | 800–3000 MHz, 1.10–1.55 V | — |
+| Ryzen 4000G (4300G, 4600G, 4650G and the like) | 3000–6375 MHz, 1.00–1.55 V | 1000–3000 MHz, 1.10–1.55 V | — |
+| Ryzen 5000G (5600G, 5700G and the like) | 3000–6375 MHz, 1.00–1.55 V | 1000–3000 MHz, 1.10–1.55 V | all cores or each one apart, −30 to +30; the graphics too |
+| Ryzen 5000 without graphics, except X3D | 3000–6375 MHz, 1.00–1.55 V | — | all cores or each one apart, −30 to +30 |
+| Ryzen 5000 X3D (5700X3D, 5800X3D and others) | locked (AMD locks the multiplier) | — | only if AMD offers it |
+| Ryzen 1000, 2000 and 3000 without graphics | up to 6375 MHz, up to 1.55 V | — | — |
 
-- These are the menu's limits, not a promise: every processor sample is different. The lowest clock differs by model;
+- These are the T2.3 menu's limits, not a promise: every processor sample is different, and none will reach the top numbers. Up
+  to T2.2 the menu stopped at 1.40 V and 4000–4200 MHz (1.20 V and 4200 MHz on the Ryzen 4000G), and a core clock of your own
+  was locked on the Ryzen 1000, 2000, 3000, 5000 and 5000G. The lowest clock differs by model;
   the menu shows the limits for your processor itself. On the author's board the Ryzen 3 2200G ran stable at 3900 MHz
   and 1.375 V (10 minutes under load without errors) and froze at 4000 MHz at any voltage.
 - **A built-in graphics overclock** fixes the graphics clock, and the driver does not know it. On the author's Ryzen 3
@@ -439,18 +504,21 @@ With a clock of your own the boost is off: the cores run at that clock.
   cannot run at that clock. On Linux the amdgpu driver stops talking to the processor after such an overclock ("Failed
   to send Message" errors); do not switch amdgpu to manual clock modes on Linux. Raise the clock one step at a time and
   test under load; if it freezes, Del at power-on and Auto. The same warning is in these items' help in the menu.
-- The built-in graphics of the Ryzen 2000G/3000G and the memory controller run off one power line. The firmware keeps
-  its current within Lenovo's limit for this board, 40 A, so the graphics voltage is 1.10 to 1.20 V.
-- **Curve Optimizer** (Ryzen 5000) lowers every core's voltage by 1–30 steps; one value for all cores, and negative only;
-  the boost and the power limits stay as made. It is there only where AMD itself offers it for the processor. Too much
-  Curve Optimizer usually fails once the system runs, at idle and in light work; the protection does not catch that: Del
-  at power-on and closer to zero.
-- **Why locked.** On the Ryzen 5000 a fixed clock would turn the boost off and be slower than stock at the voltage this
-  board allows, so they get Curve Optimizer instead. On the Athlon, except the 3000G, the multiplier is locked in the
-  processor itself. Ryzen without graphics only work with a graphics card, while the stock power supply is 180–210 W and
-  the power circuit is built for 65 W.
-- Your own clock and voltage have been tested on this board only with the Ryzen 3 2200G; nobody has tried overclocking the
-  Ryzen 4000G, 5000G and the Athlon yet. Curve Optimizer −30 works for a tester with a Ryzen 5 PRO 5655G (T2.2), and −20 on
+- The built-in graphics and the memory controller run off one power line. On the Ryzen 2000G/3000G the firmware keeps its current
+  within Lenovo's limit for this board, 40 A. The first voltage step is 1.20 V; do not keep it above 1.15 V all the time: the
+  memory controller runs hotter and wears out over time.
+- **Curve Optimizer** (Ryzen 5000) shifts the voltage by 1–30 steps: negative is cooler, positive is steadier but hotter. From
+  T2.3 it can be set for all cores together or for each core apart, and on the Ryzen 5000G for the graphics too; before, there
+  was one value for all cores, negative only. The boost and the power limits stay as made. It is there only where AMD itself
+  offers it for the processor. Too large a negative value usually fails once the system runs, at idle and in light work; the
+  protection does not catch that: Del at power-on and closer to zero.
+- **On the Ryzen 5000 Curve Optimizer usually pays better than a clock of your own:** the boost lifts one or two cores above any
+  fixed clock, and a clock of your own turns it off.
+- **Why locked.** On the Athlon, except the 3000G, and on the X3D models AMD itself locks the multiplier.
+- **Before overclocking a Ryzen without graphics** think of the power supply: the stock one gives 180–210 W for the whole
+  computer, graphics card included.
+- Your own clock and voltage have been tested on this board only with the Ryzen 3 2200G (T2.0); nobody has tried them on other
+  processors yet, nor Curve Optimizer that is positive, per core or for the graphics. Curve Optimizer −30 works for a tester with a Ryzen 5 PRO 5655G (T2.2), and −20 on
   a Ryzen 7 5700X (set with Ryzen Master there). Those are their processors: yours may not take as much.
 
 ## 7. Voltage sensors
@@ -533,9 +601,11 @@ decides which splits there are:
   and the built-in graphics next to a card need that.
 - **The safety net.** If CSM is off, no card gave a picture through UEFI, and there is a card in the slot, the firmware
   turns CSM on by itself with the legacy video mode and restarts the computer once; the menu then explains what happened.
-  If you turn CSM off again and save, the safety net fires again at the next start. Never twice in a row.
+  From T2.3, if Resizable BAR was on, the firmware turns that off first. If you turn CSM off again and save, the safety net fires
+  again at the next start. Never twice in a row.
 - The safety net does not fire when the processor's built-in graphics have a UEFI driver but the monitor is on an old
-  card without one: turn CSM on yourself then.
+  card without one: turn CSM on yourself then. From T2.3 the menu says so when it opens and offers to turn CSM on with one
+  button.
 - Windows and Linux installed in MBR mode do not start without CSM.
 
 ## 12. PCIe 4.0

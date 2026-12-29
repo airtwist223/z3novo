@@ -9,7 +9,7 @@
 # path. Read-only. Computer and user names, serial numbers, UUIDs, MAC tails, IP addresses, Wi-Fi names and home paths
 # are masked in the file. Read the file before sending it.
 #
-# Never done here: /dev/port, /dev/mem, i2c/SMBus, sensors-detect, loading modules, writing efivars, /sys/class/thermal
+# Never done here: /dev/port, /dev/mem, PCI configuration writes, i2c/SMBus, sensors-detect, loading modules, writing efivars, /sys/class/thermal
 # (on the AM4P2MS board reading the ACPI thermal zone makes the firmware access the Super I/O chip), ACPI methods
 # (hwmon is read only from drivers on a safe list), the network, installing packages, reading the ACPI MSDM table.
 
@@ -301,6 +301,39 @@ s_fw() {
     fi
 }
 
+# PSB (T2.3): is the processor locked to one maker's firmware key (AMD Platform Secure Boot)? A Ryzen PRO taken from a
+# Lenovo, Dell or HP PC can be; it then starts only that maker's signed firmware, and the ordinary Z3NOVO firmware does not
+# start on it. The fuse register itself (SMN PSB_STATUS 03810994h, bit 24) is reached only by writing the host bridge's SMN
+# index register, which this read-only script does not do: the BIOS menu's F11 report and the test stick read it (the
+# stick overrides psb_line). Shown here instead: what the kernel's ccp driver says without any write, the PSP's security
+# attributes in sysfs (Documentation/ABI/testing/sysfs-driver-ccp; only where the PSP reports them). Its fused_part means
+# "fused to prevent tampering" (fwupd's "Fused platform"), which a production processor usually is; it names no maker and
+# is not the PSB bit itself [not compared with PSB_STATUS on a board].
+psb_ccp() {
+    local d a out
+    for d in /sys/bus/pci/drivers/ccp/*/; do
+        [ -e "${d}fused_part" ] || continue
+        out=""
+        for a in fused_part debug_lock_on tsme_status anti_rollback_status rpmc_production_enabled rpmc_spirom_available \
+            hsp_tpm_available rom_armor_enforced; do
+            [ -r "$d$a" ] && out="$out $a=$(sv "$d$a")"
+        done
+        d=${d%/}
+        kv "PSP security (ccp sysfs)" "${d##*/}:$out"
+    done
+    return 0
+}
+psb_line() {
+    if [ "$(cpuf vendor_id)" != AuthenticAMD ]; then
+        kv "CPU vendor lock (PSB)" "not an AMD processor: no PSB / не AMD: привязки PSB нет"
+        fact psb "not AMD / не AMD"
+        return 0
+    fi
+    kv "CPU vendor lock (PSB)" "not read by this script (it would need a register write): see the BIOS menu's F11 report or the test stick / скрипт это не читает (нужна запись в регистр): смотрите отчёт F11 в меню BIOS или тест-флешку"
+    fact psb "not read here: F11 report or test stick / здесь не читается: отчёт F11 или тест-флешка"
+    psb_ccp
+}
+
 s_cpu() {
     local f=/sys/devices/system/cpu/cpu0/cpufreq mx mn mc
     kv "Model" "$(cpuf 'model name')"
@@ -325,6 +358,7 @@ s_cpu() {
     [ -n "$mx" ] && kv "Max / min MHz" "$((mx / 1000)) / $((${mn:-0} / 1000))"
     fact cpu "$(cpuf 'model name')"
     fact microcode "$mc"
+    psb_line
     if [ "$IS_ROOT" = 1 ]; then
         note "SMBIOS type 4 (dmidecode):"
         dmi -t 4 | grep -E 'Information|Socket Designation|Version|Voltage|External Clock|Max Speed|Current Speed|Core Count|Core Enabled|Thread Count|Status'
@@ -824,6 +858,40 @@ dumpvar() {
     tail -c +5 "$tmp" | head -c 65536 | od -An -tx1 -v | hexfmt
     [ "$size" -le 65536 ] || note "  (first 65536 bytes shown)"
 }
+# reportvars (T2.3): the menu's «Флешка — первой» (Z3NovoUsbFirst: 00 or none off, 01 only without a picture, 02 always,
+# anything else off) and «Писк, если нет монитора» (Z3NovoMonBeep: 00 off, none or any other byte on) in words, with Z3Entry's code for
+# this start (Z3NovoEntry usbf=, monbeep=: the F11 report and z3report_decode.py say them in words). Only when one of them is there
+# (T2.3 on); the same reads as the dump above.
+sw_words() {
+    local u m ze fu fm uw us mw ms
+    u=$(rd "$EV/Z3NovoUsbFirst-$GUID_APP" | tail -c +5 | od -An -tx1 | tr -d ' \n')
+    m=$(rd "$EV/Z3NovoMonBeep-$GUID_APP" | tail -c +5 | od -An -tx1 | tr -d ' \n')
+    ze=$(rd "$EV/Z3NovoEntry-$GUID_APP" | tail -c +5 | tr -d '\000' | tr '\n' ' ')
+    fu=$(printf ' %s' "$ze" | grep -o -E ' usbf=[^ ]+' | head -n 1 | tr -d ' ')
+    fm=$(printf ' %s' "$ze" | grep -o -E ' monbeep=[^ ]+' | head -n 1 | tr -d ' ')
+    [ -n "$u$m$fu$fm" ] || return 0
+    case $u in 01) uw="no screen / Без экрана" ;; 02) uw="always / Всегда" ;; *) uw="off / Выкл" ;; esac
+    case $u in
+    "") us="Z3NovoUsbFirst none: the default / нет: по умолчанию" ;;
+    00 | 01 | 02) us="Z3NovoUsbFirst = $u" ;;
+    ??) us="Z3NovoUsbFirst = $u: not 00-02, taken as off / не 00–02, как выкл" ;;
+    *) us="Z3NovoUsbFirst not 1 byte: taken as off / не 1 байт, как выкл" ;;
+    esac
+    if [ "$m" = 00 ]; then mw="off / Выкл"; else mw="on / Вкл"; fi
+    case $m in
+    "") ms="Z3NovoMonBeep none: the default / нет: по умолчанию" ;;
+    ??) ms="Z3NovoMonBeep = $m" ;;
+    *) ms="Z3NovoMonBeep not 1 byte: taken as on / не 1 байт, как вкл" ;;
+    esac
+    if [ -z "$ze" ]; then
+        fu="no Z3NovoEntry / Z3NovoEntry нет" fm="no Z3NovoEntry / Z3NovoEntry нет"
+    else
+        fu="Z3NovoEntry ${fu:-has no usbf= (an older Z3Entry) / без usbf= (старый Z3Entry)}"
+        fm="Z3NovoEntry ${fm:-has no monbeep= (an older Z3Entry) / без monbeep= (старый Z3Entry)}"
+    fi
+    note "USB stick first / Флешка — первой: $uw ($us; $fu)"
+    note "Beep with no monitor / Писк без монитора: $mw ($ms; $fm)"
+}
 s_efivars() {
     local f n=0
     note "Format: 'var NAME-GUID attr=ATTRIBUTES size=BYTES', then 16 bytes per line (offset: hex bytes |ASCII|). Only variables the firmware made visible to the OS (runtime access) appear."
@@ -837,8 +905,134 @@ s_efivars() {
         n=$((n + 1))
         dumpvar "$f"
     done
+    sw_words
     [ "$n" -gt 0 ] || note "no Z3Chip or Z3Novo* variables visible to the OS / переменных Z3Chip и Z3Novo* не видно"
     fact efivars "$n"
+}
+
+# s_pcires (T2.3): Resizable BAR and the address windows, for a graphics card
+# that went missing (code 12, no picture). The firmware's own switches (PCI_COMMON: +3 Above 4G, +4 Re-Size BAR; AmiOutOfRes:
+# PciBus ran out of addresses; MemCeil.; Setup +0x165 Above 4GB MMIO Limit, +0x168 CSM; Z3NovoCsmRescue) are NV+BS or BS only
+# on Z3NOVO: an OS never sees them (the F11 report has them, section [PCIRES]); tried here all the same, for a firmware that
+# shows them. What an OS sees: Z3Entry's copy in Z3NovoEntry, the root bus windows (ACPI _CRS), each card's BARs and
+# Resizable BAR sizes, the bridges above it with their windows, the kernel's lines about BARs. Read only: sysfs and lspci.
+GUID_PCIC=aca9f304-21e2-4852-9875-7ff4881d67a5  # PCI_COMMON (AMI PciBus)
+GUID_OOR=f26dec72-19cf-4e26-b1ad-0f6aef4f1d47   # AmiOutOfRes (AMI PciBus)
+GUID_BSETUP=ec87d643-eba4-4bb5-a1e5-3f3e36b20da9 # Setup (Biostar's)
+size_txt() { # BYTES -> 256M, 4G
+    local v=$1 u="" x
+    for x in K M G T; do
+        [ "$v" -ge 1024 ] && [ $((v % 1024)) = 0 ] || break
+        v=$((v / 1024))
+        u=$x
+    done
+    printf '%s%s' "$v" "$u"
+}
+# res_lines DEV FIRST LAST LABEL...: lines FIRST..LAST of sysfs "resource" (start end flags): the BARs are lines 1..6 and the
+# ROM 7; a bridge's windows are the last four (I/O, memory, prefetchable, one more). Flags: 100h I/O, 2000h prefetchable,
+# 100000h 64-bit. A line with no address is left out.
+res_lines() {
+    local d=$1 from=$2 to=$3 i=0 s e f t lab
+    shift 3
+    while read -r s e f; do
+        i=$((i + 1))
+        [ "$i" -ge "$from" ] && [ "$i" -le "$to" ] || continue
+        lab=${1:-res$i}
+        [ $# -gt 0 ] && shift
+        [ $((s)) = 0 ] && [ $((e)) = 0 ] && continue
+        if [ $((f & 0x100)) != 0 ]; then t=io; elif [ $((f & 0x100000)) != 0 ]; then t=mem64; else t=mem; fi
+        [ $((f & 0x2000)) != 0 ] && t="$t pref"
+        printf '    %-10s %s-%s %s (%s)%s\n' "$lab" "$s" "$e" "$t" "$(size_txt $((e - s + 1)))" \
+            "$([ $((s)) -ge $((0x100000000)) ] && printf ', above 4 GB / выше 4 ГБ')"
+    done <"$d/resource"
+}
+s_pcires() {
+    local v f d dev p b n m k bits any=0 lines big sum=""
+    note "Firmware variables (on Z3NOVO the firmware's only: the F11 report shows them, section [PCIRES]) / Переменные прошивки (на Z3NOVO видны только прошивке: они есть в отчёте F11, раздел [PCIRES]):"
+    for v in "PCI_COMMON-$GUID_PCIC" "AmiOutOfRes-$GUID_OOR" "Z3NovoCsmRescue-$GUID_APP"; do
+        if [ -e "$EV/$v" ]; then dumpvar "$EV/$v"; else note "  ${v%%-*}: not visible to the OS / из ОС не видна"; fi
+    done
+    n=0
+    for f in "$EV"/MemCeil.-*; do
+        [ -e "$f" ] || continue
+        n=1
+        dumpvar "$f"
+    done
+    [ "$n" = 1 ] || note "  MemCeil.: not visible to the OS / из ОС не видна"
+    if [ -e "$EV/Setup-$GUID_BSETUP" ]; then
+        note "  Setup[0x160..0x16f] (0x165 Above 4GB MMIO Limit, 0x166 Surround View, 0x168 CSM): $(T 5 cat -- "$EV/Setup-$GUID_BSETUP" 2>/dev/null | tail -c +$((5 + 0x160)) | head -c 16 | od -An -tx1 -v | tr -s ' \n' '  ' | sed 's/^ //')"
+    else
+        note "  Setup[0x160..0x16f]: not visible to the OS / из ОС не видна"
+    fi
+    if [ -r "$EV/Z3NovoEntry-$GUID_APP" ]; then
+        v=$(T 5 cat -- "$EV/Z3NovoEntry-$GUID_APP" 2>/dev/null | tail -c +5 | tr -d '\000' | tr '\n' ' ' |
+            grep -o -E '(^| )(csm|csm_gop|csm_vga|rescue|csmflag|pci_a4g|pci_rebar|efirom|vga_bdf|oor|nobar|mmio_bits)=[^ ]*' | tr -d ' ' | tr '\n' ' ')
+        kv "Z3NovoEntry, this start" "${v:-no such fields (an older Z3Entry) / таких полей нет (старый Z3Entry)}"
+        note "  (pci_a4g, pci_rebar: PCI_COMMON +3, +4 as Z3Entry read them, -1 = not read; oor: AmiOutOfRes bytes, -1 = none (Z3NOVO never writes it); nobar: display controllers with no address for a 64-bit BAR = no room for the card's memory; mmio_bits: Setup +0x165 Above 4GB MMIO Limit)"
+    else
+        note "  Z3NovoEntry: absent / нет (not Z3NOVO, or an old image)"
+    fi
+    note "Root bus windows (ACPI _CRS through /proc/iomem) / Окна корневой шины:"
+    if [ "$IS_ROOT" = 1 ]; then
+        grep -E '^[0-9a-f]+-[0-9a-f]+ : PCI Bus 0000:[0-9a-f]+$' /proc/iomem 2>/dev/null | ind | none_if_empty
+    else
+        note "  needs root: /proc/iomem shows zeros to a user / нужен root"
+    fi
+    note "Kernel lines about root windows, BARs and Resizable BAR, this boot / Строки ядра об окнах, BAR и Resizable BAR:"
+    klog | grep -E 'root bus resource|no space for|failed to assign|can.t assign|not assigned|BAR [0-9]+.*(fail|resiz)|[Rr]esizable|ReBAR|bridge window.*(fail|no space|can.t)|amdgpu.*(VRAM:|aperture|BAR)|NVRM.*BAR' |
+        head -n 80 | ind | none_if_empty
+    note "Graphics cards and devices with Resizable BAR, with the bridges above them / Видеокарты и устройства с Resizable BAR и мосты над ними:"
+    for d in /sys/bus/pci/devices/*; do
+        [ -r "$d/resource" ] || continue
+        case $(sv "$d/class") in
+        0x03*) ;;
+        *) ls "$d"/resource[0-9]_resize >/dev/null 2>&1 || continue ;;
+        esac
+        any=1
+        dev=${d##*/}
+        note "  $dev [$(pci_id "$d")] $(pci_name "$(pci_id "$d")"); driver $(nz_drv "$d"); enable $(sv "$d/enable"); link $(pcilink "$d" | grep . || printf -- '-')"
+        lines=$(res_lines "$d" 1 7 BAR0 BAR1 BAR2 BAR3 BAR4 BAR5 ROM)
+        printf '%s\n' "${lines:-    no BARs with addresses / адресов у BAR нет}"
+        # sysfs (kernel 5.13 on): resourceN_resize = the sizes BAR N supports, bit k = 1 MB << k
+        for f in "$d"/resource[0-9]_resize; do
+            [ -r "$f" ] || continue
+            n=${f##*/resource}
+            n=${n%_resize}
+            m=$(sv "$f")
+            m=$((16#${m:-0})) # hex digits with leading zeros: not octal
+            bits=""
+            k=0
+            while [ "$k" -le 30 ]; do
+                [ $(((m >> k) & 1)) = 1 ] && bits="$bits $(size_txt $((1048576 << k)))"
+                k=$((k + 1))
+            done
+            printf '    Resizable BAR %s: supports%s (sysfs %x)\n' "$n" "${bits:- ?}" "$m"
+        done
+        if have lspci; then
+            T 10 lspci -s "$dev" -vv 2>/dev/null | grep -E 'Region [0-9]|Expansion ROM|Resizable BAR|BAR [0-9]+: current size|Capabilities: <access denied>' |
+                sed 's/^[[:space:]]*/      lspci: /'
+        fi
+        # the bridges above it, the root port first: the BDFs of its sysfs path
+        p=$(readlink -f "$d" 2>/dev/null)
+        for b in $(printf '%s\n' "$p" | tr '/' '\n' | grep -E '^[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]$'); do
+            [ "$b" = "$dev" ] && continue
+            note "    bridge $b [$(pci_id "/sys/bus/pci/devices/$b")] buses $(sv "/sys/bus/pci/devices/$b/secondary_bus_number")-$(sv "/sys/bus/pci/devices/$b/subordinate_bus_number")"
+            n=$(wc -l <"/sys/bus/pci/devices/$b/resource" 2>/dev/null)
+            [ "${n:-0}" -ge 4 ] && res_lines "/sys/bus/pci/devices/$b" $((n - 3)) $((n - 1)) "  I/O" "  memory" "  prefetch"
+        done
+        # for the summary: the largest memory BAR
+        big=$(printf '%s\n' "$lines" | awk '$1 ~ /^BAR/ && $3 ~ /^mem/ { s = $0; sub(/.*\(/, "", s); sub(/\).*/, "", s); u = substr(s, length(s)); n = s + 0
+            m = (u == "T") ? n * 1048576 : (u == "G") ? n * 1024 : (u == "M") ? n : (u == "K") ? n / 1024 : n / 1048576
+            if (m > best) { best = m; w = $1 " " s (index($0, "above 4 GB") ? " above 4 GB" : " below 4 GB") } } END { print w }')
+        sum="$sum${sum:+; }${dev#0000:} ${big:-no memory BAR}"
+    done
+    [ "$any" = 1 ] || note "  none / нет"
+    fact pcires "${sum:-no graphics card on PCI / видеокарт на PCI нет}"
+}
+nz_drv() {
+    local v
+    v=$(drvname "$1")
+    printf '%s' "${v:-none}"
 }
 
 # ---------------------------------------------------------------- masking
@@ -967,6 +1161,10 @@ BEGIN {
     keep["7a3c5d11-42e9-4f60-9d1b-5e7713a8c402"] = 1   # Z3Chip
     keep["7c9d3f2a-41b6-4e1d-9a57-2f8e116cd4a0"] = 1   # Z3Novo* variables
     keep["8be4df61-93ca-11d2-aa0d-00e098032b8c"] = 1   # EFI global variables
+    keep["aca9f304-21e2-4852-9875-7ff4881d67a5"] = 1   # PCI_COMMON (AMI PciBus), s_pcires
+    keep["f26dec72-19cf-4e26-b1ad-0f6aef4f1d47"] = 1   # AmiOutOfRes (AMI PciBus)
+    keep["01368881-c4ad-4b1d-b631-d57a8ec8db6b"] = 1   # MemCeil. (AMI PciRootBridge)
+    keep["ec87d643-eba4-4bb5-a1e5-3f3e36b20da9"] = 1   # Setup (Biostar, AMI)
     H = "[0-9A-Fa-f]"
     RE_UUID = H H H H H H H H "-" H H H H "-" H H H H "-" H H H H "-" H H H H H H H H H H H H
     RE_HEX32 = ""; for (i = 0; i < 32; i++) RE_HEX32 = RE_HEX32 H
@@ -1021,9 +1219,9 @@ redact() { LC_ALL=C awk -v tokfile="$TMPD/tokens" -f "$TMPD/redact.awk"; }
 header() {
     printf '%s\n' "Z3NOVO OS report / Отчёт ОС для Z3NOVO"
     printf '%s\n' "script z3report.sh $VERSION (Linux) | created $NOW_TEXT | run as $RUNAS"
-    printf '%s\n' "Собрано: ОС и ядро, время загрузки и аптайм; SMBIOS (BIOS, плата, процессор, модули памяти); микрокод; видео и его память; мониторы; устройства PCI и USB; сетевые адаптеры (без адресов); диски (модель и объём); ошибки ядра и журнала; загрузки, сбои и аппаратные ошибки (MCE) за 30 дней; метки ядра; температуры только от безопасных драйверов (k10temp, amdgpu, nvme); переменные UEFI Z3Chip и Z3Novo* (hex)."
+    printf '%s\n' "Собрано: ОС и ядро, время загрузки и аптайм; SMBIOS (BIOS, плата, процессор, модули памяти); микрокод; видео и его память; мониторы; устройства PCI и USB; Resizable BAR и окна адресов (BAR и мосты видеокарт); сетевые адаптеры (без адресов); диски (модель и объём); ошибки ядра и журнала; загрузки, сбои и аппаратные ошибки (MCE) за 30 дней; метки ядра; температуры только от безопасных драйверов (k10temp, amdgpu, nvme); переменные UEFI Z3Chip и Z3Novo* (hex)."
     printf '%s\n' "Исключено: имя компьютера, имена пользователей, серийные номера (и похожие на них уникальные номера в строках SMBIOS), UUID, MAC-адреса (оставлены первые 3 байта), IP-адреса, имена сетей Wi-Fi, пути в домашних папках (заменены на ~), ключ Windows (таблица ACPI MSDM не читается). Скрипт ничего не пишет в систему и не обращается к железу напрямую (порты, /dev/mem, SMBus, микросхема Super I/O, термозоны ACPI)."
-    printf '%s\n' "Collected: OS and kernel, boot time and uptime; SMBIOS (BIOS, board, CPU, memory modules); microcode; graphics and its memory; displays; PCI and USB devices; network adapters (no addresses); disks (model and size); kernel and journal errors; boots, crashes and machine checks over 30 days; kernel taint; temperatures from safe drivers only (k10temp, amdgpu, nvme); UEFI variables Z3Chip and Z3Novo* (hex)."
+    printf '%s\n' "Collected: OS and kernel, boot time and uptime; SMBIOS (BIOS, board, CPU, memory modules); microcode; graphics and its memory; displays; PCI and USB devices; Resizable BAR and the address windows (graphics cards' BARs and bridges); network adapters (no addresses); disks (model and size); kernel and journal errors; boots, crashes and machine checks over 30 days; kernel taint; temperatures from safe drivers only (k10temp, amdgpu, nvme); UEFI variables Z3Chip and Z3Novo* (hex)."
     printf '%s\n' "Excluded: computer name, user names, serial numbers (and serial-like unique numbers in SMBIOS strings), UUIDs, MAC addresses (first 3 bytes kept), IP addresses, Wi-Fi names, home folder paths (shown as ~), the Windows key (ACPI table MSDM is not read). The script writes nothing to the system and does not touch hardware directly (I/O ports, /dev/mem, SMBus, the Super I/O chip, ACPI thermal zones)."
     printf '%s\n' "Masks / Замены: <host> <user> <serial> <uuid> <id> <ip> <email> <wifi> <url> <cmd> <key>, ~ = home folder / домашняя папка, aa:bb:cc:xx:xx:xx = MAC."
 }
@@ -1034,11 +1232,13 @@ summary() {
     kv "BIOS" "$(getfact bios)"
     kv "Board" "$(getfact board)"
     kv "CPU" "$(getfact cpu), microcode $(getfact microcode)"
+    kv "CPU vendor lock (PSB)" "$(fv psb '?')"
     mi=$(getfact mem_installed)
     mm=$(getfact mem_modules)
     mo=$(getfact mem_os_kb)
     kv "Memory" "$(awk -v i="$mi" -v m="$mm" -v o="$mo" 'BEGIN { if (i != "" && i > 0) printf "%g GiB in %s module(s), ", i / 1073741824, m; printf "the OS sees %.2f GiB", o / 1048576 }')"
     kv "Graphics" "$(fv gpu '?')"
+    kv "Graphics memory (largest BAR)" "$(fv pcires '?')"
     kv "OS" "$(getfact os), kernel $(getfact kernel)"
     kv "Z3Chip variable" "$(fv z3chip '?')"
     kv "Z3 UEFI variables dumped" "$(fv efivars '?')"
@@ -1065,7 +1265,7 @@ footer() {
     note "Check this file before sending it: masked values look like <host>, <user>, <ip>, ~ and so on. If you see anything you do not want to share, delete that line."
 }
 
-STEPS_TOTAL=18
+STEPS_TOTAL=19
 STEP_NO=0
 run() { # run TAG "TITLE" FUNCTION
     local rc reason
@@ -1185,6 +1385,7 @@ main() {
     run taint "Kernel taint and modules / Метки ядра и модули" s_taint
     run sensors "Sensors, safe drivers only / Датчики, только безопасные" s_sensors
     run pci "PCI devices / Устройства PCI" s_pci
+    run pcires "Resizable BAR and address windows / Resizable BAR и окна адресов" s_pcires
     run usb "USB devices / Устройства USB" s_usb
     run network "Network adapters, no addresses / Сетевые адаптеры, без адресов" s_net
     run disks "Disks / Диски" s_disks

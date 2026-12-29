@@ -189,9 +189,10 @@ PCIe, NVMe, Secure Boot, TPM, активация Windows), сон с пробу�
 
 Если на мониторе осталась заставка Z3NOVO, а Windows или Linux, судя по лампе диска, звукам или сети, загружаются:
 - **Ryzen без встроенной графики и версия T2.1 или раньше** — видеокарта пропадала перед запуском системы. Обновитесь на
-  T2.2: меню (Del) с видеокартой при этом работает.
+  T2.3: меню (Del) с видеокартой при этом работает.
 - **Старая видеокарта без UEFI-драйвера** — с T2.2 прошивка сама включает для неё CSM. Если у процессора есть встроенная
-  графика, страховка не срабатывает: включите CSM сами (Классика → Загрузка → «Поддержка старых систем»).
+  графика, страховка не срабатывает: включите CSM сами (Классика → Загрузка → «Поддержка старых систем»). С T2.3
+  меню при открытии само предложит это сделать.
 
 Не подошло — после зависания включите компьютер, нажмите Del и F11 и пришлите отчёт.
 
@@ -423,9 +424,10 @@ that way yet.
 If the Z3NOVO boot screen stays on the monitor while Windows or Linux, judging by the disk light, sounds or the network,
 go on loading:
 - **A Ryzen without built-in graphics and T2.1 or earlier**: the card dropped off before the system started. Update to
-  T2.2: the menu (Del) works with the card meanwhile.
+  T2.3: the menu (Del) works with the card meanwhile.
 - **An old card without a UEFI driver**: from T2.2 the firmware turns CSM on for it by itself. If the processor has
   built-in graphics, the safety net does not fire: turn CSM on yourself (Classic → Boot → "Legacy system support").
+  From T2.3 the menu offers this by itself when it opens.
 
 None of these? After the hang, start the computer, press Del and F11, and send the report.
 

@@ -1,7 +1,18 @@
 # Известные проблемы / Known issues
 
+Исправления всегда входят в последнюю версию, сейчас это T2.3. **Версии T1, T1.1, T1.1r и T1.2 — ранние бета-версии с
+известными ошибками: не ставьте их, берите T2.3.**
+
 ## Открытые
 
+- **«Защита от неудачного разгона» сохраняется сразу.** Переключатель записывается в момент нажатия, поэтому в списке изменений
+  его нет, а при выходе меню не предлагает ничего сохранить. В T2.3 так и должно быть: защита уже включена и начнёт работать со
+  следующего запуска. В следующей версии переключатель пойдёт через обычное сохранение (F10), как остальные настройки.
+- **После сброса CMOS жёлтая строка о сбросе не исчезает сама.** «Настройки BIOS сброшены на заводские (сброс CMOS)» видна при
+  каждом включении, в том числе после обновления, пока вы хоть раз не сохраните настройки в меню (F10). Часы после сброса тоже
+  сбиваются: поставьте дату и время.
+- **Обычную планку и SO-DIMM в переходнике не ставьте в один канал.** С T2.3 память SO-DIMM работает с обычным образом, но в
+  одном канале должны быть планки одного вида. На плате SO-DIMM с T2.3 ещё не проверяли.
 - **Трёхпиновые вентиляторы не регулируются.** На всех четырёх разъёмах вентиляторов этой платы всегда 12 В, а обороты
   меняются только по проводу ШИМ четырёхпиновых вентиляторов. Трёхпиновый вентилятор на любом разъёме крутится на полных
   оборотах — так устроена плата, прошивка этого не изменит. Разъёмы AUX1_FAN и AUX2_FAN работают от одного выхода (FAN3)
@@ -61,40 +72,35 @@
 - **Код 43 у встроенной графики рядом с видеокартой.** После смены деления слота x16 или процессора Windows может
   показать у встроенной графики AMD жёлтый значок (код 43): устройства получили новые номера. Переустановите драйверы
   чипсета и видео AMD. Встроенная графика рядом с видеокартой работает только с видео UEFI (CSM выключен, как по
-  умолчанию в T2.2); со старым режимом видео у неё бывает код 43.
+  умолчанию с T2.2); со старым режимом видео у неё бывает код 43.
 - **Старая видеокарта без UEFI-драйвера и процессор со встроенной графикой.** Если CSM выключен, изображение при
   включении выводит встроенная графика, а на мониторе видеокарты до загрузки Windows пусто: страховка CSM не
   срабатывает, потому что UEFI-драйвер у встроенной графики есть. Включите CSM (Классика → Загрузка → «Поддержка старых
-  систем») или подключите монитор к разъёму на плате.
-- **Старая видеокарта без UEFI-драйвера и Ryzen без встроенной графики** (одно сообщение: Ryzen 3 1200 и Radeon HD 4650,
-  T2.2). После сброса настроек или замены процессора при каждом включении слышно 8 коротких сигналов, меню BIOS не видно, а
-  изображение появляется только при входе в Windows: прошивка включает CSM для такой карты, но на следующем запуске сама
-  его выключает. Исправлено для следующей версии. До неё нужна видеокарта с UEFI-драйвером.
+  систем») или подключите монитор к разъёму на плате. С T2.3 меню при открытии само находит такую видеокарту и предлагает
+  включить CSM одной кнопкой (на плате ещё не проверено).
 - **Resizable BAR и Radeon RX 6400: видеокарта перестала давать изображение** (одно сообщение: Ryzen 7 5700X, T2.2). Двое
   суток всё работало, потом после выключения и включения изображения не стало, а Windows показала у видеокарты код 12. С
-  выключенным Resizable BAR карта работает. Причина пока не найдена. Если меню BIOS не видно, выключить Resizable BAR можно
-  с другой видеокартой.
-- **`shutdown /r /fw` в первый раз — ошибка 203.** Команда Windows «перезагрузиться в настройки BIOS» в первый раз может
-  закончиться ошибкой 203. Компьютер всё равно откроет наше меню при следующей перезагрузке, а дальше команда работает
-  сразу. Исправление — в следующей версии.
+  выключенным Resizable BAR карта работает. Причина пока не найдена. В T2.3 есть страховка: если изображения нет или видеокарте
+  не хватило адресов, прошивка сама выключает Resizable BAR и один раз перезапускает компьютер (на плате ещё не проверено). На
+  T2.2, если меню BIOS не видно, выключить Resizable BAR можно с другой видеокартой.
 - **Windows просит задать PIN-код заново** (два сообщения; подробный журнал есть с Ryzen 7 2700, T2.2). После установки
   Z3NOVO безопасная загрузка выключена, а ключи в TPM могут стереться, и Windows больше не принимает PIN. Перед установкой
   вспомните пароль своей учётной записи: по нему можно войти и задать PIN снова. Если это повторяется, выключите быстрый
   запуск Windows (Панель управления → Электропитание → «Действия кнопок питания») или заходите в меню BIOS только через
-  «Перезагрузку»: в этом журнале сбои TPM были только после быстрого запуска, после обычного сна — ни одного.
+  «Перезагрузку»: в этом журнале сбои TPM были только после быстрого запуска, после обычного сна — ни одного. В T2.3 прошивка
+  бережнее к TPM: выход из меню без изменений больше не перезапускает компьютер, а после сохранения настроек Windows загружается
+  заново, а не продолжает старый сеанс. Помогло ли это, на плате ещё не проверено.
 - **Linux и драйвер NVIDIA: компьютер может не проснуться** (Ryzen 5 5600, GeForce GTX 1050 Ti, Zorin OS 18, драйвер 580,
   T2.2). В сеансе Wayland экран становился чёрным ещё до сна; в сеансе Xorg короткий сон работал, а после почти 10 часов
   система зависла при пробуждении. С драйвером nouveau компьютер проспал 8 часов и проснулся. Похоже на драйвер NVIDIA, но
   причина ещё не доказана.
 - **Athlon 3000G, Athlon PRO 300GE и Ryzen 3 3200G: иногда лишний перезапуск при перезагрузке.** Экран остаётся чёрным на
-  секунду-две дольше, потом компьютер запускается как обычно. Это делает код AMD, вреда нет; в отчёте F11 такой запуск
-  записан как «не дошёл до ОС». Один компьютер с Athlon 3000G (T2.2) при перезагрузке однажды завис, помогло вынуть шнур;
+  секунду-две дольше, потом компьютер запускается как обычно. Это делает код AMD, вреда нет. В T2.3 он остался, но отчёт F11
+  теперь прямо называет его перезапуском AMD, а не сбоем (на T2.2 — «не дошёл до ОС»). Один компьютер с Athlon 3000G (T2.2) при перезагрузке однажды завис, помогло вынуть шнур;
   причина не найдена.
-- **«Сколько ядер включено» на Ryzen 1000 и 2000 стало серым** (T2.2). Так бывает, когда после неудачного разгона прошивка
-  сама вернула заводские значения. Исправлено для следующей версии.
 - **Первый запуск с неподходящей памятью: потом нет ни изображения, ни сигналов** (одно сообщение: Ryzen 3 2200G, T2.2).
   Первый запуск завис с одной из планок, и компьютер замолчал даже без памяти; батарейка не помогла. Помогло записать
-  Z3NOVO программатором ещё раз и включить с другой планкой.
+  Z3NOVO программатором ещё раз и включить с другой планкой. Причина ещё не найдена, в T2.3 это не исправлено.
 - **«Какие системы загружать» однажды само сменилось на «Только старые»** (одно сообщение): после сохранения «Только
   UEFI» и перезагрузки пункт показал «Только старые», со второго раза значение сохранилось. Ни прошивка, ни меню этот
   пункт сами не меняют, причина пока не найдена. Если у вас так — сразу сделайте отчёт F11 и пришлите его.
@@ -104,10 +110,10 @@
 - **«Точное управление частотой» = «Вкл» на Ryzen 4000G: сон и синий экран** (одно сообщение: Ryzen 5 PRO 4650G,
   T2.2). С «Вкл» компьютер не уходит в сон (экран гаснет, вентиляторы крутятся, компьютер не просыпается), а Windows
   падает с синим экраном; с «Авто» всё работает. Оставьте «Авто» (Классика → Процессор → «Точное управление
-  частотой»). Вопреки описанию T2.0, с «Авто» драйвер amd-pstate в Linux на этом процессоре пока не запускается:
+  частотой»); с T2.3 об этом предупреждает и само меню. Вопреки описанию T2.0, с «Авто» драйвер amd-pstate в Linux на этом процессоре пока не запускается:
   частотой управляет acpi-cpufreq, буст работает как обычно.
-- **Перед выпуском каждая версия проверяется только с Ryzen 3 2200G** на плате AM4P2MS ревизии 1.1; T2.2 после выпуска
-  проверили ещё с Ryzen 7 2700 и Ryzen 5 5600. Что проверено на других процессорах — в [списке проверенного](TESTED.md).
+- **Перед выпуском каждая версия проверяется только с Ryzen 3 2200G** на плате AM4P2MS ревизии 1.1. T2.3 перед выпуском
+  проверена в Linux, в Windows — ещё нет. T2.2 после выпуска проверили ещё с Ryzen 7 2700 и Ryzen 5 5600. Что проверено на других процессорах — в [списке проверенного](TESTED.md).
   О проверке на других ревизиях платы сообщений нет.
 - **Не всякая память заводится на этой плате.** Одноранговый модуль 16 ГБ на чипах 16 Гбит (AMD R7 16G DDR4-2666, чипы
   Nanya) не стартует на ней ни с одной прошивкой, включая родную Lenovo: писки и перезагрузка по кругу. Не помогает и
@@ -118,22 +124,55 @@
 - **«3G» памяти для графики при включённом CSM** опасен — см. [ограничения платы](LIMITS.md), раздел 4. Наше меню на
   Ryzen 2000G/3000G не предлагает 3, 6 и 12 ГБ.
 
+## Исправлено в T2.3
+
+Где на плате ещё не проверено, так и написано. Если у вас была такая проблема, обновитесь на T2.3 и напишите, ушла ли она.
+
+- **Меню тормозило с видеокартой** (Ryzen 5 5600 и GeForce GTX 1050 Ti). Прошивка не включала быстрый режим записи в
+  видеопамять. Проверено на этом компьютере пробной сборкой: кадр рисуется за 3 мс вместо 42.
+- **Производитель памяти «Unknown».** Goodram, SK hynix, Netac, Lexar, KingSpec и ещё около 40 марок теперь названы по имени.
+  Подтверждено на Ryzen 3 2200G с планками Goodram.
+- **Старая видеокарта без UEFI-драйвера и Ryzen без встроенной графики** (одно сообщение: Ryzen 3 1200 и Radeon HD 4650,
+  T2.2). После сброса настроек или замены процессора при каждом включении было слышно 8 коротких сигналов, меню BIOS не было
+  видно, а изображение появлялось только при входе в Windows: прошивка включала для такой карты CSM, но на следующем запуске сама
+  его выключала. В T2.3 CSM остаётся включённым. Исправлено в T2.3, подтверждения с живой платы ещё нет.
+- **`shutdown /r /fw` в первый раз — ошибка 203.** Команда Windows «перезагрузиться в настройки BIOS» в первый раз
+  заканчивалась ошибкой. Исправлено в T2.3, подтверждения из Windows ещё нет.
+- **«Сколько ядер включено» на Ryzen 1000 и 2000 становилось серым** (T2.2) после отката неудачного разгона. Варианты теперь
+  подписаны с раскладкой по блокам ядер, например «4 ядра (2 + 2)». Перед следующим выбором выключайте компьютер совсем. Исправлено
+  в T2.3, подтверждения с живой платы ещё нет.
+- **Меню тормозило на мониторе 4K.** Теперь оно рисует в 1920×1080 и увеличивает картинку вдвое. Исправлено в T2.3,
+  подтверждения с живой платы ещё нет.
+- **Ryzen 1000 и 2000 без встроенной графики: медленный канал к чипсету** — 2,5 ГТ/с вместо 8, через него идут USB, SATA и сеть.
+  Исправлено в T2.3, подтверждения с живой платы ещё нет. Если после обновления USB, SATA или сеть начнут сбоить, поставьте
+  «Скорость слотов PCIe» = «Gen 2» и напишите нам.
+- **XMP нельзя было выбрать с парой Kingston HyperX FURY и Kingston FURY** (KHX… и KF…): это одна и та же планка под старым и
+  новым названием. Исправлено в T2.3, подтверждения с живой платы ещё нет.
+- **Свои числа PBO (PPT, TDC, EDC) сохранялись, но не действовали:** нужно было ещё поставить PBO «Вручную». Теперь меню делает это
+  само. Исправлено в T2.3, подтверждения с живой платы ещё нет.
+- **Разгон встроенной графики был закрыт** у Ryzen 5 PRO 5655G, Ryzen 7 PRO 5755G и ещё нескольких моделей: меню их не знало.
+  Исправлено в T2.3, подтверждения с живой платы ещё нет.
+- **Видеокарты на мобильных чипах назывались номером,** например «NVIDIA 249D». Исправлено в T2.3, подтверждения с живой платы ещё
+  нет.
+- **Вентиляторы не регулировались там, где система не включает ACPI** (memtest86+, UEFI Shell, Linux с `acpi=off`): обороты
+  застывали на скорости момента запуска. Исправлено в T2.3, подтверждения с живой платы ещё нет.
+
 ## Исправлено в T2.2
 
 - **Ryzen без встроенной графики: видеокарта пропадала перед запуском системы** (Ryzen 1000, 2000, 3000 и 5000 без
   буквы G; все версии до T2.1 включительно). На мониторе застывала заставка BIOS, хотя Windows или Linux загружались:
-  прошивка перед загрузчиком выключала тактовый сигнал слота x16. Лекарство — обновиться на T2.2; меню BIOS (Del) с
+  прошивка перед загрузчиком выключала тактовый сигнал слота x16. Лекарство — обновиться на T2.3; меню BIOS (Del) с
   видеокартой при этом работает, обновиться можно из него.
 - **Процессоры со встроенной графикой с видеокартой** (Ryzen 2000G–5000G, Athlon; T2.0 и T2.1). При «Две видеокарты
   сразу: Выкл» не было изображения, Athlon перезапускался по кругу, а Ryzen 4000G и 5000G могли перестать запускаться
   вовсе, даже без видеокарты. Прошивка стирала отметку, которой AMD выключает встроенную графику. Лекарство — обновиться
-  на T2.2. Пока стоит T2.0 или T2.1, до установки видеокарты поставьте «Две видеокарты сразу» = «Авто». Если плата с
-  Ryzen 4000G или 5000G уже не запускается и без видеокарты, обновитесь на T2.2 с другим процессором, с которым она
+  на T2.3. Пока стоит T2.0 или T2.1, до установки видеокарты поставьте «Две видеокарты сразу» = «Авто». Если плата с
+  Ryzen 4000G или 5000G уже не запускается и без видеокарты, обновитесь на T2.3 с другим процессором, с которым она
   запускается: при обновлении меню запишет блок настроек памяти процессора из файла. Другого процессора нет — запишите
-  T2.2 программатором ([как](FLASHING.md#первая-установка)).
+  T2.3 программатором ([как](FLASHING.md#первая-установка)).
 - **Вентиляторы AUX сами разгонялись** (T2.1). Защита от остановки принимала сбойное чтение оборотов (у трёхпинового
   вентилятора на AUX2 их бывает много) за остановку: выход FAN3 время от времени получал 2 секунды полных оборотов и до
-  перезагрузки поднимался на 10 % — за несколько часов с 25 % до полных оборотов. Лекарство — обновиться на T2.2.
+  перезагрузки поднимался на 10 % — за несколько часов с 25 % до полных оборотов. Лекарство — обновиться на T2.3.
 - **Перед нашим окном мелькал текст родного BIOS** — «No option to boot to», «System Configuration Changed» или «Memory
   OC fail», после сброса CMOS и неудачной частоты памяти ещё и с ожиданием 10 секунд. В T2.2 этих надписей нет; о сбросе
   CMOS и неудачном разгоне памяти говорит жёлтая строка под логотипом.
@@ -188,7 +227,9 @@
 
 ## Исправлено раньше
 
-- **T1 и Windows: синий экран ACPI_BIOS_ERROR — исправлено в T1.1.** Если у вас T1, обновитесь из меню с флешки.
+Всё ниже — про ранние бета-версии T1.x. Если у вас стоит одна из них, обновитесь сразу на T2.3.
+
+- **T1 и Windows: синий экран ACPI_BIOS_ERROR — исправлено в T1.1.** Если у вас T1, обновитесь из меню с флешки на T2.3.
   Если после синего экрана компьютер завис на заставке, держите кнопку питания 5 секунд, включите снова, нажмите Del и
   обновитесь.
 - **Ryzen 4000G и 5000G: перезагрузка из Windows — исправлено в T1.1r.** В T1.1 после «Перезагрузки» Windows на
@@ -203,8 +244,20 @@
 
 # Known issues
 
+Fixes always go into the latest version, now T2.3. **T1, T1.1, T1.1r and T1.2 are early beta versions with known bugs: do not
+install them, take T2.3.**
+
 ## Open
 
+- **"Failed overclock protection" is saved at once.** The switch is written the moment you press it, so it is not in the list of
+  changes, and the menu does not offer to save anything when you leave. In T2.3 that is how it should be: the protection is already
+  on and starts working from the next start. In the next version the switch will go through the usual save (F10) like the other
+  settings.
+- **After a CMOS reset the yellow line about it does not go away by itself.** It says the BIOS settings were reset to factory (CMOS
+  reset) and shows at every power-on, after an update too, until you save the settings in the menu once (F10). The clock is lost in
+  a reset as well: set the date and time.
+- **Do not put an ordinary stick and a SO-DIMM in an adapter into the same channel.** From T2.3 SO-DIMM memory works with the
+  ordinary image, but one channel must hold sticks of one kind. SO-DIMM with T2.3 has not been tested on the board yet.
 - **3-pin fans are not controlled.** All four fan headers of this board always carry 12 V, and the speed changes only
   through the PWM wire of 4-pin fans. A 3-pin fan on any header runs at full speed: that is how the board is built, and no
   firmware can change it. The AUX1_FAN and AUX2_FAN headers run on one output (FAN3) and can only be set together
@@ -265,41 +318,37 @@
   at all ([what to do](DIAGNOSTICS.md#if-the-computer-does-not-start-at-all)).
 - **Code 43 on the built-in graphics next to a card.** After changing the x16 slot bifurcation or the processor, Windows
   may show a yellow mark (code 43) on AMD's built-in graphics: the devices got new numbers. Reinstall the AMD chipset and
-  graphics drivers. The built-in graphics next to a card work only with UEFI video (CSM off, the T2.2 default); with the
+  graphics drivers. The built-in graphics next to a card work only with UEFI video (CSM off, the default from T2.2); with the
   legacy video mode they may show code 43.
 - **An old card without a UEFI driver and a processor with built-in graphics.** With CSM off the built-in graphics give
   the picture at power-on, and the card's monitor stays blank until Windows starts: the CSM safety net does not fire,
   because the built-in graphics have a UEFI driver. Turn CSM on (Classic → Boot → "Legacy system support") or plug the
-  monitor into a socket on the board.
-- **An old card without a UEFI driver and a Ryzen without built-in graphics** (one report: Ryzen 3 1200 and Radeon HD 4650,
-  T2.2). After a settings reset or a processor change there are 8 short beeps at every power-on, the BIOS menu is not
-  visible, and the picture appears only at the Windows sign-in: the firmware turns CSM on for such a card but turns it off
-  again at the next start. Fixed for the next version. Until then a card with a UEFI driver is needed.
+  monitor into a socket on the board. From T2.3 the menu finds such a card by itself when it opens and offers to turn CSM on with
+  one button (not tested on the board yet).
 - **Resizable BAR and a Radeon RX 6400: the card stopped giving a picture** (one report: Ryzen 7 5700X, T2.2). It worked for
   two days, then after a shutdown and a start there was no picture, and Windows showed code 12 on the card. With Resizable
-  BAR off the card works. The cause has not been found yet. If the BIOS menu is not visible, another graphics card lets you
-  turn Resizable BAR off.
-- **`shutdown /r /fw` fails with error 203 the first time.** The Windows command "restart into the BIOS settings" may
-  end with error 203 the first time. The computer still opens our menu at the next restart, and from then on the command
-  works at once. The fix is in the next version.
+  BAR off the card works. The cause has not been found yet. T2.3 has a safety net: if there is no picture or the card did not get
+  enough addresses, the firmware turns Resizable BAR off by itself and restarts the computer once (not tested on the board yet). On
+  T2.2, if the BIOS menu is not visible, another graphics card lets you turn Resizable BAR off.
 - **Windows asks to set the PIN again** (two reports; a detailed log comes from a Ryzen 7 2700, T2.2). After installing
   Z3NOVO Secure Boot is off, and the keys in the TPM may be erased, so Windows no longer accepts the PIN. Before
   installing, recall your account password: it lets you sign in and set the PIN again. If it keeps happening, turn Windows
   Fast Startup off (Control Panel → Power Options → "Choose what the power buttons do") or open the BIOS menu only through
-  Restart: in that log the TPM errors came only after Fast Startup, never after ordinary sleep.
+  Restart: in that log the TPM errors came only after Fast Startup, never after ordinary sleep. In T2.3 the firmware is gentler with
+  the TPM: leaving the menu without changes no longer restarts the computer, and after settings are saved Windows starts afresh
+  instead of going on with its old session. Whether this helps has not been tested on the board yet.
 - **Linux and the NVIDIA driver: the computer may not wake up** (Ryzen 5 5600, GeForce GTX 1050 Ti, Zorin OS 18, driver
   580, T2.2). In a Wayland session the screen went black before the sleep even began; in an Xorg session short sleeps
   worked, but after almost 10 hours the system hung on waking. With the nouveau driver the computer slept for 8 hours and
   woke up. It looks like the NVIDIA driver, but that has not been proved yet.
 - **Athlon 3000G, Athlon PRO 300GE and Ryzen 3 3200G: sometimes an extra restart during a restart.** The screen stays black
-  for a second or two longer, then the computer starts as usual. AMD's code does this and it is harmless; the F11 report
-  lists such a start as one that did not reach the OS. One computer with an Athlon 3000G (T2.2) once hung on a restart, and
+  for a second or two longer, then the computer starts as usual. AMD's code does this and it is harmless. T2.3 still has it, but
+  the F11 report now plainly calls it AMD's restart and not a fault (on T2.2: a start that did not reach the OS). One computer with an Athlon 3000G (T2.2) once hung on a restart, and
   pulling the cord helped; the cause has not been found.
-- **"Active cores" is greyed out on the Ryzen 1000 and 2000** (T2.2). It happens after the firmware has put the factory
-  values back by itself following a failed overclock. Fixed for the next version.
 - **First start with memory that does not suit: then neither picture nor beeps** (one report: Ryzen 3 2200G, T2.2). The
   first start hung with one of the sticks, and the computer went silent even without memory; the battery did not help.
-  Writing Z3NOVO with the programmer once more and starting with another stick did.
+  Writing Z3NOVO with the programmer once more and starting with another stick did. The cause has not been found yet, and T2.3
+  does not fix it.
 - **"Which systems to boot" once changed to Legacy only by itself** (one report): after saving UEFI only and restarting,
   the item showed Legacy only; the second time the value stayed. Neither the firmware nor the menu changes this item by
   itself, and the cause has not been found yet. If it happens to you, make an F11 report right away and send it.
@@ -309,10 +358,10 @@
 - **"Fine clock control" = "On" with the Ryzen 4000G: sleep and a blue screen** (one report: Ryzen 5 PRO 4650G,
   T2.2). With "On" the computer does not go to sleep (the screen goes dark, the fans keep spinning, and it does not wake
   up), and Windows crashes with a blue screen; with "Auto" everything works. Leave it at "Auto" (Classic → Processor →
-  "Fine clock control"). Contrary to the T2.0 notes, with "Auto" the Linux amd-pstate driver does not start on this
+  "Fine clock control"); from T2.3 the menu itself warns about it too. Contrary to the T2.0 notes, with "Auto" the Linux amd-pstate driver does not start on this
   processor yet: acpi-cpufreq drives the clocks, and boost works as usual.
-- **Before release every version is tested only with a Ryzen 3 2200G** on an AM4P2MS revision 1.1 board; T2.2 was also
-  tested after its release with a Ryzen 7 2700 and a Ryzen 5 5600. What has been checked on other processors is in
+- **Before release every version is tested only with a Ryzen 3 2200G** on an AM4P2MS revision 1.1 board. Before
+  its release T2.3 was tested on Linux, not in Windows yet. T2.2 was also tested after its release with a Ryzen 7 2700 and a Ryzen 5 5600. What has been checked on other processors is in
   [the tested list](TESTED.md). There are no reports about other board revisions.
 - **Not every memory stick starts on this board.** A single-rank 16 GB stick built on 16 Gbit chips (AMD R7 16G
   DDR4-2666, Nanya chips) does not start on it with any firmware, Lenovo's own included: beeps and a restart in a loop.
@@ -323,22 +372,56 @@
 - **"3G" of graphics memory with CSM on** is dangerous, see [board limits](LIMITS.md), section 4. On the Ryzen 2000G/3000G
   our menu does not offer 3, 6 or 12 GB.
 
+## Fixed in T2.3
+
+Where something has not been tested on the board yet, the text says so. If you had one of these problems, update to T2.3 and tell
+us whether it is gone.
+
+- **The menu was slow with a graphics card** (Ryzen 5 5600 and GeForce GTX 1050 Ti). The firmware did not turn on the fast write
+  mode for video memory. Checked on that computer with a test build: a frame takes 3 ms to draw instead of 42.
+- **The memory maker was "Unknown".** Goodram, SK hynix, Netac, Lexar, KingSpec and some 40 more brands are now shown by name.
+  Confirmed on a Ryzen 3 2200G with Goodram sticks.
+- **An old card without a UEFI driver and a Ryzen without built-in graphics** (one report: Ryzen 3 1200 and Radeon HD 4650,
+  T2.2). After a settings reset or a processor change there were 8 short beeps at every power-on, the BIOS menu was not visible,
+  and the picture appeared only at the Windows sign-in: the firmware turned CSM on for such a card but turned it off again at the
+  next start. In T2.3 CSM stays on. Fixed in T2.3, not confirmed on a real board yet.
+- **`shutdown /r /fw` failed with error 203 the first time.** The Windows command "restart into the BIOS settings" ended with an
+  error the first time. Fixed in T2.3, not confirmed in Windows yet.
+- **"Active cores" went grey on the Ryzen 1000 and 2000** (T2.2) after the rollback of a failed overclock. The choices now also
+  show how the cores are split between the core blocks, for example "4 cores (2 + 2)". Shut the computer down completely before
+  choosing again. Fixed in T2.3, not confirmed on a real board yet.
+- **The menu was slow on a 4K monitor.** It now draws at 1920×1080 and doubles the picture. Fixed in T2.3, not confirmed on a real
+  board yet.
+- **Ryzen 1000 and 2000 without built-in graphics: a slow link to the chipset**, 2.5 GT/s instead of 8; USB, SATA and the network
+  go through it. Fixed in T2.3, not confirmed on a real board yet. If USB, SATA or the network start to fail after the update, set
+  "PCIe slot speed" to "Gen 2" and write to us.
+- **XMP could not be chosen with a pair of Kingston HyperX FURY and Kingston FURY** (KHX… and KF…): it is the same stick under its
+  old and new name. Fixed in T2.3, not confirmed on a real board yet.
+- **Your own PBO numbers (PPT, TDC, EDC) were saved but did nothing:** PBO also had to be set to Manual. The menu now does that by
+  itself. Fixed in T2.3, not confirmed on a real board yet.
+- **Overclocking the built-in graphics was closed** on the Ryzen 5 PRO 5655G, Ryzen 7 PRO 5755G and a few more models: the menu did
+  not know them. Fixed in T2.3, not confirmed on a real board yet.
+- **Graphics cards on mobile chips were shown by number,** for example "NVIDIA 249D". Fixed in T2.3, not confirmed on a real board
+  yet.
+- **The fans were not controlled where the system does not turn ACPI on** (memtest86+, UEFI Shell, Linux with `acpi=off`): they
+  froze at the speed they had at that moment. Fixed in T2.3, not confirmed on a real board yet.
+
 ## Fixed in T2.2
 
 - **Ryzen without built-in graphics: the card dropped off before the system started** (the Ryzen 1000, 2000, 3000 and 5000
   without the G; every version up to T2.1). The BIOS splash froze on the monitor although Windows or Linux went on
-  loading: the firmware switched the x16 slot's reference clock off before the boot loader. The cure is updating to T2.2;
+  loading: the firmware switched the x16 slot's reference clock off before the boot loader. The cure is updating to T2.3;
   the BIOS menu (Del) works with the card meanwhile, so you can update from it.
 - **Processors with built-in graphics and a card** (Ryzen 2000G–5000G, Athlon; T2.0 and T2.1). With "Both graphics at
   once: Off" there was no picture, an Athlon restarted in a loop, and a Ryzen 4000G or 5000G could stop starting at all,
   even without the card. The firmware erased the mark AMD turns the built-in graphics off with. The cure is updating to
-  T2.2. While T2.0 or T2.1 is on, set "Both graphics at once" to Auto before putting the card in. If a board with a Ryzen
-  4000G or 5000G no longer starts even without the card, update to T2.2 with another processor the board starts with:
-  the update writes the processor's memory settings block from the file. No other processor at hand — write T2.2 with a
+  T2.3. While T2.0 or T2.1 is on, set "Both graphics at once" to Auto before putting the card in. If a board with a Ryzen
+  4000G or 5000G no longer starts even without the card, update to T2.3 with another processor the board starts with:
+  the update writes the processor's memory settings block from the file. No other processor at hand — write T2.3 with a
   programmer ([how](FLASHING.md#first-install)).
 - **The AUX fans sped up by themselves** (T2.1). The stall guard took a failed speed reading (a 3-pin fan on AUX2 gives
   many) for a stop: the FAN3 output now and then got 2 seconds at full speed and was raised by 10 % until a restart —
-  from 25 % to full speed within a few hours. The cure is updating to T2.2.
+  from 25 % to full speed within a few hours. The cure is updating to T2.3.
 - **Stock BIOS text flashed up before our window**: "No option to boot to", "System Configuration Changed" or "Memory OC
   fail", after clearing CMOS and a failed memory speed with a 10-second wait as well. T2.2 shows none of it; a yellow line
   under the logo tells about a CMOS reset and a failed memory overclock.
@@ -392,7 +475,9 @@
 
 ## Fixed earlier
 
-- **T1 and Windows: blue screen ACPI_BIOS_ERROR — fixed in T1.1.** If you have T1, update from the menu with a USB stick.
+Everything below is about the early beta versions T1.x. If you have one of them, update straight to T2.3.
+
+- **T1 and Windows: blue screen ACPI_BIOS_ERROR — fixed in T1.1.** If you have T1, update to T2.3 from the menu with a USB stick.
   If the computer hangs on the logo after the blue screen, hold the power button for 5 seconds, turn it on again, press
   Del and update.
 - **Ryzen 4000G and 5000G: restart from Windows — fixed in T1.1r.** On T1.1, after Restart, Windows on a Ryzen 4000G

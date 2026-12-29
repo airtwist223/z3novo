@@ -1,7 +1,253 @@
 # История версий / Changelog
 
 Новые версии сверху. T1, T2 и так далее — тестовые версии; 1.0 будет первой стабильной.
+T1, T1.1, T1.1r и T1.2 — ранние бета-версии с известными ошибками: не ставьте их, берите T2.3.
 Newest first. T1, T2 and so on are test versions; 1.0 will be the first stable one.
+T1, T1.1, T1.1r and T1.2 are early beta versions with known bugs: do not install them, take T2.3.
+
+## T2.3 — новое меню и разгон без лишних запретов
+
+В T2.3 вошло всё из T2.2. Главный экран меню нарисован заново и больше не тормозит с видеокартой и на мониторе 4K.
+Разгон: вместо запретов — предупреждения, а ядра можно разгонять и на Ryzen 1000, 2000, 3000 и 5000. Памяти можно
+задать до 4400. Исправлены перезагрузка в BIOS из Windows, сброс PIN Windows Hello и старые видеокарты без UEFI.
+
+**Проверено не всё.** Большая часть нового разгона ещё не пробовалась на живых платах — список в конце.
+
+### Что нового
+
+**Меню**
+- **Главный экран нарисован заново.** Процессор, планки памяти, вентилятор и видеокарта показаны рисунком: видно, в какой
+  слот вставлена планка, куда поставить вторую и крутится ли вентилятор. Рядом с температурой написано, нормальная ли она:
+  меню сравнивает её с пределом именно вашего процессора. Быстрые настройки стоят столбцом справа, их можно убрать:
+  «Настроить» → «Показывать». График температуры за минуту остался в окне «Состояние».
+- **Меню больше не тормозит с видеокартой.** С некоторыми картами кадр рисовался в десятки раз медленнее: прошивка
+  оставляла их память изображения без ускоренной записи. Теперь меню включает её при запуске и возвращает как было при
+  выходе.
+- **Монитор 4K.** Меню рисуется как на Full HD, каждая точка выводится квадратом 2×2: не тормозит (было около 5 кадров в
+  секунду), и текст не мельчит. 5K выглядит как 2560×1440, 8K — как Full HD.
+- **Подсказки в Классике не обрезаются:** длинная показывается целиком или прокручивается колесом мыши, а после Tab — стрелками.
+- **В F9 видно, какой это диск:** под записью — модель и размер. Два «Windows Boot Manager» больше не перепутать.
+- **Одинаковые планки — одной строкой** со списком слотов. Раньше при четырёх планках были видны только две.
+- **Меню знает все Ryzen 4000G и 5000G для AM4,** включая PRO, GE, 5500GT и 5600GT: показывает буст и число ядер графики.
+- **Имена видеокарт на мобильных чипах:** «RTX 3070 Mobile», «RX 7600M XT», а не номер чипа.
+
+**Разгон**
+- **Предупреждения вместо запретов.** Своя частота и напряжение ядер больше не ограничены пределами меню: верх — 1,55 В и
+  6375 МГц, то есть всё, что вообще можно задать процессору. Встроенная графика — до 3000 МГц и 1,55 В. Это не значит, что
+  так можно работать: питание процессора на плате рассчитано на 65 Вт, без радиаторов и датчика температуры, а высокое
+  напряжение изнашивает процессор. Всё выше заводских значений — на ваш страх и риск.
+- **Ядра можно разгонять на Ryzen 1000 и 2000 без встроенной графики** (1500X, 2600, 2700 и другие) **и на Ryzen 3000 и
+  5000** — с графикой и без, кроме X3D. Буст при этом выключается.
+- **Свои пределы PBO** (PPT, TDC, EDC, множитель) открываются вместе с «Защитой от неудачного разгона», без отдельного
+  переключателя, и действуют сразу. Раньше числа сохранялись, но не работали, пока PBO не поставишь «Вручную».
+- **Прибавка к бусту до +200 МГц на Ryzen 4000G и 5000G.** Напряжение выбирает сам процессор. Помогает в основном
+  одному-двум ядрам.
+- **Curve Optimizer:** отдельно по ядрам и в плюс на Ryzen 5000, для встроенной графики — на Ryzen 5000G.
+- **Ryzen 4000GE и 5000GE больше не привязаны к 35 Вт:** в «Режиме мощности» можно выбрать 35, 45 или 65 Вт. На Ryzen 3
+  4300GE с 65 Вт частота на всех ядрах выросла с 3,83 до 3,92 ГГц. Тепла и шума тоже больше.
+- **«Режим мощности» и ECO Mode на Ryzen 3000 и 5000 без графики.** Процессоры на 95–105 Вт по-прежнему работают в классе
+  65 Вт; полную мощность включает отдельный пункт «Полная мощность 95–105 Вт».
+- **Разгон графики и режим «Эко» на моделях, которых меню раньше не знало:** Ryzen 5 PRO 5655G, Ryzen 7 PRO 5755G, Ryzen 5
+  PRO 4655G, Ryzen 5 5605G и других похожих.
+- **«Питание контроллера памяти»** показывает «Авто» вместо ложных «1,550 В»; своё значение — от 0,900 до 1,544 В.
+- **«Точное управление частотой» (CPPC): оставьте «Авто».** С «Вкл» на Ryzen 4000G замечены зависание при уходе в сон и
+  синий экран в Windows, меню теперь об этом предупреждает.
+
+Защита от неудачного разгона осталась: если компьютер не запустится 3 раза подряд, прошивка сама вернёт «Авто» (около
+4 минут). Если он запускается, но падает уже в системе, откат не поможет: нажмите Del при включении и верните «Авто».
+
+**Память**
+- **Своя частота — до 4400 на Ryzen 3000, 5000, 4000G и 5000G** (было 3600), **до 4200 на Ryzen 2000 и до 4000 на Ryzen
+  1000, 2000G, 3000G и Athlon** (было 3200). Памяти на этой плате всегда 1,2 В, поэтому выше 3600 заводятся немногие
+  планки. Выше 3600 поставьте «Частоту Infinity Fabric» на половину скорости памяти (3800 → 1900), иначе память станет
+  медленнее, а не быстрее. Не завелась — прошивка сама вернёт заводскую частоту.
+- **XMP с планками Kingston HyperX FURY и Kingston FURY вместе.** Это одна и та же память, после переименования в 2021 году
+  изменилось только начало номера. Меню считало планки разными и закрывало «Профиль».
+- **Память SO-DIMM в переходнике** работает с обычной прошивкой на Ryzen 1000, 2000, 2000G, 3000G и Athlon. Обычную планку и
+  SO-DIMM в один канал не ставьте.
+- **Производитель памяти больше не «Unknown»:** Goodram, SK hynix, Netac, Lexar, KingSpec и ещё около 40 марок называются по
+  имени в меню, в Windows и в Linux.
+- **Новый пункт «Исправление ошибок (ECC)»** (Классика → Память). Нужны планки ECC UDIMM и процессор с ECC: Ryzen PRO с
+  графикой или Ryzen без графики. Разведены ли линии ECC на этой плате, пока не известно: это покажет отчёт F11.
+
+**Загрузка и Windows**
+- **Перезагрузка в BIOS из Windows** (`shutdown /r /fw` и «Параметры встроенного ПО UEFI») срабатывает с первого раза. На
+  свежей прошивке первая попытка давала ошибку 203.
+- **PIN Windows Hello не должен слетать** после быстрого запуска: прошивка больше не перезапускает компьютер там, где это
+  сбивало модуль TPM. Выход из меню без изменений просто продолжает загрузку.
+- **После сохранения настроек или обновления прошивки Windows загружается заново,** а не продолжает старый сеанс на новых
+  настройках.
+- **Новый пункт «Флешка — первой»** (Классика → Загрузка): загрузочная флешка один раз запускается раньше диска, порядок
+  загрузки не меняется. «Без экрана» — только когда нет изображения, «Всегда» — и с монитором. Заводское — выкл.
+- **Новый пункт «Писк, если нет монитора»:** «Выкл» убирает 8 писков при включении у компьютера без монитора.
+- **«Сколько ядер включено» на Ryzen 1000 и 2000 без графики** больше не становится серым после отката разгона, а варианты
+  подписаны с раскладкой: «4 ядра (2 + 2)».
+
+**Видеокарты и слоты**
+- **Старая видеокарта без UEFI больше не теряет изображение после сброса настроек.** T2.2 после замены процессора или вынутой
+  батарейки включала для неё CSM, а на следующем запуске сама выключала: картинка была один раз, потом 8 писков и чёрный
+  экран. Если у процессора есть своя графика, меню само подскажет, что карте нужен CSM, и включит его одной кнопкой.
+- **Resizable BAR.** Если с ним нет изображения, прошивка сама выключит его и один раз перезапустит компьютер. Если
+  настройку не удалось прочитать, он считается выключенным, а не включённым.
+- **Ryzen 1000 и 2000 без графики: канал к чипсету снова на полной скорости** — 8 ГТ/с вместо 2,5. Через него идут USB, SATA
+  и сеть, разница заметна, когда они работают одновременно. Если они начнут сбоить, поставьте «Скорость слотов PCIe» = «Gen 2».
+- **«Второй разъём DisplayPort» в режиме «HDMI» проверен:** 4K 60 Гц и HDR при 4K 30 Гц с пассивным кабелем.
+
+**Вентиляторы и отчёты**
+- **Вентиляторы регулируются и без ACPI:** в memtest86+, UEFI Shell и Linux с `acpi=off`. Раньше обороты там застывали, и
+  защита «от 85 °C — полные» не срабатывала.
+- **Отчёт F11** показывает, сколько адресов получила видеокарта, ECC по каналам, ускоренную запись изображения и новые
+  пункты. Скрипт для Windows (`z3report.ps1` 1.1) пишет время внезапных выключений и сна.
+
+**Как обновиться**
+- С T2.2 — из меню с флешки, как обычно ([по шагам](docs/FLASHING.md)). Настройки сохраняются. Первый запуск может быть
+  дольше: прошивка заново подбирает настройки памяти.
+
+### Ограничения
+- «Защита от неудачного разгона» записывается сразу, как только вы щёлкнули переключатель: в списке изменений её нет, и при
+  выходе меню о ней не спросит. В следующей версии она будет сохраняться вместе с остальными настройками.
+- Разгон выше заводских значений — на ваш страх и риск, подробнее — в разделе 6 [ограничений платы](docs/LIMITS.md).
+- [Известные проблемы](docs/KNOWN_ISSUES.md).
+
+### Что проверено
+- На плате автора (AM4P2MS, Ryzen 3 2200G, 2 × 8 ГБ на 2133, Linux): обновление из меню, новый главный экран, 9,5 минуты теста
+  памяти без ошибок, нагрузка на все ядра (до 69 °C) и вентилятор, сон 2 раза, перезагрузка 3 раза, сеть 1 Гбит, отчёт F11.
+  Это проверено на предыдущих сборках T2.3: в выпущенной с тех пор изменилось только меню.
+- На плате автора с Ryzen 5 5600 и GTX 1050 Ti, пробной сборкой: меню с видеокартой не тормозит.
+- В эмуляторе: 230 сценариев меню, обновление с T1.2–T2.2 и возврат на T2.0–T2.2 (расчёт записи).
+
+### Что ещё не проверено
+- Windows на самой T2.3, в том числе сон, быстрый запуск и PIN.
+- T2.3 на всех процессорах, кроме Ryzen 3 2200G.
+- На живых платах: новый разгон ядер, прибавка к бусту, Curve Optimizer по ядрам и в плюс, свои пределы PBO; память выше
+  прежних пределов; ECC; SO-DIMM; канал к чипсету на 8 ГТ/с; страховка старых видеокарт и Resizable BAR.
+
+Попробовали — [расскажите](docs/HOW_TO_REPORT.md), даже если всё работает.
+
+## T2.3 — a new menu, and overclocking without needless locks
+
+T2.3 has everything from T2.2. The menu's home screen is drawn anew and is no longer slow with a graphics card or on a 4K
+monitor. Overclocking has warnings instead of locks, and the cores of the Ryzen 1000, 2000, 3000 and 5000 can be
+overclocked too. Memory can be set up to 4400. Restarting into the BIOS from Windows, the lost Windows Hello PIN and old
+graphics cards without UEFI are fixed.
+
+**Not everything is tested.** Most of the new overclocking has not been tried on real boards yet: see the list at the end.
+
+### What is new
+
+**Menu**
+- **The home screen is drawn anew.** The processor, the memory sticks, the fan and the graphics card are pictures now: you
+  see which slot a stick is in, where the second one goes and whether the fan is turning. Next to the temperature the menu
+  says whether it is normal: it compares it with the limit of your own processor. The quick settings stand in a column on
+  the right and can be hidden: «Customize» → «Show». The one-minute temperature chart is still in the «Health» window.
+- **The menu is no longer slow with a graphics card.** With some cards a frame was drawn tens of times slower: the firmware
+  left their picture memory without fast writes. Now the menu turns them on when it starts and puts things back when it
+  exits.
+- **4K monitors.** The menu is drawn as on Full HD, and each dot is shown as a 2×2 square: it is no longer slow (it was about
+  5 frames a second), and the text is not tiny. 5K looks like 2560×1440, 8K like Full HD.
+- **Hints in Classic are no longer cut off:** a long one is shown in full or scrolls with the mouse wheel, or with the arrow
+  keys after Tab.
+- **F9 shows which disk an entry is on:** the model and size are under it, so two «Windows Boot Manager» entries can be told
+  apart.
+- **Identical sticks are one line** with a list of their slots. With four sticks only two used to be shown.
+- **The menu knows every Ryzen 4000G and 5000G for AM4,** the PRO, GE, 5500GT and 5600GT included: it shows the boost clock and
+  the number of graphics cores.
+- **Names of graphics cards with laptop chips:** «RTX 3070 Mobile», «RX 7600M XT», not the chip number.
+
+**Overclocking**
+- **Warnings instead of locks.** Your own core clock and voltage are no longer held by limits of the menu: the top is 1.55 V
+  and 6375 MHz, all that a processor can be asked for. The built-in graphics go up to 3000 MHz and 1.55 V. That does not mean
+  you can run at such values: the board's processor power stage is made for 65 W, with no heatsinks and no temperature
+  sensor, and a high voltage wears a processor out. Anything above the stock values is at your own risk.
+- **Cores can be overclocked on the Ryzen 1000 and 2000 without built-in graphics** (1500X, 2600, 2700 and others) **and on the
+  Ryzen 3000 and 5000,** with graphics or without, X3D excepted. Boost goes off with it.
+- **PBO limits of your own** (PPT, TDC, EDC, the scalar) open together with «Failed overclock protection», with no separate
+  switch, and work at once. Before, the numbers were saved but did nothing until PBO was set to Manual.
+- **A boost override of up to +200 MHz on the Ryzen 4000G and 5000G.** The processor still chooses the voltage. It mostly helps
+  one or two cores.
+- **Curve Optimizer:** per core and positive on the Ryzen 5000, for the built-in graphics on the Ryzen 5000G.
+- **Ryzen 4000GE and 5000GE are no longer tied to 35 W:** «Power mode» offers 35, 45 or 65 W. On a Ryzen 3 4300GE the all-core
+  clock went from 3.83 to 3.92 GHz at 65 W. There is more heat and noise too.
+- **«Power mode» and ECO Mode on the Ryzen 3000 and 5000 without graphics.** 95–105 W processors still run in the 65 W class;
+  a separate item, «Full power, 95–105 W», turns full power on.
+- **Graphics overclocking and the «Eco» mode on models the menu did not know:** the Ryzen 5 PRO 5655G, Ryzen 7 PRO 5755G, Ryzen 5
+  PRO 4655G, Ryzen 5 5605G and others like them.
+- **The memory controller voltage** shows Auto instead of a false «1.550 V»; a value of your own goes from 0.900 to 1.544 V.
+- **«Fine clock control» (CPPC): leave it on Auto.** With «On» a Ryzen 4000G was seen to hang going to sleep and to show a blue
+  screen in Windows; the menu now warns about it.
+
+The guard against a failed overclock stays: if the computer fails to start 3 times in a row, the firmware sets Auto again by
+itself (about 4 minutes). If it starts but crashes in the system, the rollback cannot help: press Del at power-on and set Auto
+again.
+
+**Memory**
+- **A speed of your own goes up to 4400 on the Ryzen 3000, 5000, 4000G and 5000G** (it was 3600), **up to 4200 on the Ryzen 2000
+  and up to 4000 on the Ryzen 1000, 2000G, 3000G and Athlon** (it was 3200). The memory on this board always gets 1.2 V, so few
+  sticks start above 3600. Above 3600 set «Infinity Fabric clock» to half the memory speed (3800 → 1900), or the memory gets
+  slower, not faster. If it does not start, the firmware goes back to the stock speed by itself.
+- **XMP with Kingston HyperX FURY and Kingston FURY sticks together.** They are the same memory: the 2021 renaming changed only
+  the start of the part number. The menu took them for different sticks and locked «Profile».
+- **SO-DIMM memory in an adapter** works with the ordinary firmware on the Ryzen 1000, 2000, 2000G, 3000G and Athlon. Do not put an
+  ordinary stick and a SO-DIMM into the same channel.
+- **Memory makers are no longer «Unknown»:** Goodram, SK hynix, Netac, Lexar, KingSpec and about 40 other brands are named in the
+  menu, in Windows and in Linux.
+- **New item «Error correction (ECC)»** (Classic → Memory). It needs ECC UDIMM sticks and a processor with ECC: a Ryzen PRO with
+  graphics or a Ryzen without graphics. Whether this board wires the ECC lines is not known yet: the F11 report will show it.
+
+**Boot and Windows**
+- **Restarting into the BIOS from Windows** (`shutdown /r /fw` and «UEFI Firmware Settings») works the first time. On a fresh
+  firmware the first try used to fail with error 203.
+- **The Windows Hello PIN should no longer be lost** after fast startup: the firmware no longer restarts the computer where that
+  upset the TPM. Leaving the menu with no changes simply goes on with the boot.
+- **After you save settings or update the firmware, Windows starts afresh** instead of resuming its old session on the new
+  settings.
+- **New item «USB stick first»** (Classic → Boot): a bootable stick starts before the disk, once; the boot order stays as it is.
+  «No screen»: only when there is no picture; «Always»: with a monitor too. Off by default.
+- **New item «Beep if there is no monitor»:** «Off» removes the 8 beeps at power-on on a computer that runs without a monitor.
+- **«Active cores» on the Ryzen 1000 and 2000 without graphics** no longer turns grey after an overclock rollback, and the choices
+  show the core layout: «4 cores (2 + 2)».
+
+**Graphics cards and slots**
+- **An old graphics card without UEFI no longer loses its picture after a settings reset.** After a processor change or a removed
+  battery, T2.2 turned CSM on for it but turned it off again at the very next start: the picture came once, then 8 beeps and a black
+  screen. If the processor has graphics of its own, the menu says that the card needs CSM and turns it on with one button.
+- **Resizable BAR.** If there is no picture with it, the firmware turns it off by itself and restarts the computer once. If the
+  setting cannot be read, it now counts as off, not on.
+- **Ryzen 1000 and 2000 without graphics: the chipset link is back at full speed,** 8 GT/s instead of 2.5. USB, SATA and the network
+  go through it, and the difference shows when they are busy together. If they misbehave, set «PCIe slot speed» to «Gen 2».
+- **«Second DisplayPort socket» in HDMI mode is checked:** 4K 60 Hz, and HDR at 4K 30 Hz, with a passive cable.
+
+**Fans and reports**
+- **The fans are steered without ACPI too:** in memtest86+, the UEFI Shell and Linux with `acpi=off`. Before, the speed froze there,
+  and the «full speed from 85 °C» guard did not work.
+- **The F11 report** shows the address space the graphics card got, ECC per channel, fast picture writes and the new items. The
+  Windows script (`z3report.ps1` 1.1) shows the times of sudden shutdowns and of sleep.
+
+**How to update**
+- From T2.2: from the menu with a USB stick, as usual ([step by step](docs/FLASHING.md)). Your settings are kept. The first start may
+  take longer: the firmware trains the memory again.
+
+### Limits
+- «Failed overclock protection» is written as soon as you click the switch: it is not in the list of changes, and the menu does not
+  ask about it when you leave. In the next version it will be saved together with the other settings.
+- Overclocking above the stock values is at your own risk; more in section 6 of the [board's limits](docs/LIMITS.md).
+- [Known issues](docs/KNOWN_ISSUES.md).
+
+### Tested
+- On the author's board (AM4P2MS, Ryzen 3 2200G, 2 × 8 GB at 2133, Linux): an update from the menu, the new home screen, 9.5 minutes
+  of memory testing with no errors, all-core load (up to 69 °C) and the fan, sleep twice, restart 3 times, the 1 Gbit network, the
+  F11 report.
+  This was checked on earlier builds of T2.3: since then only the menu has changed.
+- On the author's board with a Ryzen 5 5600 and a GTX 1050 Ti, with a trial build: the menu is not slow with a graphics card.
+- In the emulator: 230 menu scenarios, updates from T1.2–T2.2 and the way back to T2.0–T2.2 (the write plan).
+
+### Not tested yet
+- Windows on T2.3 itself, including sleep, fast startup and the PIN.
+- T2.3 on any processor other than the Ryzen 3 2200G.
+- On real boards: the new core overclocking, the boost override, per-core and positive Curve Optimizer, PBO limits of your own;
+  memory above the former limits; ECC; SO-DIMM; the chipset link at 8 GT/s; the safety net for old graphics cards and Resizable BAR.
+
+If you have tried it, [tell us](docs/HOW_TO_REPORT.md), even if everything works.
 
 ## T2.2 — видеокарты, деление слота и чистая загрузка
 
@@ -990,6 +1236,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
 
 ## T1.2 — служебные байты CMOS
 
+> ⚠️ **Ранняя бета с известными ошибками. Не ставьте её, берите T2.3.**
+
 - **Прошивка больше не верит мусору в памяти CMOS.** Память CMOS (та, что держится на батарейке) хранит и служебные
   байты нашей прошивки: журнал запусков, отметки для отчёта F11 и несколько тестовых команд для разработки. Если плата
   пришла с остатками другой прошивки, случайное значение могло совпасть с такой командой. На одной плате из-за этого
@@ -1001,6 +1249,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
   Настройки сохраняются.
 
 ## T1.2 — CMOS service bytes
+
+> ⚠️ **An early beta with known bugs. Do not install it, take T2.3.**
 
 - **The firmware no longer trusts leftovers in CMOS memory.** The battery-backed CMOS memory also holds our firmware's
   service bytes: the boot log, marks for the F11 report and a few test commands for development. When a board came with
@@ -1014,6 +1264,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
 
 ## T1.1r — перезагрузка на Ryzen 4000G и 5000G
 
+> ⚠️ **Ранняя бета с известными ошибками. Не ставьте её, берите T2.3.**
+
 - **Перезагрузка теперь полная на всех процессорах, кроме Ryzen 2000G/3000G и Athlon 200GE/3000G.** В T1.1 она была
   «мягкой», как у Lenovo: процессор сбрасывался не полностью. Ryzen 4000G и 5000G к такому не готовы: на 5000G
   перезагрузка из Windows зависала, а на 4600G после неё Windows тормозила и показывала «Время работы» около 10675199
@@ -1023,6 +1275,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
   сохраняются.
 
 ## T1.1r — restarts on Ryzen 4000G and 5000G
+
+> ⚠️ **An early beta with known bugs. Do not install it, take T2.3.**
 
 - **A restart is now a full one on every processor except the Ryzen 2000G/3000G and Athlon 200GE/3000G.** In T1.1 it
   was a "soft" one, as Lenovo has it: the processor was not reset all the way. The Ryzen 4000G and 5000G are not made for
@@ -1034,6 +1288,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
   Settings are kept.
 
 ## T1.1 — исправления к T1
+
+> ⚠️ **Ранняя бета с известными ошибками. Не ставьте её, берите T2.3.**
 
 - **Windows снова загружается.** На T1 Windows падала при загрузке с синим экраном ACPI_BIOS_ERROR, а следующий старт
   зависал до выключения кнопкой. Причина — наша правка термозоны ACPI: прошивка превращала её в устройство без
@@ -1047,6 +1303,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
 - Обновление с T1: из меню с флешки, как обычно ([как обновить](docs/FLASHING.md#обновление)). Настройки сохраняются.
 
 ## T1.1 — fixes for T1
+
+> ⚠️ **An early beta with known bugs. Do not install it, take T2.3.**
 
 - **Windows boots again.** On T1 Windows stopped at boot with the blue screen ACPI_BIOS_ERROR, and the next start hung
   until the power button was held. The cause was our change to the ACPI thermal zone: the firmware turned it into a
@@ -1062,6 +1320,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
   kept.
 
 ## T1 — первая тестовая версия
+
+> ⚠️ **Ранняя бета с известными ошибками. Не ставьте её, берите T2.3.**
 
 ### Что нового по сравнению с родным BIOS Lenovo
 - Можно ставить процессоры Ryzen вплоть до 5000-й серии (AMD AGESA 1.2.0.F).
@@ -1107,6 +1367,8 @@ Testers have not tried T2.0 yet; what they checked on T1.2 is in [the tested lis
   M.2, Windows.
 
 ## T1 — first test version
+
+> ⚠️ **An early beta with known bugs. Do not install it, take T2.3.**
 
 ### What is new compared with Lenovo's BIOS
 - Ryzen processors up to the 5000 series can be fitted (AMD AGESA 1.2.0.F).

@@ -27,7 +27,7 @@ Set-StrictMode -Off
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$Version = '1.0'
+$Version = '1.1'
 $ScriptPath = $PSCommandPath   # captured here, at script level, for the elevated restart
 if (-not $ScriptPath) { $ScriptPath = $MyInvocation.MyCommand.Path }
 $GuidChip = '7a3c5d11-42e9-4f60-9d1b-5e7713a8c402'   # Z3Chip, the firmware driver's log
@@ -54,7 +54,28 @@ not_uefi|Windows загружена не в режиме UEFI|Windows was not st
 no_ip|IP-адреса и имена сетей Wi-Fi не собираются|IP addresses and Wi-Fi network names are not collected
 no_z3vars|переменных Z3Chip и Z3Novo* не видно|no Z3Chip or Z3Novo* variables visible to the OS
 close|Нажмите Enter, чтобы закрыть окно|Press Enter to close this window
-crash_list|Запуски, штатные и внезапные выключения, синие экраны, сначала старые (последние 80)|Starts, clean and unexpected shutdowns, blue screens, oldest first (last 80)
+crash_list|Запуски, штатные и внезапные выключения, синие экраны, уход в сон и пробуждения, сначала старые (последние 80 запусков и сбоев и последние 120 событий сна)|Starts, clean and unexpected shutdowns, blue screens, going to sleep and waking up, oldest first (the last 80 starts and crashes and the last 120 sleep events)
+ev6008|ВНЕЗАПНОЕ ВЫКЛЮЧЕНИЕ: Windows перестала работать, не завершив работу; последний раз она отметила, что работает, в {0}|UNEXPECTED SHUTDOWN: Windows stopped without shutting down; it last noted that it was running at {0}
+ev6008_nt|ВНЕЗАПНОЕ ВЫКЛЮЧЕНИЕ: Windows перестала работать, не завершив работу (время не записано)|UNEXPECTED SHUTDOWN: Windows stopped without shutting down (no time recorded)
+ev42|УХОД В СОН|GOING TO SLEEP
+ev42h|УХОД В ГИБЕРНАЦИЮ|GOING INTO HIBERNATION
+ev107|ВЫХОД ИЗ СНА|BACK FROM SLEEP
+evpt1|ПРОБУЖДЕНИЕ|WOKE UP
+pt1_when|спал с {0} до {1}|slept from {0} to {1}
+pt1_by|разбудило: {0}|woken by: {0}
+pt1_fw|прошивка при пробуждении {0} мс|firmware took {0} ms to wake
+st2|сон S1|sleep S1
+st3|сон S2|sleep S2
+st4|сон (S3)|sleep (S3)
+st5|гибернация (S4)|hibernation (S4)
+st6|выключение (S5)|shutdown (S5)
+ev41_sleep|перед этим запуском компьютер ушёл в сон в {0}, а пробуждения после этого в журнале нет: похоже, сбой случился во сне или при выходе из сна|before this start the computer went to sleep at {0} and no wake-up was logged after that: the crash most likely came in sleep or while waking up
+sleep_sum|уходов в сон: {0}, пробуждений: {1}, сбоев во сне или при выходе из сна: {2}|went to sleep: {0}, woke up: {1}, crashes in sleep or while waking up: {2}
+sleep_failed|События сна не прочитаны|Sleep events could not be read
+sleep_from|События сна здесь только с {0}: более старые не поместились|Sleep events here start at {0} only: older ones did not fit
+mem_fast_tag|выше паспорта|above its rating
+mem_fast|Память работает быстрее, чем на неё рассчитано (строки с пометкой «выше паспорта»: первое число — частота по паспорту модуля, второе — нынешняя). Если у модуля есть профиль XMP на эту частоту (она написана на наклейке), так и задумано. Если нет, это частая причина внезапных перезагрузок и синих экранов: верните в настройках прошивки частоту по паспорту.|Memory runs faster than it is made for (lines marked "above its rating": the first number is the module's rated speed, the second is the speed now). If the module has an XMP profile for this speed (the speed on its label), this is intended. If not, it is a common cause of sudden restarts and blue screens: set the rated speed back in the firmware settings.
+mem_fewer|прошивка перечислила не все модули: Windows видит больше памяти, чем в этом списке|the firmware does not list every module: Windows sees more memory than this list
 elevate_q|Для полного отчёта нужны права администратора: переменные прошивки, мини-дампы, тип подключения мониторов. Перезапустить скрипт с ними? Enter или Д — да, Н — нет.|A full report needs administrator rights: firmware variables, minidumps, monitor connection types. Restart the script with them? Enter or Y for yes, N for no.
 yes_words|д да|y yes
 elevate_started|Открыто окно с правами администратора, отчёт соберётся в нём. Это окно можно закрыть.|A window with administrator rights is open; the report is collected there. You can close this one.
@@ -63,7 +84,7 @@ elevate_failed|Не удалось перезапустить с правами 
 hz_unknown|частота неизвестна (стандартный драйвер)|refresh rate unknown (standard driver)
 gpu_nodriver|драйвер производителя не установлен, работает «Базовый видеоадаптер (Майкрософт)»|the vendor's driver is not installed, the Microsoft Basic Display Adapter is in use
 no_data|нет данных|no data
-collected|Собрано: версия Windows, время загрузки и аптайм; SMBIOS (BIOS, плата, процессор, модули памяти); микрокод; видео и его память (выделенная и общая); мониторы; устройства PCI и устройства с ошибками; сетевые адаптеры (без адресов); диски (модель и объём); сбои, зависания, синие экраны и аппаратные ошибки (WHEA) за 30 дней; события прошивки, ACPI и TPM; ошибки дисков, NTFS и видеодрайвера; список мини-дампов (имена и размеры); переменные UEFI Z3Chip и Z3Novo* (hex, только с правами администратора).|Collected: Windows version, boot time and uptime; SMBIOS (BIOS, board, CPU, memory modules); microcode; graphics and its memory (dedicated and shared); monitors; PCI devices and devices with problems; network adapters (no addresses); disks (model and size); crashes, hangs, blue screens and hardware errors (WHEA) over 30 days; firmware, ACPI and TPM events; disk, NTFS and display driver errors; the minidump list (names and sizes); UEFI variables Z3Chip and Z3Novo* (hex, administrator only).
+collected|Собрано: версия Windows, время загрузки и аптайм; SMBIOS (BIOS, плата, процессор, модули памяти); микрокод; видео и его память (выделенная и общая); мониторы; устройства PCI и устройства с ошибками; Resizable BAR и окна адресов (память видеокарт, мостов и корневых мостов PCI); сетевые адаптеры (без адресов); диски (модель и объём); сбои, зависания, синие экраны, уход в сон и пробуждения, аппаратные ошибки (WHEA) за 30 дней; события прошивки, ACPI и TPM; ошибки дисков, NTFS и видеодрайвера; список мини-дампов (имена и размеры); переменные UEFI Z3Chip и Z3Novo* (hex, только с правами администратора).|Collected: Windows version, boot time and uptime; SMBIOS (BIOS, board, CPU, memory modules); microcode; graphics and its memory (dedicated and shared); monitors; PCI devices and devices with problems; Resizable BAR and the address windows (the memory of graphics cards, bridges and PCI root bridges); network adapters (no addresses); disks (model and size); crashes, hangs, blue screens, going to sleep and waking up, hardware errors (WHEA) over 30 days; firmware, ACPI and TPM events; disk, NTFS and display driver errors; the minidump list (names and sizes); UEFI variables Z3Chip and Z3Novo* (hex, administrator only).
 excluded|Исключено: имя компьютера, имена пользователей, серийные номера (и похожие на них уникальные номера в строках SMBIOS), UUID, MAC-адреса (оставлены первые 3 байта), IP-адреса, имена сетей Wi-Fi, пути в папках пользователей (заменены на ~), ключ и код продукта Windows (не читаются вовсе). Скрипт ничего не меняет в системе, не ставит драйверы и не читает термозоны ACPI.|Excluded: computer name, user names, serial numbers (and serial-like unique numbers in SMBIOS strings), UUIDs, MAC addresses (first 3 bytes kept), IP addresses, Wi-Fi names, user folder paths (shown as ~), the Windows product key and product ID (never read). The script changes nothing, installs no drivers and does not read ACPI thermal zones.
 masks|Замены / Masks: <host> <user> <serial> <uuid> <id> <ip> <email> <wifi> <url> <key>, ~ = папка пользователя / user folder, aa:bb:cc:xx:xx:xx = MAC.|
 end_check|Проверьте файл перед отправкой: замазанные места выглядят как <host>, <user>, <ip>, ~ и так далее. Если увидите то, чем не хотите делиться, удалите эту строку.|Check this file before sending it: masked values look like <host>, <user>, <ip>, ~ and so on. If you see anything you do not want to share, delete that line.
@@ -87,6 +108,27 @@ sec_net|Сетевые адаптеры, без адресов|Network adapters,
 sec_disks|Диски|Disks
 sec_sensors|Датчики|Sensors
 sec_efi|Переменные UEFI Z3Chip и Z3Novo*, только чтение|UEFI variables Z3Chip and Z3Novo*, read only
+sec_pcires|Resizable BAR и окна адресов|Resizable BAR and the address windows
+pcires_vars|Переменные прошивки про Resizable BAR (на Z3NOVO Windows их не видит, они есть в отчёте F11)|The firmware's variables about Resizable BAR (on Z3NOVO Windows cannot see them; the F11 report has them)
+fw_only|из Windows не видна: переменная только для прошивки (смотрите отчёт F11, раздел [PCIRES])|not visible to Windows: a firmware-only variable (see the F11 report, section [PCIRES])
+pcires_roots|Корневые мосты PCI (ACPI PNP0A08/PNP0A03): окна адресов, которые дала прошивка|PCI root bridges (ACPI PNP0A08/PNP0A03): the address windows the firmware gave
+pcires_devs|Видеоадаптеры и устройства с кодом 12: их память и мосты над ними (ближний первым)|Display adapters and devices with code 12: their memory and the bridges above them (nearest first)
+res_boot|так задала прошивка при старте, Windows эту память не выдала|set by the firmware at start, Windows did not give it
+res_wmi|Диапазоны взяты из WMI: если два начинаются с одного адреса (мост и видеокарта под ним), у обоих может стоять один размер, а диапазонов от 4 ГБ может не быть|The ranges come from WMI: two ranges that start at the same address (a bridge and the graphics card under it) may show one size, and ranges of 4 GB or more may be missing
+sw_usbf|Флешка — первой|USB stick first
+sw_beep|Писк без монитора|Beep with no monitor
+sw_off|Выкл|off
+sw_on|Вкл|on
+sw_noscreen|Без экрана|no screen
+sw_always|Всегда|always
+sw_default|нет: по умолчанию|none: the default
+sw_uf_odd|не 00–02, как выкл|not 00-02, taken as off
+sw_uf_size|не 1 байт, как выкл|not 1 byte: taken as off
+sw_mb_size|не 1 байт, как вкл|not 1 byte: taken as on
+sw_ze_none|Z3NovoEntry нет|no Z3NovoEntry
+sw_ze_old|без {0}= (старый Z3Entry)|has no {0}= (an older Z3Entry)
+psb_win|не читается из Windows: к этому регистру процессора (SMN PSB_STATUS) Windows пускает только драйвер, а скрипт драйверов не ставит. Смотрите отчёт F11 в меню BIOS или тест-флешку.|not readable from Windows: Windows lets only a driver reach this processor register (SMN PSB_STATUS), and the script installs none. See the BIOS menu's F11 report or the test stick.
+psb_notamd|не AMD: привязки PSB нет|not AMD: no PSB
 sec_end|Конец|End
 '@
 
@@ -108,6 +150,11 @@ function Init-Texts {
 function TR([string]$k) { $t = $Texts[$k]; if ($t) { return $t[0] }; return $k }
 function TE([string]$k) { $t = $Texts[$k]; if ($t) { return $t[1] }; return $k }
 function Tx([string]$k) { $t = $Texts[$k]; if ($t) { return ('{0} / {1}' -f $t[1], $t[0]) }; return $k }
+# Tx with values for the {0}, {1}... in both texts: "English / Russian".
+function TxF([string]$k) {
+    $a = [object[]]$args
+    return ([string]::Format($Inv, (TE $k), $a) + ' / ' + [string]::Format($Inv, (TR $k), $a))
+}
 Init-Texts
 
 if ($PSVersionTable.PSVersion.Major -lt 3) {
@@ -262,7 +309,9 @@ $CmText = @{
 
 # ---------------------------------------------------------------- masking
 
-$KeepGuids = @($GuidChip, $GuidApp, '8be4df61-93ca-11d2-aa0d-00e098032b8c', '4d36e968-e325-11ce-bfc1-08002be10318')
+$KeepGuids = @($GuidChip, $GuidApp, '8be4df61-93ca-11d2-aa0d-00e098032b8c', '4d36e968-e325-11ce-bfc1-08002be10318',
+    'aca9f304-21e2-4852-9875-7ff4881d67a5', 'f26dec72-19cf-4e26-b1ad-0f6aef4f1d47', '01368881-c4ad-4b1d-b631-d57a8ec8db6b',
+    'ec87d643-eba4-4bb5-a1e5-3f3e36b20da9')   # Step-PciRes: PCI_COMMON, AmiOutOfRes, MemCeil., Setup (fixed AMI GUIDs)
 $ReUrl = New-Object Text.RegularExpressions.Regex '(?i)\b[a-z][a-z0-9+.-]*://[^\s''"<>]+'
 $ReEmail = New-Object Text.RegularExpressions.Regex '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'
 $ReWinHome = New-Object Text.RegularExpressions.Regex '(?i)(?:\b[a-z]:)?\\+(?:Users|Documents and Settings)\\+[^\\\s"'':;,]+'
@@ -641,6 +690,97 @@ public static class Z3FwType {
 }
 '@
 
+$ResCode = @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+
+// Read-only questions to the Plug and Play configuration manager: the memory ranges one device was given, its parent and
+// its location. Nothing here changes anything.
+public static class Z3Res {
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+    static extern int CM_Locate_DevNodeW(out uint devInst, string deviceId, uint flags);
+    [DllImport("cfgmgr32.dll")]
+    static extern int CM_Get_First_Log_Conf(out IntPtr logConf, uint devInst, uint flags);
+    [DllImport("cfgmgr32.dll")]
+    static extern int CM_Get_Next_Res_Des(out IntPtr resDes, IntPtr current, uint forResource, IntPtr resourceId, uint flags);
+    [DllImport("cfgmgr32.dll")]
+    static extern int CM_Get_Res_Des_Data_Size(out uint size, IntPtr resDes, uint flags);
+    [DllImport("cfgmgr32.dll")]
+    static extern int CM_Get_Res_Des_Data(IntPtr resDes, byte[] buffer, uint length, uint flags);
+    [DllImport("cfgmgr32.dll")]
+    static extern int CM_Free_Res_Des_Handle(IntPtr resDes);
+    [DllImport("cfgmgr32.dll")]
+    static extern int CM_Free_Log_Conf_Handle(IntPtr logConf);
+    [DllImport("cfgmgr32.dll")]
+    static extern int CM_Get_Parent(out uint parent, uint devInst, uint flags);
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+    static extern int CM_Get_Device_IDW(uint devInst, StringBuilder buffer, uint length, uint flags);
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+    static extern int CM_Get_DevNode_Registry_PropertyW(uint devInst, uint property, out uint type, byte[] buffer, ref uint length, uint flags);
+
+    static uint Node(string id) {
+        uint dn;
+        int cr = CM_Locate_DevNodeW(out dn, id, 0);
+        if (cr != 0) throw new Exception("CM_Locate_DevNode: CONFIGRET " + cr);
+        return dn;
+    }
+
+    // One string per memory range: "start|end|flags|set", hex; set A = given by Windows, B = what the firmware set at
+    // start, read only when Windows gave the device nothing (code 12). MEM_DES and MEM_LARGE_DES (ranges of 4 GB and
+    // more) share the layout: count, type, base (+8), end (+16, inclusive), flags (+24; 4 = prefetchable).
+    public static string[] Mem(string id) {
+        uint dn = Node(id);
+        List<string> res = new List<string>();
+        foreach (uint conf in new uint[] { 2 /* ALLOC_LOG_CONF */, 3 /* BOOT_LOG_CONF */ }) {
+            IntPtr lc;
+            if (CM_Get_First_Log_Conf(out lc, dn, conf) != 0) continue;
+            try {
+                foreach (uint type in new uint[] { 1 /* ResType_Mem */, 7 /* ResType_MemLarge */ }) {
+                    IntPtr cur = lc;
+                    while (true) {
+                        IntPtr next;
+                        if (CM_Get_Next_Res_Des(out next, cur, type, IntPtr.Zero, 0) != 0) break;
+                        if (cur != lc) CM_Free_Res_Des_Handle(cur);
+                        cur = next;
+                        uint size;
+                        if (CM_Get_Res_Des_Data_Size(out size, cur, 0) != 0 || size < 28) continue;
+                        byte[] b = new byte[size];
+                        if (CM_Get_Res_Des_Data(cur, b, size, 0) != 0) continue;
+                        res.Add(BitConverter.ToUInt64(b, 8).ToString("X") + "|" + BitConverter.ToUInt64(b, 16).ToString("X") + "|" +
+                                BitConverter.ToUInt32(b, 24).ToString("X") + "|" + (conf == 2 ? "A" : "B"));
+                    }
+                    if (cur != lc) CM_Free_Res_Des_Handle(cur);
+                }
+            } finally {
+                CM_Free_Log_Conf_Handle(lc);
+            }
+            break;   // the given configuration if there is one, else the one from the start
+        }
+        return res.ToArray();
+    }
+
+    // The parent's device id, or "".
+    public static string Parent(string id) {
+        uint p;
+        if (CM_Get_Parent(out p, Node(id), 0) != 0) return "";
+        StringBuilder sb = new StringBuilder(400);
+        if (CM_Get_Device_IDW(p, sb, (uint)sb.Capacity, 0) != 0) return "";
+        return sb.ToString();
+    }
+
+    // "PCI bus 1, device 0, function 0" and the like, or "".
+    public static string Location(string id) {
+        byte[] b = new byte[1024];
+        uint len = (uint)b.Length;
+        uint type;
+        if (CM_Get_DevNode_Registry_PropertyW(Node(id), 0x0E /* CM_DRP_LOCATION_INFORMATION */, out type, b, ref len, 0) != 0) return "";
+        return Encoding.Unicode.GetString(b, 0, (int)Math.Min(len, (uint)b.Length)).TrimEnd('\0');
+    }
+}
+'@
+
 function Use-Type([string]$Name, [string]$Code) {
     if (-not ($Name -as [type])) { Add-Type -TypeDefinition $Code -Language CSharp -ErrorAction Stop }
 }
@@ -728,7 +868,7 @@ if ($IsAdmin) { $RunAs = 'administrator' }
 $FwType = Get-FwType   # 1 BIOS, 2 UEFI, 0 unknown
 
 $StepNo = 0
-$StepTotal = 18
+$StepTotal = 19
 function Step([string]$Tag, [string]$Key, [scriptblock]$Body) {
     $script:StepNo++
     Write-Host ('  [{0,2}/{1}] {2}' -f $script:StepNo, $StepTotal, (Tx $Key))
@@ -862,6 +1002,14 @@ function Step-Cpu {
     KV 'Microcode now' $mc
     KV 'Microcode from firmware' $mcFw
     $Facts['microcode'] = F '{0}, from firmware {1}' $mc $mcFw
+    # PSB (T2.3): is the processor locked to one maker's firmware key (AMD Platform Secure Boot)? A Ryzen PRO from a
+    # Lenovo, Dell or HP PC can be: it then starts only that maker's signed firmware, and the ordinary Z3NOVO firmware does
+    # not start on it. The fuse register (SMN PSB_STATUS 03810994h, bit 24) is reached through the host bridge's SMN index
+    # register, which Windows opens only to a driver; this script loads none, so it says where the answer is.
+    $psb = Tx 'psb_notamd'
+    if (([string]$Facts['cpu']) -match 'AMD' -or [string](RegVal $k 'VendorIdentifier') -eq 'AuthenticAMD') { $psb = Tx 'psb_win' } # FactOr comes later in the file
+    KV 'CPU vendor lock (PSB)' $psb
+    $Facts['psb'] = $psb
 }
 
 function Step-Memory {
@@ -879,18 +1027,33 @@ function Step-Memory {
     $mods = @(Q 'Win32_PhysicalMemory' @('BankLabel', 'DeviceLocator', 'Capacity', 'Speed', 'ConfiguredClockSpeed', 'Manufacturer',
             'PartNumber', 'SMBIOSMemoryType', 'FormFactor', 'ConfiguredVoltage'))
     Note 'Modules (no serial numbers):'
+    $fast = @()   # "rated -> now" of each module set faster than its rating (Speed: the module's rated speed in SMBIOS)
     foreach ($m in $mods) {
         $sum += [double]$m.Capacity
         $t = $types[[int]$m.SMBIOSMemoryType]
         if (-not $t) { $t = 'type ' + $m.SMBIOSMemoryType }
         $volt = ''
         if ($m.ConfiguredVoltage) { $volt = F ', {0:0.00} V' ([double]$m.ConfiguredVoltage / 1000) }
-        W (F '    {0,-32} {1} {2}, {3} MT/s (configured {4}), {5} {6}{7}' ([string]$m.DeviceLocator + ' / ' + [string]$m.BankLabel) (GiB $m.Capacity) $t `
-                $m.Speed $m.ConfiguredClockSpeed ([string]$m.Manufacturer).Trim() ([string]$m.PartNumber).Trim() $volt)
+        $rated = [int64]0
+        $now = [int64]0
+        [void][int64]::TryParse([string]$m.Speed, [ref]$rated)
+        [void][int64]::TryParse([string]$m.ConfiguredClockSpeed, [ref]$now)
+        $tag = ''
+        if ($rated -gt 0 -and $now -gt $rated) {
+            $tag = '  <-- ' + (Tx 'mem_fast_tag')
+            $fast += (F '{0} -> {1}' $rated $now)
+        }
+        W ((F '    {0,-32} {1} {2}, {3} MT/s (configured {4}), {5} {6}{7}' ([string]$m.DeviceLocator + ' / ' + [string]$m.BankLabel) (GiB $m.Capacity) $t `
+                    $m.Speed $m.ConfiguredClockSpeed ([string]$m.Manufacturer).Trim() ([string]$m.PartNumber).Trim() $volt) + $tag)
     }
+    if ($fast.Count -gt 0) { Note (TR 'mem_fast'); Note (TE 'mem_fast') }
     KV 'Installed' (F '{0} in {1} module(s)' (GiB $sum) $mods.Count)
-    if ($sum -gt 0 -and $cs.TotalPhysicalMemory) { KV 'Not visible to Windows' (F '{0} (firmware, integrated graphics)' (GiB ($sum - [double]$cs.TotalPhysicalMemory))) }
+    if ($sum -gt 0 -and $cs.TotalPhysicalMemory) {
+        $gap = $sum - [double]$cs.TotalPhysicalMemory
+        if ($gap -ge 0) { KV 'Not visible to Windows' (F '{0} (firmware, integrated graphics)' (GiB $gap)) } else { KV 'Modules listed' (Tx 'mem_fewer') }
+    }
     $Facts['memory'] = F '{0} in {1} module(s), Windows sees {2}' (GiB $sum) $mods.Count (GiB $cs.TotalPhysicalMemory)
+    if ($fast.Count -gt 0) { $Facts['memory'] += '; ' + (Tx 'mem_fast_tag') + ': ' + (@($fast | Select-Object -Unique) -join ', ') + ' MT/s' }
 }
 
 function Step-Graphics {
@@ -987,24 +1150,86 @@ function Step-Problems {
     }
 }
 
+# The time of an unexpected shutdown (EventLog 6008) as 'yyyy-MM-dd HH:mm:ss', or ''. It is Windows' last "still running"
+# mark (LastAliveStamp) before the crash. The event's binary data starts with it as a SYSTEMTIME in local time (the same in
+# UTC follows); its first two strings are the same time and date as text in the system's language, with direction marks
+# (U+200E) between the parts: the fall-back.
+function Ev6008Time($e) {
+    $hex = ''
+    $txt = @()
+    try {
+        $x = [xml]$e.ToXml()
+        foreach ($n in @($x.Event.EventData.ChildNodes)) {
+            if ($n.LocalName -eq 'Binary') { $hex = ([string]$n.InnerText) -replace '[^0-9A-Fa-f]', '' }
+            elseif ($n.LocalName -eq 'Data') { $txt += [string]$n.InnerText }
+        }
+    } catch { }
+    if ($hex.Length -ge 32) {
+        $w = @()
+        for ($i = 0; $i -lt 8; $i++) { $w += [Convert]::ToInt32($hex.Substring(4 * $i + 2, 2) + $hex.Substring(4 * $i, 2), 16) }
+        # year, month, day of the week, day, hour, minute, second, ms
+        if ($w[0] -ge 2000 -and $w[0] -le 2100 -and $w[1] -ge 1 -and $w[1] -le 12 -and $w[3] -ge 1 -and $w[3] -le 31 -and $w[4] -le 23 -and $w[5] -le 59 -and $w[6] -le 59) {
+            try { return (New-Object DateTime $w[0], $w[1], $w[3], $w[4], $w[5], $w[6]).ToString('yyyy-MM-dd HH:mm:ss', $Inv) } catch { }
+        }
+    }
+    if ($txt.Count -ge 2) {
+        $s = (($txt[1] + ' ' + $txt[0]) -replace '[\u200E\u200F\u202A-\u202E]', '').Trim()
+        $d = [datetime]0
+        if ([datetime]::TryParse($s, [Globalization.CultureInfo]::CurrentCulture, [Globalization.DateTimeStyles]::None, [ref]$d)) { return $d.ToString('yyyy-MM-dd HH:mm:ss', $Inv) }
+        return $s
+    }
+    return ''
+}
+# SYSTEM_POWER_STATE, as in Kernel-Power 41 SleepInProgress, Kernel-Power 42 and Power-Troubleshooter 1 TargetState:
+# 2 and 3 sleep S1, S2; 4 sleep S3; 5 hibernation S4; 6 shutdown S5. Returns the key of its text, or ''.
+function StKey($v) {
+    $n = [int64]0
+    if (-not [int64]::TryParse([string]$v, [ref]$n)) { return '' }
+    if ($n -ge 2 -and $n -le 6) { return ('st' + $n) }
+    return ''
+}
+# A time from event data ("2026-11-24T02:10:00.1234567Z", UTC with the Z) as local 'yyyy-MM-dd HH:mm:ss', or ''.
+function EvTime($v) {
+    $s = ([string]$v) -replace '[\u200E\u200F\u202A-\u202E]', ''
+    if (-not ($s -match '(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})')) { return '' }
+    try {
+        $kind = [DateTimeKind]::Local
+        if ($s.TrimEnd().EndsWith('Z')) { $kind = [DateTimeKind]::Utc }
+        $d = New-Object DateTime ([int]$Matches[1]), ([int]$Matches[2]), ([int]$Matches[3]), ([int]$Matches[4]), ([int]$Matches[5]), ([int]$Matches[6]), $kind
+        return $d.ToLocalTime().ToString('yyyy-MM-dd HH:mm:ss', $Inv)
+    } catch { return '' }
+}
+
 function Step-Crashes {
     $c41 = 0; $c41bc = 0; $c41pb = 0; $c6008 = 0; $c1001 = 0
+    $c42 = 0; $c107 = 0; $cPt1 = 0; $c41sleep = 0
     Note ((Tx 'crash_list') + ':')
     $cond = '(' + (Prov @('EventLog')) + ' and (EventID=6005 or EventID=6006 or EventID=6008)) or (' +
     (Prov @('Microsoft-Windows-Kernel-Power')) + ' and EventID=41) or (' +
     (Prov @('Microsoft-Windows-WER-SystemErrorReporting')) + ' and EventID=1001) or (' +
     (Prov @('User32')) + ' and EventID=1074)'
     $ev = Get-Ev 'System' $cond 80
-    if ($ev.Count -eq 0) { Note ('  ' + (Tx 'none')) }
-    foreach ($e in $ev) {
+    # Going to sleep and waking up (T2.3): read apart, so that a computer that sleeps often does not push its
+    # crashes out of the 80, then put in the log's own order (record numbers: the order the crash list always had).
+    $sl = @()
+    $slOk = $true
+    try {
+        $sl = Get-Ev 'System' ('(' + (Prov @('Microsoft-Windows-Kernel-Power')) + ' and (EventID=42 or EventID=107)) or (' +
+            (Prov @('Microsoft-Windows-Power-Troubleshooter')) + ' and EventID=1)') 120
+    } catch { $slOk = $false; Note ('  ' + (Tx 'sleep_failed') + ': ' + (ErrText $_)) }
+    $all = @(@($ev) + @($sl) | Sort-Object RecordId)
+    if ($all.Count -eq 0) { Note ('  ' + (Tx 'none')) }
+    $pend = ''   # when the computer last went to sleep (S1-S3) with no wake-up, clean shutdown or restart logged after it
+    $boot = ''   # $pend as it was when this start began (6005): the start's Kernel-Power 41 is logged after its 6005
+    foreach ($e in $all) {
         $h = '    ' + (EvHead $e) + '  '
         switch ($e.Id) {
-            6005 { W ($h + 'START (event log service started)') }
-            6006 { W ($h + 'clean shutdown') }
+            6005 { $boot = $pend; $pend = ''; W ($h + 'START (event log service started)') }
+            6006 { $boot = ''; $pend = ''; W ($h + 'clean shutdown') }
             6008 {
                 $c6008++
-                $t = @(EvText $e 1)
-                WT ($h + 'UNEXPECTED SHUTDOWN: ' + ($t -join ' '))
+                $when = Ev6008Time $e
+                if ($when) { WT ($h + (TxF 'ev6008' $when)) } else { WT ($h + (Tx 'ev6008_nt')) }
             }
             41 {
                 $c41++
@@ -1015,17 +1240,61 @@ function Step-Crashes {
                 $parts = @()
                 if ($bc -ne 0) { $c41bc++; $parts += ('bugcheck 0x' + $bc.ToString('X')) } else { $parts += 'no bugcheck: hang, power loss or reset' }
                 if ($pb -and $pb -ne '0') { $c41pb++; $parts += 'power button was pressed' }
-                if ($d['SleepInProgress'] -and [string]$d['SleepInProgress'] -ne '0') { $parts += ('sleep transition ' + $d['SleepInProgress']) }
+                if ($d['SleepInProgress'] -and [string]$d['SleepInProgress'] -ne '0') {
+                    $p = 'sleep transition ' + $d['SleepInProgress']
+                    $sk = StKey $d['SleepInProgress']
+                    if ($sk) { $p += ' = ' + (Tx $sk) }
+                    $parts += $p
+                }
                 if ($d.ContainsKey('BootAppStatus')) { $parts += ('BootAppStatus ' + $d['BootAppStatus']) }
                 if ($d.ContainsKey('Checkpoint')) { $parts += ('Checkpoint ' + $d['Checkpoint']) }
+                $slept = $boot
+                if (-not $slept) { $slept = $pend }
+                if ($slept) { $c41sleep++; $parts += (TxF 'ev41_sleep' $slept) }
+                $boot = ''; $pend = ''
                 W ($h + 'KERNEL-POWER 41, rebooted without a clean shutdown: ' + ($parts -join '; '))
+            }
+            42 {
+                $c42++
+                $d = Ev-Data $e
+                $sk = StKey $d['TargetState']
+                $tag = Tx 'ev42'
+                if ($sk -eq 'st5') { $tag = Tx 'ev42h' }
+                if ($sk) { $tag += ' (S' + ([int]$sk.Substring(2) - 1) + ')' }
+                if ($sk -eq 'st2' -or $sk -eq 'st3' -or $sk -eq 'st4') { $pend = F '{0:yyyy-MM-dd HH:mm:ss}' $e.TimeCreated }
+                $t = EvText $e 3   # "The system is entering sleep.", then the reason
+                WT ($h + $tag + ': ' + (@($t | Select-Object -Skip 1) -join '; '))
+            }
+            107 {
+                $c107++
+                $pend = ''
+                W ($h + (Tx 'ev107'))
+            }
+            1 {
+                $cPt1++
+                $pend = ''
+                $d = Ev-Data $e
+                $sk = StKey $d['TargetState']
+                $tag = Tx 'evpt1'
+                if ($sk) { $tag += ' (S' + ([int]$sk.Substring(2) - 1) + ')' }
+                $parts = @()
+                $t1 = EvTime $d['SleepTime']
+                $t2 = EvTime $d['WakeTime']
+                if ($t1 -and $t2) { $parts += (TxF 'pt1_when' $t1 $t2) }
+                $src = ([string]$d['WakeSourceText']).Trim()
+                if ($src) { $parts += (TxF 'pt1_by' $src) }
+                $bi = [int64]0
+                if ([int64]::TryParse([string]$d['BiosInitDuration'], [ref]$bi) -and $bi -gt 0) { $parts += (TxF 'pt1_fw' $bi) }
+                if ($parts.Count -eq 0) { $t = EvText $e 6; $parts = @($t | Select-Object -Skip 1) }
+                WT ($h + $tag + ': ' + ($parts -join '; '))
             }
             1001 {
                 $c1001++
-                $t = @(EvText $e 2)
+                $t = EvText $e 2   # not @(EvText ...): that wraps the lines once more and prints System.Object[]
                 WT ($h + 'BUGCHECK (blue screen): ' + ($t -join ' '))
             }
             1074 {
+                $boot = ''; $pend = ''
                 $d = @()
                 try { $d = @($e.Properties | ForEach-Object { [string]$_.Value }) } catch { }
                 $proc = ''
@@ -1042,9 +1311,11 @@ function Step-Crashes {
             default { W ($h) }
         }
     }
+    if ($sl.Count -ge 120) { Note ('  ' + (TxF 'sleep_from' (F '{0:yyyy-MM-dd HH:mm:ss}' $sl[0].TimeCreated))) }
     $Facts['kp41'] = F '{0} (with a bugcheck code {1}, power button pressed {2})' $c41 $c41bc $c41pb
     $Facts['ev6008'] = $c6008
     $Facts['bugcheck'] = $c1001
+    if ($slOk) { $Facts['sleep'] = TxF 'sleep_sum' $c42 ([Math]::Max($c107, $cPt1)) $c41sleep }
 }
 
 function Step-Whea {
@@ -1131,6 +1402,208 @@ function Step-Pci {
     $Facts['pci'] = $list.Count
 }
 
+# T2.3: Resizable BAR and the address windows, for a graphics card that went
+# missing (code 12 "not enough free resources", no picture). Z3NOVO keeps its switches in variables Windows cannot read
+# (PCI_COMMON: +3 Above 4G Decoding, +4 Re-Size BAR Support; AmiOutOfRes: the firmware ran out of addresses; MemCeil.;
+# Setup +0x165 Above 4GB MMIO Limit, +0x168 CSM; Z3NovoCsmRescue: boot time only, the F11 report has them); tried all the
+# same, with administrator rights. What Windows sees: Z3Entry's copy in Z3NovoEntry, and the memory every device was given:
+# the PCI root bridges' windows (ACPI PNP0A08/PNP0A03, from the firmware's _CRS), each display adapter and each device
+# with code 12, and the bridges above it. 1.1: the ranges, parents and locations come from the configuration manager
+# (Z3Res, cfgmgr32), each device's own. Win32_DeviceMemoryAddress, which 1.0 used, is keyed by the start address alone:
+# a bridge window and the graphics card's memory that starts at the same address (the usual case) are one instance
+# there, with one size, and ranges of 4 GB and more (MemLarge) are missing. It stays as the fall-back when Add-Type fails.
+$GuidPciCommon = 'aca9f304-21e2-4852-9875-7ff4881d67a5'
+$GuidOutOfRes = 'f26dec72-19cf-4e26-b1ad-0f6aef4f1d47'
+$GuidMemCeil = '01368881-c4ad-4b1d-b631-d57a8ec8db6b'
+$GuidBSetup = 'ec87d643-eba4-4bb5-a1e5-3f3e36b20da9'
+function SizeText($n) {
+    $v = [double]$n
+    $u = @('', 'K', 'M', 'G', 'T')
+    $i = 0
+    while ($i -lt 4 -and $v -ge 1024 -and ($v % 1024) -eq 0) { $v = $v / 1024; $i++ }
+    return (F '{0}{1}' $v $u[$i])
+}
+# The key value of a WMI reference: a CIM instance (Get-CimInstance) or an object path (Get-WmiObject: the host name in it
+# is never printed).
+function RefVal($r, [string]$Prop) {
+    if ($null -eq $r) { return $null }
+    if ($r -is [string]) {
+        if ($r -match ('\.' + $Prop + '="?([^"]*)"?$')) { return ($Matches[1] -replace '\\\\', '\') }
+        return $null
+    }
+    try { return [string]$r.$Prop } catch { return $null }
+}
+function RefClass($r) {
+    if ($null -eq $r) { return '' }
+    if ($r -is [string]) { if ($r -match ':(\w+)\.') { return $Matches[1] }; return '' }
+    try { return [string]$r.CimSystemProperties.ClassName } catch { return '' }
+}
+# Where Step-PciRes takes the ranges from: the configuration manager (Z3Res), or WMI when Add-Type fails (the maps below).
+$script:ResCm = $false
+$script:ResMem = @{}     # WMI: start address (decimal text) -> Win32_DeviceMemoryAddress
+$script:ResByDev = @{}   # WMI: device id (upper case) -> start addresses
+$script:ResProp = $false # WMI: Get-PnpDeviceProperty is there (parents, locations)
+# The memory ranges of one device: objects S (start), E (end, inclusive; $null if unknown), Kind, Boot (set by the
+# firmware at start, not given by Windows).
+function DevRanges([string]$Id) {
+    $out = @()
+    if ($script:ResCm) {
+        foreach ($r in [Z3Res]::Mem($Id)) {
+            $p = $r.Split([char[]]@('|'))
+            $kind = ''
+            if (([Convert]::ToUInt32($p[2], 16) -band 4) -ne 0) { $kind = 'prefetchable' }
+            $out += [pscustomobject]@{ S = [Convert]::ToUInt64($p[0], 16); E = [Convert]::ToUInt64($p[1], 16); Kind = $kind; Boot = ($p[3] -eq 'B') }
+        }
+        return , $out
+    }
+    $k = $Id.ToUpperInvariant()
+    if (-not $script:ResByDev.ContainsKey($k)) { return , $out }
+    foreach ($st in $script:ResByDev[$k]) {
+        $m = $script:ResMem[[string]$st]
+        $e = $null
+        $kind = ''
+        if ($m) { $e = [uint64]$m.EndingAddress; $kind = [string]$m.MemoryType }
+        $out += [pscustomobject]@{ S = [uint64]$st; E = $e; Kind = $kind; Boot = $false }
+    }
+    return , $out
+}
+function DevParent([string]$Id) {
+    if ($script:ResCm) { try { return [Z3Res]::Parent($Id) } catch { return '' } }
+    if ($script:ResProp) { try { return [string](Get-PnpDeviceProperty -InstanceId $Id -KeyName 'DEVPKEY_Device_Parent' -ErrorAction Stop).Data } catch { } }
+    return ''
+}
+function DevLoc([string]$Id) {
+    if ($script:ResCm) { try { return [Z3Res]::Location($Id) } catch { return '' } }
+    if ($script:ResProp) { try { return [string](Get-PnpDeviceProperty -InstanceId $Id -KeyName 'DEVPKEY_Device_LocationInfo' -ErrorAction Stop).Data } catch { } }
+    return ''
+}
+# The memory ranges of one device, one line each; returns the largest as text, for the summary.
+function MemLines([string]$Id, [string]$Ind) {
+    $list = @()
+    try { $list = DevRanges $Id } catch { W ($Ind + 'memory: ' + (Tx 'failed') + ': ' + (ErrText $_)); return '' }
+    if ($list.Count -eq 0) { W ($Ind + 'memory: ' + (Tx 'none')); return '' }
+    $best = ''
+    $bestSize = [double]0
+    foreach ($m in ($list | Sort-Object S)) {
+        $s = [uint64]$m.S
+        if ($null -eq $m.E) { W (F '{0}memory 0x{1}' $Ind $s.ToString('X')); continue }
+        $e = [uint64]$m.E
+        $size = [double]$e - [double]$s + 1
+        $hi = ''
+        if ($s -ge [uint64]4294967296) { $hi = ', above 4 GB' }
+        $what = @(SizeText $size)
+        if ($m.Kind) { $what += $m.Kind }
+        if ($hi) { $what += 'above 4 GB' }
+        if ($m.Boot) { $what += (Tx 'res_boot') }
+        W (F '{0}memory 0x{1}-0x{2} ({3})' $Ind $s.ToString('X') $e.ToString('X') ($what -join ', '))
+        if (-not $m.Boot -and $size -gt $bestSize) { $bestSize = $size; $best = (SizeText $size) + $hi }
+    }
+    return $best
+}
+function Step-PciRes {
+    Note (Tx 'pcires_vars')
+    if (-not $IsAdmin) {
+        Note ('  ' + (Tx 'skipped') + ': ' + (Tx 'need_admin'))
+    } elseif ($FwType -ne 2) {
+        Note ('  ' + (Tx 'skipped') + ': ' + (Tx 'not_uefi'))
+    } else {
+        try {
+            Use-Type 'Z3Fw' $FwCode
+            $perr = [Z3Fw]::EnablePrivilege()
+            if ($perr) { throw $perr }
+            foreach ($v in @(@('PCI_COMMON', $GuidPciCommon), @('AmiOutOfRes', $GuidOutOfRes), @('MemCeil.', $GuidMemCeil), @('Setup', $GuidBSetup),
+                    @('Z3NovoCsmRescue', $GuidApp))) {
+                $attr = [uint32]0
+                $err = ''
+                $data = [Z3Fw]::Read($v[0], $v[1], [ref]$attr, [ref]$err)
+                if ($null -eq $data) {
+                    if ($err -eq 'not found') { Note ('  ' + $v[0] + ': ' + (Tx 'fw_only')) } else { Note ('  ' + $v[0] + ': ' + (Tx 'failed') + ': ' + $err) }
+                    continue
+                }
+                if ($v[0] -eq 'Setup') {   # 0x160..0x16F only
+                    if ($data.Length -ge 0x170) {
+                        $hex = ($data[0x160..0x16F] | ForEach-Object { ([byte]$_).ToString('x2') }) -join ' '
+                        Note ('  Setup[0x160..0x16f] (0x165 Above 4GB MMIO Limit, 0x166 Surround View, 0x168 CSM): ' + $hex)
+                    } else { Note (F '  Setup: {0} bytes' $data.Length) }
+                    continue
+                }
+                W (F '  var {0}-{1} attr=0x{2} size={3}' $v[0] $v[1] $attr.ToString('x8') $data.Length)
+                HexDump $data 4096
+            }
+            $attr = [uint32]0
+            $err = ''
+            $ze = [Z3Fw]::Read('Z3NovoEntry', $GuidApp, [ref]$attr, [ref]$err)
+            if ($null -ne $ze) {
+                $t = [Text.Encoding]::ASCII.GetString($ze)
+                $fields = @([regex]::Matches($t, '(?<![A-Za-z_])(?:csm|csm_gop|csm_vga|rescue|csmflag|pci_a4g|pci_rebar|efirom|vga_bdf|oor|nobar|mmio_bits)=[^\s\x00]*') | ForEach-Object { $_.Value })
+                if ($fields.Count -gt 0) { KV '  Z3NovoEntry, this start' ($fields -join ' ') } else { KV '  Z3NovoEntry, this start' 'no such fields (an older Z3Entry)' }
+                Note '    (pci_a4g, pci_rebar: PCI_COMMON +3, +4 as Z3Entry read them, -1 = not read; oor: AmiOutOfRes bytes, -1 = none (Z3NOVO never writes it); nobar: display controllers with no address for a 64-bit BAR = no room for the card memory; mmio_bits: Setup +0x165 Above 4GB MMIO Limit)'
+            } else {
+                Note ('  Z3NovoEntry: ' + (Tx 'none'))
+            }
+        } catch { Note ('  UEFI variables: ' + (Tx 'failed') + ': ' + (ErrText $_)) }
+    }
+    $script:ResCm = $false
+    try { Use-Type 'Z3Res' $ResCode; $script:ResCm = $true } catch { Note ('Z3Res (cfgmgr32): ' + (Tx 'failed') + ': ' + (ErrText $_)) }
+    if (-not $script:ResCm) {
+        Note (Tx 'res_wmi')
+        $script:ResMem = @{}
+        try {
+            foreach ($m in @(Q 'Win32_DeviceMemoryAddress' @('StartingAddress', 'EndingAddress', 'MemoryType'))) { $script:ResMem[[string]$m.StartingAddress] = $m }
+        } catch { Note ('Win32_DeviceMemoryAddress: ' + (Tx 'failed') + ': ' + (ErrText $_)) }
+        $script:ResByDev = @{}
+        try {
+            foreach ($a in @(Q 'Win32_PnPAllocatedResource' @('Antecedent', 'Dependent'))) {
+                if ((RefClass $a.Antecedent) -ne 'Win32_DeviceMemoryAddress') { continue }
+                $id = RefVal $a.Dependent 'DeviceID'
+                $st = RefVal $a.Antecedent 'StartingAddress'
+                if (-not $id -or -not $st) { continue }
+                $k = $id.ToUpperInvariant()
+                if (-not $script:ResByDev.ContainsKey($k)) { $script:ResByDev[$k] = New-Object 'System.Collections.Generic.List[string]' }
+                $script:ResByDev[$k].Add([string]$st)
+            }
+        } catch { Note ('Win32_PnPAllocatedResource: ' + (Tx 'failed') + ': ' + (ErrText $_)) }
+        $script:ResProp = [bool](Get-Command Get-PnpDeviceProperty -ErrorAction SilentlyContinue)
+    }
+    $pnp = Get-Pnp
+    Note (Tx 'pcires_roots')
+    $roots = @($pnp | Where-Object { $_.PNPDeviceID -match '^ACPI\\PNP0A0[38]\\' })
+    if ($roots.Count -eq 0) { Note ('  ' + (Tx 'none')) }
+    foreach ($r in $roots) {
+        W (F '  {0} | {1} | {2}' $r.Name (HwId $r.PNPDeviceID) $r.Status)
+        [void](MemLines $r.PNPDeviceID '    ')
+    }
+    Note (Tx 'pcires_devs')
+    $sum = @()
+    $devs = @($pnp | Where-Object { $_.PNPDeviceID -like 'PCI\*' -and ($_.PNPClass -eq 'Display' -or [int]$_.ConfigManagerErrorCode -eq 12) } | Sort-Object PNPDeviceID)
+    if ($devs.Count -eq 0) { Note ('  ' + (Tx 'none')) }
+    foreach ($d in $devs) {
+        $code = [int]$d.ConfigManagerErrorCode
+        $why = $CmText[$code]
+        if ($code -eq 0) { $why = 'working' }
+        W (F '  {0} | {1} | {2} | {3} | code {4}: {5}' $d.Name (VendorOf $d.PNPDeviceID) (HwId $d.PNPDeviceID) $d.Status $code $why)
+        $loc = DevLoc $d.PNPDeviceID
+        if ($loc) { W ('    location: ' + $loc) }
+        $big = MemLines $d.PNPDeviceID '    '
+        $s1 = $d.Name + ': '
+        if ($big) { $s1 += $big } else { $s1 += 'no memory' }
+        if ($code -ne 0) { $s1 += (F ', code {0}' $code) }
+        $sum += $s1
+        if (-not $script:ResCm -and -not $script:ResProp) { Note '    bridges: neither cfgmgr32 nor Get-PnpDeviceProperty is available'; continue }
+        $cur = $d.PNPDeviceID
+        for ($i = 0; $i -lt 8; $i++) {
+            $par = DevParent $cur
+            if (-not $par -or $par -notlike 'PCI\*') { break }
+            $nm = ''
+            foreach ($q in $pnp) { if ($q.PNPDeviceID -eq $par) { $nm = $q.Name; break } }
+            W (F '    bridge: {0} | {1} | {2}' $nm (HwId $par) (DevLoc $par))
+            [void](MemLines $par '      ')
+            $cur = $par
+        }
+    }
+    $Facts['pcires'] = $sum -join '; '
+}
+
 function Step-Network {
     $st = @{ 0 = 'disconnected'; 1 = 'connecting'; 2 = 'connected'; 3 = 'disconnecting'; 4 = 'hardware not present'; 5 = 'hardware disabled';
         6 = 'hardware malfunction'; 7 = 'media disconnected'; 8 = 'authenticating'; 9 = 'authenticated'; 10 = 'authentication failed'
@@ -1157,6 +1630,49 @@ function Step-Disks {
             W (F '  {0} | {1} | {2} | {3} | health {4}' $p.FriendlyName $media[[int]$p.MediaType] $bus[[int]$p.BusType] (GiB $p.Size) $health[[int]$p.HealthStatus])
         }
     } catch { }
+}
+
+# reportvars (T2.3): the menu's "USB stick first" (Z3NovoUsbFirst: 00 or none off, 01 only without a picture, 02 always,
+# anything else off) and "Beep with no monitor" (Z3NovoMonBeep: 00 off, none or any other byte on) in words, with Z3Entry's code for
+# this start (Z3NovoEntry usbf=, monbeep=), from the variables Step-Efi has just read; the same lines as z3report.sh's sw_words.
+function SwWords($sw) {
+    $u = $sw['Z3NovoUsbFirst']
+    $m = $sw['Z3NovoMonBeep']
+    $ze = ''
+    if ($null -ne $sw['Z3NovoEntry']) { $ze = ' ' + [Text.Encoding]::ASCII.GetString($sw['Z3NovoEntry']) }
+    $fu = [regex]::Match($ze, '(?<=\s)usbf=[^\s\x00]+').Value
+    $fm = [regex]::Match($ze, '(?<=\s)monbeep=[^\s\x00]+').Value
+    if ($null -eq $u -and $null -eq $m -and -not $fu -and -not $fm) { return }
+    $uv = -1
+    if ($null -ne $u -and $u.Length -eq 1) { $uv = [int]$u[0] }
+    $uw = 'sw_off'
+    if ($uv -eq 1) { $uw = 'sw_noscreen' } elseif ($uv -eq 2) { $uw = 'sw_always' }
+    if ($null -eq $u) {
+        $us = 'Z3NovoUsbFirst ' + (Tx 'sw_default')
+    } elseif ($u.Length -ne 1) {
+        $us = 'Z3NovoUsbFirst ' + (Tx 'sw_uf_size')
+    } else {
+        $us = 'Z3NovoUsbFirst = ' + ([byte]$u[0]).ToString('x2')
+        if ($uv -gt 2) { $us += ': ' + (Tx 'sw_uf_odd') }
+    }
+    $mw = 'sw_on'
+    if ($null -ne $m -and $m.Length -eq 1 -and $m[0] -eq 0) { $mw = 'sw_off' }
+    if ($null -eq $m) {
+        $ms = 'Z3NovoMonBeep ' + (Tx 'sw_default')
+    } elseif ($m.Length -ne 1) {
+        $ms = 'Z3NovoMonBeep ' + (Tx 'sw_mb_size')
+    } else {
+        $ms = 'Z3NovoMonBeep = ' + ([byte]$m[0]).ToString('x2')
+    }
+    if ($null -eq $sw['Z3NovoEntry']) {
+        $fu = Tx 'sw_ze_none'
+        $fm = $fu
+    } else {
+        if ($fu) { $fu = 'Z3NovoEntry ' + $fu } else { $fu = 'Z3NovoEntry ' + (TxF 'sw_ze_old' 'usbf') }
+        if ($fm) { $fm = 'Z3NovoEntry ' + $fm } else { $fm = 'Z3NovoEntry ' + (TxF 'sw_ze_old' 'monbeep') }
+    }
+    Note ((Tx 'sw_usbf') + ': ' + (Tx $uw) + ' (' + $us + '; ' + $fu + ')')
+    Note ((Tx 'sw_beep') + ': ' + (Tx $mw) + ' (' + $ms + '; ' + $fm + ')')
 }
 
 function Step-Efi {
@@ -1190,6 +1706,7 @@ function Step-Efi {
     }
     $done = 0
     $missing = @()
+    $sw = @{}
     foreach ($v in ($want | Sort-Object Guid, Name)) {
         $attr = [uint32]0
         $err = ''
@@ -1204,7 +1721,9 @@ function Step-Efi {
         W (F '  var {0}-{1} attr=0x{2} size={3}' $v.Name $v.Guid $attr.ToString('x8') $data.Length)
         HexDump $data 65536
         if ($data.Length -gt 65536) { Note '  (first 65536 bytes shown)' }
+        if ($v.Guid -eq $GuidApp -and @('Z3NovoUsbFirst', 'Z3NovoMonBeep', 'Z3NovoEntry') -contains $v.Name) { $sw[$v.Name] = $data }
     }
+    SwWords $sw
     if ($missing.Count -gt 0) { Note ('not present: ' + ($missing -join ', ')) }
     if ($done -eq 0 -and $missing.Count -eq 0) { Note (Tx 'no_z3vars') }
     $Facts['efivars'] = $done
@@ -1238,6 +1757,7 @@ Step 'gpuerrors' 'sec_gpuerr' { Step-GpuErrors }
 Step 'dumps' 'sec_dumps' { Step-Dumps }
 Step 'sensors' 'sec_sensors' { Note (TR 'sensors'); Note (TE 'sensors') }
 Step 'pci' 'sec_pci' { Step-Pci }
+Step 'pcires' 'sec_pcires' { Step-PciRes }
 Step 'network' 'sec_net' { Step-Network }
 Step 'disks' 'sec_disks' { Step-Disks }
 Step 'efivars' 'sec_efi' { Step-Efi }
@@ -1253,12 +1773,15 @@ W ('=== [summary] ' + (Tx 'sec_summary'))
 KV 'BIOS' (FactOr 'bios' '?')
 KV 'Board' (FactOr 'board' '?')
 KV 'CPU' ((FactOr 'cpu' '?') + ', microcode ' + (FactOr 'microcode' '?'))
+KV 'CPU vendor lock (PSB)' (FactOr 'psb' '?')
 KV 'Memory' (FactOr 'memory' '?')
 KV 'Graphics' ((FactOr 'gpu' '?') + '; ' + (FactOr 'gpumem' 'memory unknown'))
+KV 'Graphics memory (largest range)' (FactOr 'pcires' '?')
 KV 'Windows' (FactOr 'os' '?')
 KV 'Fast Startup' (FactOr 'faststartup' '?')
 KV 'Kernel-Power 41, 30 days' (FactOr 'kp41' 'unknown')
 KV 'Unexpected shutdowns 6008' (FactOr 'ev6008' 'unknown')
+KV 'Sleep and wake-up, 30 days' (FactOr 'sleep' 'unknown')
 KV 'Blue screens (1001), 30 days' (FactOr 'bugcheck' 'unknown')
 KV 'WHEA hardware errors, 30d' (FactOr 'whea' 'unknown')
 KV 'Firmware/ACPI/TPM events' (FactOr 'fwev' 'unknown')

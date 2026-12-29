@@ -13,12 +13,14 @@
 ### Что попадёт в файл
 
 - версия системы, время загрузки, сколько компьютер работает;
-- BIOS (версия и дата), плата, процессор и его микрокод, модули памяти (слот, объём, частота, производитель, модель);
+- BIOS (версия и дата), плата, процессор и его микрокод, модули памяти (слот, объём, частота, производитель, модель); на Windows — пометка, если память работает быстрее, чем на неё рассчитано (когда прошивка сообщает паспортную частоту модуля);
 - видеокарта, версия драйвера и сколько памяти у встроенной графики;
 - устройства с ошибками, список устройств PCI, сетевые адаптеры (без адресов), диски (модель и объём);
-- сбои и зависания за последние 30 дней: внезапные выключения и перезагрузки, синие экраны, аппаратные ошибки, ошибки дисков и видеодрайвера;
+- Resizable BAR и окна адресов: какую память получила видеокарта, мосты над ней и корневые мосты PCI (чтобы понять «код 12» и пропавшую картинку);
+- сбои и зависания за последние 30 дней: внезапные выключения и перезагрузки (на Windows — со временем, когда это случилось), синие экраны, аппаратные ошибки, ошибки дисков и видеодрайвера; на Windows ещё уход в сон и пробуждения, чтобы было видно, случился ли сбой во сне;
 - на Linux: температуры процессора, видеокарты и дисков (только от безопасных драйверов);
-- служебные переменные прошивки Z3NOVO (Z3Chip, Z3Novo*) в шестнадцатеричном виде.
+- служебные переменные прошивки Z3NOVO (Z3Chip, Z3Novo*) в шестнадцатеричном виде; настройки «Флешка — первой» и «Писк без монитора» — ещё и словами.
+- строка «Привязка процессора (PSB)»: привязан ли процессор к ключу прошивки одного производителя (так бывает у Ryzen PRO из компьютеров Lenovo, Dell, HP — обычная прошивка Z3NOVO на таком процессоре не запустится). Сам регистр привязки скрипты из системы не читают (для этого нужна запись в регистр процессора, а на Windows ещё и драйвер) — его показывают отчёт F11 в меню BIOS и тест-флешка; на Linux скрипт показывает только то, что ядро сообщает о защите процессора само (драйвер ccp).
 
 ### Что замазывается
 
@@ -64,12 +66,14 @@ The script only reads. It changes nothing in the system, installs no programs or
 ### What goes into the file
 
 - OS version, boot time, uptime;
-- BIOS (version and date), board, CPU and its microcode, memory modules (slot, size, speed, maker, model);
+- BIOS (version and date), board, CPU and its microcode, memory modules (slot, size, speed, maker, model); on Windows, a mark when memory runs faster than it is made for (when the firmware reports the module's rated speed);
 - graphics card, driver version, and how much memory the integrated graphics has;
 - devices with problems, the PCI device list, network adapters (no addresses), disks (model and size);
-- crashes and hangs over the last 30 days: sudden power-offs and restarts, blue screens, hardware errors, disk and display driver errors;
+- Resizable BAR and the address windows: the memory a graphics card got, the bridges above it and the PCI root bridges (to tell what "code 12" or a lost picture was);
+- crashes and hangs over the last 30 days: sudden power-offs and restarts (on Windows with the time they happened), blue screens, hardware errors, disk and display driver errors; on Windows also going to sleep and waking up, to tell whether a crash came in sleep;
 - on Linux: CPU, GPU and drive temperatures (from safe drivers only);
-- the Z3NOVO firmware's own variables (Z3Chip, Z3Novo*) as hex.
+- the Z3NOVO firmware's own variables (Z3Chip, Z3Novo*) as hex; the settings "USB stick first" and "Beep with no monitor" also in words.
+- a line "CPU vendor lock (PSB)": whether the processor is locked to one maker's firmware key (Ryzen PRO processors from Lenovo, Dell or HP PCs can be; the ordinary Z3NOVO firmware does not start on such a processor). The scripts do not read the lock register from the OS (that takes a write into a processor register, and on Windows a driver as well); the BIOS menu's F11 report and the test stick show it. On Linux the script shows only what the kernel tells about the processor's protection by itself (the ccp driver).
 
 ### What is masked
 
@@ -114,4 +118,5 @@ If you are asked to, also attach the report from the firmware itself: it is made
 - Linux never reads `/sys/class/thermal` or the `acpitz` hwmon (on the AM4P2MS board the ACPI thermal zone's `_TMP` method accesses the Super I/O chip); hwmon is read only for `k10temp`, `zenpower`, `amdgpu`, `radeon`, `nouveau`, `nvme`, `coretemp`, `fam15h_power`. Windows reads no temperatures at all for the same reason.
 - `z3report.ps1` keeps its code ASCII; the Russian strings live in one here-string that is re-decoded at run time if the file lost its UTF-8 BOM. Keep the BOM when editing.
 - SMBIOS strings of types 0 to 3 (BIOS, board, system, chassis; the kernel's `DMI:` line on Linux) go through one rule, the same in both scripts (`SmbSafe` / `smbsafe`): a run of 8+ digits, or a letters-and-digits run of 10+ characters, becomes `<serial>`, unless it is a Lenovo machine type and model (`10MCS02600`), part number (`SDK0J40697`) or notebook board model (`LNVNB161216`). Memory part numbers are model numbers and are not passed through it; serial numbers and asset tags are never read.
+- `z3report.ps1` 1.1 (T2.3): in `[crashes]` also Kernel-Power 42 and 107 and Power-Troubleshooter 1 (read apart, last 120, merged by record number), the time of each 6008, and on a Kernel-Power 41 the note that the computer had gone to sleep with no wake-up after it; `<-- above its rating` on memory modules with `ConfiguredClockSpeed` > `Speed`; `[pcires]` takes the ranges, parents and locations from cfgmgr32 (each device's own; `Win32_DeviceMemoryAddress` is keyed by the start address alone), WMI only as the fall-back. `z3report_decode.py` reads 1.0 and 1.1.
 - The elevated restart on Windows starts the same script with `-ExecutionPolicy Bypass -Relaunched`; `-Relaunched` is internal (no question, wait for Enter at the end). On Linux the question is asked only with a terminal on both input and output, and `sudo bash z3report.sh --no-sudo` is what it runs.

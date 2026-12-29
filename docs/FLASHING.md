@@ -43,7 +43,7 @@
    не отправляйте.**
 4. **Запишите Z3NOVO** (flashrom сам проверит запись):
    ```
-   flashrom -p ch341a_spi -c W25Q128.W -w Z3NOVO_T2.2.bin
+   flashrom -p ch341a_spi -c W25Q128.W -w Z3NOVO_T2.3.bin
    ```
 5. **Снимите прищепку, вставьте шнур, включите.** Первый раз компьютер может сам перезагрузиться 2–4 раза, пока
    прошивка готовит настройки и проверяет память. Это нормально, подождите.
@@ -65,13 +65,36 @@
    меню скажет, что запись закончена и проверена.
 6. Перезагрузите компьютер и откройте меню: версия видна в его заголовке.
 
-Ставить можно любую версию Z3NOVO — и новее, и старее нынешней. Вернуть родной BIOS Lenovo можно только
+Меню примет любую версию Z3NOVO — и новее, и старее нынешней. **Версии T1, T1.1, T1.1r и T1.2 — ранние бета-версии с известными
+ошибками: не ставьте их.** Если одна из них уже стоит, обновитесь сразу на T2.3. Вернуть родной BIOS Lenovo можно только
 программатором (см. ниже).
 
 **Перед обновлением с T2.0 или T1.x уберите с флешки старые копии.** Меню этих версий не увидит новый файл, если в папке
 `\Z3NOVO` на флешке 24 и больше файлов `.BIN`: при каждом обновлении меню кладёт туда копию `Z3BACKUP-….BIN`, и они
 копятся. Перенесите старые копии из `\Z3NOVO` на компьютер (последнюю лучше сохранить у себя) или возьмите флешку без
 них. С T2.1 меню видит до 64 файлов, файлы из корня флешки показывает первыми, а копии — в конце.
+
+### С T2.2 на T2.3
+
+Обновляйтесь из меню, как описано выше. Что важно знать:
+
+- **Настройки сохраняются.** Новые пункты стоят на заводских значениях: «Флешка — первой» — выкл, «Писк, если нет монитора» —
+  вкл, как и раньше. «Свои пределы мощности (PBO)» на процессорах 95–105 Вт теперь называется «Полная мощность 95–105 Вт», а
+  сами пределы открываются вместе с «Защитой от неудачного разгона».
+- **Первый запуск** на несколько секунд дольше: прошивка заново обучает память, даже если вы ничего не меняли. Компьютер может
+  один раз перезапуститься сам. Это один раз.
+- **Если Windows выключаете «Завершением работы»** (включён быстрый запуск), перед обновлением сделайте в ней «Перезагрузку» и
+  сразу нажмите Del. Иначе после прошивки Windows может продолжить прежний сеанс и показать старую версию BIOS.
+- **Жёлтая строка о сбросе CMOS** под логотипом, если она у вас уже была, сама после обновления не исчезнет: поставьте дату и время
+  и сохраните настройки (F10).
+- **Ryzen 1000 и 2000 без встроенной графики.** Канал к чипсету теперь работает быстрее. Если после обновления начнут сбоить USB,
+  SATA или сеть, поставьте «Скорость слотов PCIe» = «Gen 2» и напишите нам.
+- **С T2.1, T2.0 и T1.2** можно сразу на T2.3, тем же путём. С T2.0 и T1.x перед этим уберите с флешки старые копии `Z3BACKUP`
+  (см. абзац выше). Всё, что сказано в следующих разделах, относится и сюда. С T1.1r, T1.1 и T1 путь тот же, но сразу на T2.3 мы его
+  не проверяли.
+
+Переход на T2.3 с T2.2, T2.1, T2.0 и T1.2 проверен расчётом на компьютере (тот же план записи, что строит меню); на плате автора —
+обновление из меню с одной пробной сборки T2.3 на другую.
 
 ### С T2.1 на T2.2
 
@@ -120,11 +143,18 @@
 
 ## Возврат на прежнюю версию Z3NOVO
 
-Тем же путём из меню: «Обновить прошивку» → файл прежней версии (например, `Z3NOVO_T2.1.bin` или `Z3NOVO_T1.2.bin` со
-страниц выпусков [T2.1](https://github.com/airtwist223/z3novo/releases/tag/T2.1) и
-[T1.2](https://github.com/airtwist223/z3novo/releases/tag/T1.2)). Перед возвратом с T2.x на T1.x:
+Тем же путём из меню: «Обновить прошивку» → файл прежней версии (например, `Z3NOVO_T2.2.bin` со
+[страницы выпуска T2.2](https://github.com/airtwist223/z3novo/releases/tag/T2.2)).
 
-- верните разгон процессора и графики на «Авто» и выключите «Свои пределы мощности (PBO)»: в T1.x нет ни защиты от
+С T2.3 на T2.2 или раньше: сначала верните на «Авто» разгон ядер и графики, Curve Optimizer, пределы PBO и «Питание контроллера
+памяти», а частоту памяти — на «Авто» или в пределы T2.2 (3600, на Ryzen 1000, 2000, 2000G, 3000G и Athlon — 3200). На моделях GE
+верните в «Режиме мощности» 35 Вт. T2.2 знает не все эти настройки, и убрать их в её меню можно не всегда. С памятью SO-DIMM в
+переходнике на Ryzen 1000, 2000, 2000G, 3000G и Athlon не возвращайтесь: обычный образ T2.2 её не поддерживает. Возврат на T2.2,
+T2.1 и T2.0 проверен расчётом на компьютере, на плате — ещё нет.
+
+**На T1.x возвращаться не советуем:** это ранние бета-версии с известными ошибками. Если всё же нужно, перед возвратом с T2.x:
+
+- верните разгон процессора и графики на «Авто» и выключите «Свои пределы мощности (PBO)» (в T2.3 — «Полная мощность 95–105 Вт»): в T1.x нет ни защиты от
   неудачного разгона, ни ограничения процессоров на 95–105 Вт.
 
 С T2.2 на T2.1 или T2.0: сначала верните «Деление слота x16» на «x16». Прежние версии читают ту же настройку, а пункта
@@ -195,7 +225,7 @@ The chip is marked U53 on the board and holds 16 MB. It comes in two makes, both
    to anyone.**
 4. **Write Z3NOVO** (flashrom checks the write itself):
    ```
-   flashrom -p ch341a_spi -c W25Q128.W -w Z3NOVO_T2.2.bin
+   flashrom -p ch341a_spi -c W25Q128.W -w Z3NOVO_T2.3.bin
    ```
 5. **Remove the clip, plug the cord back in, power on.** The first time, the computer may restart by itself 2–4 times
    while the firmware prepares its settings and checks the memory. That is normal; wait.
@@ -219,7 +249,8 @@ From T1 on, the BIOS is updated right from the menu, with no programmer. Your se
    itself; the menu says when the write is done and checked.
 6. Restart and open the menu: the version is shown in its header.
 
-Any Z3NOVO version can be installed, newer or older than the current one. Lenovo's BIOS can only be put back with a
+The menu takes any Z3NOVO version, newer or older than the current one. **T1, T1.1, T1.1r and T1.2 are early beta versions with
+known bugs: do not install them.** If you have one of them, update straight to T2.3. Lenovo's BIOS can only be put back with a
 programmer (see below).
 
 **Before updating from T2.0 or T1.x, clear the old copies off the stick.** The menu of these versions does not see the
@@ -227,6 +258,28 @@ new file when the stick's `\Z3NOVO` folder holds 24 or more `.BIN` files: at eve
 `Z3BACKUP-….BIN` copy there, and they pile up. Move the old copies from `\Z3NOVO` to a computer (better keep the latest
 one) or use a stick without them. From T2.1 the menu sees up to 64 files, shows the files in the stick's root first and
 the copies last.
+
+### From T2.2 to T2.3
+
+Update from the menu as described above. What to know:
+
+- **Settings are kept.** The new items start at their factory values: "USB stick first" is off, "Beep if there is no monitor" is on,
+  as before. "Own power limits (PBO)" on 95–105 W processors is now called "Full power, 95–105 W", and the limits themselves open
+  together with "Failed overclock protection".
+- **The first start** takes a few seconds longer: the firmware trains the memory anew, even if you changed nothing. The computer may
+  restart once by itself. That happens once.
+- **If you turn Windows off with Shut down** (Fast Startup on), choose Restart in it before updating and press Del right away.
+  Otherwise after flashing Windows may go on with its old session and show the old BIOS version.
+- **The yellow line about a CMOS reset** under the logo, if you already had it, does not go away by itself after the update: set the
+  date and time and save the settings (F10).
+- **Ryzen 1000 and 2000 without built-in graphics.** The link to the chipset is now faster. If USB, SATA or the network start to fail
+  after the update, set "PCIe slot speed" to "Gen 2" and write to us.
+- **From T2.1, T2.0 and T1.2** you can go straight to T2.3, the same way. From T2.0 and T1.x clear the old `Z3BACKUP` copies off the
+  stick first (see the paragraph above). Everything the next sections say applies here too. From T1.1r, T1.1 and T1 the way is the
+  same, but we have not tested going straight to T2.3 from them.
+
+Going to T2.3 from T2.2, T2.1, T2.0 and T1.2 has been checked by calculation on a computer (the same write plan the menu builds); on the
+author's board, updating from the menu from one trial build of T2.3 to another.
 
 ### From T2.1 to T2.2
 
@@ -276,11 +329,19 @@ the author's board, updating from T1.2 to an early T2 test build.
 
 ## Going back to an earlier Z3NOVO version
 
-The same way, from the menu: Update firmware → the earlier version's file (for example `Z3NOVO_T2.1.bin` or
-`Z3NOVO_T1.2.bin` from the [T2.1](https://github.com/airtwist223/z3novo/releases/tag/T2.1) and
-[T1.2](https://github.com/airtwist223/z3novo/releases/tag/T1.2) release pages). Before going back from T2.x to T1.x:
+The same way, from the menu: Update firmware → the earlier version's file (for example `Z3NOVO_T2.2.bin` from the
+[T2.2 release page](https://github.com/airtwist223/z3novo/releases/tag/T2.2)).
 
-- set the processor and graphics overclock back to Auto and turn "Own power limits (PBO)" off: T1.x has neither the
+From T2.3 to T2.2 or earlier: first set the core and graphics overclock, Curve Optimizer, the PBO limits and "Memory controller
+voltage" back to Auto, and the memory speed to Auto or within T2.2's limits (3600; 3200 on the Ryzen 1000, 2000, 2000G, 3000G and
+Athlon). On the GE models set "Power mode" back to 35 W. T2.2 does not know all of these settings, and its menu cannot always clear
+them. With SO-DIMM memory in an adapter on a Ryzen 1000, 2000, 2000G, 3000G or Athlon do not go back: the ordinary T2.2 image does not
+support it. Going back to T2.2, T2.1 and T2.0 has been checked by calculation on a computer, not on the board yet.
+
+**We advise against going back to T1.x:** these are early beta versions with known bugs. If you still have to, before going back from
+T2.x:
+
+- set the processor and graphics overclock back to Auto and turn "Own power limits (PBO)" off ("Full power, 95–105 W" in T2.3): T1.x has neither the
   protection against a failed overclock nor the limit on 95–105 W processors.
 
 From T2.2 to T2.1 or T2.0: first set "x16 slot bifurcation" back to x16. The earlier versions read the same setting but
