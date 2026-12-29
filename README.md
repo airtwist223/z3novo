@@ -21,7 +21,7 @@
 - Автор **не несёт ответственности** за любые последствия установки и использования: неработающий или повреждённый
   компьютер, вышедшие из строя детали, потерю данных, потерю гарантии, расходы на ремонт и любой другой ущерб.
 - Каждая версия перед выпуском проверяется на **собственном компьютере автора** (Lenovo ThinkCentre M715s, плата AM4P2MS
-  ревизии 1.1, Ryzen 3 2200G, 2 × 8 ГБ DDR4-2666). Что проверено — отмечено в таблице «Что работает, а что нет» и в [истории версий](CHANGELOG.md).
+  ревизии 1.1, Ryzen 3 2200G, 2 × 8 ГБ DDR4-2666), а T2.2 после выпуска — ещё с Ryzen 7 2700 и Ryzen 5 5600. Что проверено — отмечено в таблице «Что работает, а что нет» и в [истории версий](CHANGELOG.md).
   Всё, что не отмечено как проверенное, **не проверялось** и может не работать.
 - Это неофициальная прошивка. Lenovo, AMD, AMI, Biostar и Realtek к ней отношения не имеют и её не поддерживают.
   Установка неофициального BIOS может лишить вас гарантии производителя.
@@ -103,16 +103,16 @@ Z3NOVO — это не «слегка переделанный Biostar». От �
 
 | | ✅ Работает | ⚠️ Не проверено | ❌ Не работает |
 |---|---|---|---|
-| **Процессор** | Ryzen 5 1500X, Ryzen 5 1600, Ryzen 3 2200G, Ryzen 5 2400G, Ryzen 5 2600, Ryzen 7 2700, Ryzen 3 3200G, Ryzen 5 3400G, Athlon PRO 300GE, Ryzen 3 3100, Ryzen 3 3300X, Ryzen 5 3500, Ryzen 3 4300GE, Ryzen 3 PRO 4350G, Ryzen 5 4600G, Ryzen 5 PRO 4650G, Ryzen 5 5600, Ryzen 5 5600G; разгон ядер на 2200G; разгон графики на 2200G — работает, но возможны зависания под нагрузкой ([почему](docs/LIMITS.md#6-разгон-процессора)) | другие Ryzen 1000–5000; разгон на других процессорах; ограничение 95–105 Вт | A-серия (A6–A12) |
-| **Память** | 2 и 4 планки, разгон до DDR4-3200 (на Ryzen 4000G и 5000G — до 3600) | XMP | напряжение выше 1,2 В |
-| **Монитор** | оба DisplayPort, VGA | кабель DP→DP, второй DisplayPort в режиме HDMI | |
+| **Процессор** | Ryzen 5 1400, Ryzen 5 1500X, Ryzen 5 1600, Ryzen 3 2200G, Ryzen 5 2400G, Ryzen 5 2600, Ryzen 7 2700, Ryzen 3 3200G, Ryzen 5 3400G, Athlon PRO 300GE, Athlon 3000G, Ryzen 3 3100, Ryzen 3 3300X, Ryzen 5 3500, Ryzen 5 3600, Ryzen 3 4300GE, Ryzen 3 PRO 4350G, Ryzen 5 4600G, Ryzen 5 PRO 4650G, Ryzen 5 5600, Ryzen 5 5600XT, Ryzen 7 5700X, Ryzen 5 5600G, Ryzen 5 PRO 5655G; разгон ядер на 2200G; разгон графики на 2200G — работает, но возможны зависания под нагрузкой ([почему](docs/LIMITS.md#6-разгон-процессора)) | другие Ryzen 1000–5000; разгон на других процессорах; ограничение 95–105 Вт | A-серия (A6–A12) |
+| **Память** | 2 и 4 планки, разгон до DDR4-3200 (на Ryzen 4000G, 5000G и Ryzen 5 5600 — до 3600), XMP, если памяти хватает 1,2 В | | напряжение выше 1,2 В |
+| **Монитор** | оба DisplayPort, VGA, второй DisplayPort в режиме HDMI (4K 60 Гц, проверено на Ryzen 5 PRO 5655G) | кабель DP→DP, больше 60 Гц в режиме HDMI | |
 | **Видеокарта** | PCIe x16, Resizable BAR (Intel Arc A380), встроенная графика вместе с видеокартой, деление слота x16 (x8+x4+x4 и x4+x4+x4+x4) | | PCIe 4.0: слот x16 работает как PCIe 3.0 — AMD запрещает 4.0 на платах с B350, прошивкой не обойти ([почему](docs/LIMITS.md#12-pcie-40)) |
 | **USB** | все разъёмы | | |
 | **Диски** | SATA, M.2 NVMe | | |
 | **Сеть** | 1 Гбит/с, включение по сети | загрузка по сети (PXE) | |
 | **DASH** | консоль, веб-страница, удалённое питание, ISO по сети, наше меню в консоли, включение после выдёргивания шнура | | |
 | **Питание** | перезагрузки, сон (на Ryzen 4000G и 5000G — с T2.0), включение по таймеру и после пропадания света | | |
-| **Меню BIOS** | Del, F9, F11, F6, F12, обновление с флешки и возврат на прежнюю версию, вход из Windows | пароль BIOS, Secure Boot, очистка TPM | |
+| **Меню BIOS** | Del, F9, F11, F6, F12, обновление с флешки и возврат на прежнюю версию, вход из Windows, Secure Boot (проверено на Ryzen 7 2700) | пароль BIOS, очистка TPM | |
 | **Системы** | Windows 10, Windows 11, Linux | | |
 | **Звук** | выход и микрофон | через DisplayPort | |
 | **Прочее** | TPM 2.0, четырёхпиновые вентиляторы на всех четырёх разъёмах, режим и минимум у каждого вентилятора, защита от остановки вентилятора, вентиляторы после сна (проверено на 2200G, 4650G и 5600G) | COM-порт | регулировка трёхпиновых вентиляторов (так устроена плата), разъём PS/2 |
@@ -175,7 +175,7 @@ Z3NOVO — это не «слегка переделанный Biostar». От �
 - The author **accepts no liability** for any consequences of installing or using it: a computer that does not work or
   is damaged, failed parts, lost data, a voided warranty, repair costs or any other damage.
 - Every version is tested before release on **the author's own computer** (Lenovo ThinkCentre M715s, board AM4P2MS
-  revision 1.1, Ryzen 3 2200G, 2 × 8 GB DDR4-2666). What was tested is marked in the "What works and what does not" table and in the
+  revision 1.1, Ryzen 3 2200G, 2 × 8 GB DDR4-2666), and T2.2 after its release with a Ryzen 7 2700 and a Ryzen 5 5600 too. What was tested is marked in the "What works and what does not" table and in the
   [version history](CHANGELOG.md). Anything not marked as tested **has not been tested** and may not work.
 - This is unofficial firmware. Lenovo, AMD, AMI, Biostar and Realtek have nothing to do with it and do not support it.
   Installing an unofficial BIOS may void the manufacturer's warranty.
@@ -260,16 +260,16 @@ was made from scratch:
 
 | | ✅ Works | ⚠️ Not tested | ❌ Does not work |
 |---|---|---|---|
-| **Processor** | Ryzen 5 1500X, Ryzen 5 1600, Ryzen 3 2200G, Ryzen 5 2400G, Ryzen 5 2600, Ryzen 7 2700, Ryzen 3 3200G, Ryzen 5 3400G, Athlon PRO 300GE, Ryzen 3 3100, Ryzen 3 3300X, Ryzen 5 3500, Ryzen 3 4300GE, Ryzen 3 PRO 4350G, Ryzen 5 4600G, Ryzen 5 PRO 4650G, Ryzen 5 5600, Ryzen 5 5600G; core overclocking on the 2200G; graphics overclocking on the 2200G works, but it may freeze under load ([why](docs/LIMITS.md#6-processor-overclocking)) | other Ryzen 1000–5000; overclocking on other processors; the 95–105 W limit | A-series (A6–A12) |
-| **Memory** | 2 and 4 sticks, overclocking up to DDR4-3200 (up to 3600 on the Ryzen 4000G and 5000G) | XMP | voltage above 1.2 V |
-| **Monitor** | both DisplayPort sockets, VGA | DP→DP cable, the second DisplayPort socket in HDMI mode | |
+| **Processor** | Ryzen 5 1400, Ryzen 5 1500X, Ryzen 5 1600, Ryzen 3 2200G, Ryzen 5 2400G, Ryzen 5 2600, Ryzen 7 2700, Ryzen 3 3200G, Ryzen 5 3400G, Athlon PRO 300GE, Athlon 3000G, Ryzen 3 3100, Ryzen 3 3300X, Ryzen 5 3500, Ryzen 5 3600, Ryzen 3 4300GE, Ryzen 3 PRO 4350G, Ryzen 5 4600G, Ryzen 5 PRO 4650G, Ryzen 5 5600, Ryzen 5 5600XT, Ryzen 7 5700X, Ryzen 5 5600G, Ryzen 5 PRO 5655G; core overclocking on the 2200G; graphics overclocking on the 2200G works, but it may freeze under load ([why](docs/LIMITS.md#6-processor-overclocking)) | other Ryzen 1000–5000; overclocking on other processors; the 95–105 W limit | A-series (A6–A12) |
+| **Memory** | 2 and 4 sticks, overclocking up to DDR4-3200 (up to 3600 on the Ryzen 4000G, 5000G and the Ryzen 5 5600), XMP if 1.2 V is enough for the memory | | voltage above 1.2 V |
+| **Monitor** | both DisplayPort sockets, VGA, the second DisplayPort socket in HDMI mode (4K 60 Hz, tested on the Ryzen 5 PRO 5655G) | DP→DP cable, more than 60 Hz in HDMI mode | |
 | **Graphics card** | PCIe x16, Resizable BAR (Intel Arc A380), built-in graphics together with a card, x16 slot bifurcation (x8+x4+x4 and x4+x4+x4+x4) | | PCIe 4.0: the x16 slot runs as PCIe 3.0 — AMD forbids 4.0 on boards with the B350, no firmware can get around it ([why](docs/LIMITS.md#12-pcie-40-1)) |
 | **USB** | every socket | | |
 | **Drives** | SATA, M.2 NVMe | | |
 | **Network** | 1 Gbit/s, power-on over the network | network boot (PXE) | |
 | **DASH** | console, web page, remote power, ISO over the network, our menu in the console, power-on after the cord was out | | |
 | **Power** | restarts, sleep (on the Ryzen 4000G and 5000G from T2.0), power-on by timer and after a power cut | | |
-| **BIOS menu** | Del, F9, F11, F6, F12, update from a USB stick and going back to an earlier version, opening from Windows | BIOS password, Secure Boot, clearing the TPM | |
+| **BIOS menu** | Del, F9, F11, F6, F12, update from a USB stick and going back to an earlier version, opening from Windows, Secure Boot (tested on the Ryzen 7 2700) | BIOS password, clearing the TPM | |
 | **Systems** | Windows 10, Windows 11, Linux | | |
 | **Sound** | output and microphone | over DisplayPort | |
 | **Other** | TPM 2.0, 4-pin fans on all four headers, a mode and a minimum for each fan, the stall guard, fans after sleep (tested on the 2200G, 4650G and 5600G) | COM port | controlling 3-pin fans (the board is built that way), the PS/2 port |

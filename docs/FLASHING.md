@@ -18,15 +18,19 @@
 - **Переходник на 1,8 В — обязательно.** Микросхема BIOS на этой плате работает от 1,8 В, а программатор без переходника
   подаёт 3,3 В и может её сжечь.
 - **Прищепка SOIC-8** — обычно продаётся в наборе с программатором.
-- **Программа для записи.** Мы пользуемся flashrom (Linux); на Windows есть похожие программы, например AsProgrammer,
-  но их мы не проверяли.
+- **Программа для записи.** Мы пользуемся flashrom (Linux). На Windows есть похожие программы, например AsProgrammer и
+  NeoProgrammer: сами мы их не проверяли, но один тестер записал ими T2.2.
 
-Микросхема: Winbond W25Q128FW, 16 МБ. На плате она подписана U53. В flashrom она называется `W25Q128.W`.
+Микросхема на плате подписана U53, её объём 16 МБ. Она бывает двух марок, обе на 1,8 В, и Z3NOVO работает с обеими:
+- **Winbond W25Q128FW** — в flashrom `W25Q128.W`;
+- **Macronix MX25U12873F** — в flashrom `MX25U12835F/MX25U12873F`; в командах ниже поставьте это имя в кавычках вместо
+  `W25Q128.W`.
 
 ### Шаги
 
-1. **Выключите компьютер и выньте шнур из розетки.** Пока прищепка подключена, питание на плату не подавайте.
-   Читать и записывать микросхему можно на выключенной плате.
+1. **Выключите компьютер и выньте шнур из розетки.** Если вы входите в Windows по PIN-коду, сначала убедитесь, что
+   помните пароль учётной записи: после прошивки PIN может не подойти ([почему](KNOWN_ISSUES.md)). Пока прищепка
+   подключена, питание на плату не подавайте. Читать и записывать микросхему можно на выключенной плате.
 2. **Подключите прищепку к микросхеме U53.** Первая ножка микросхемы отмечена точкой на корпусе; к ней — первый
    провод прищепки (обычно красный).
 3. **Сохраните свой родной BIOS.** Прочитайте микросхему два-три раза и сравните файлы, они должны совпасть:
@@ -166,15 +170,19 @@ ask a friend who has.
 - **A 1.8 V adapter — required.** The BIOS chip on this board runs at 1.8 V, and the programmer without the adapter puts
   out 3.3 V, which can burn it.
 - **A SOIC-8 clip**, usually sold together with the programmer.
-- **A program to write the chip.** We use flashrom (Linux); Windows has similar programs such as AsProgrammer, but we
-  have not tested them.
+- **A program to write the chip.** We use flashrom (Linux). Windows has similar programs such as AsProgrammer and
+  NeoProgrammer: we have not tested them ourselves, but one tester wrote T2.2 with them.
 
-The chip: Winbond W25Q128FW, 16 MB. It is marked U53 on the board. flashrom calls it `W25Q128.W`.
+The chip is marked U53 on the board and holds 16 MB. It comes in two makes, both 1.8 V, and Z3NOVO works with both:
+- **Winbond W25Q128FW**: `W25Q128.W` in flashrom;
+- **Macronix MX25U12873F**: `MX25U12835F/MX25U12873F` in flashrom; in the commands below put this name in quotes instead of
+  `W25Q128.W`.
 
 ### Steps
 
-1. **Shut the computer down and unplug the power cord.** Never power the board while the clip is attached. The chip can
-   be read and written with the board unpowered.
+1. **Shut the computer down and unplug the power cord.** If you sign in to Windows with a PIN, first make sure you remember
+   the account password: after flashing the PIN may not work ([why](KNOWN_ISSUES.md#known-issues)). Never power the board
+   while the clip is attached. The chip can be read and written with the board unpowered.
 2. **Clip onto the chip U53.** Pin 1 of the chip is marked with a dot on its body; the clip's first wire (usually red)
    goes there.
 3. **Save your Lenovo BIOS.** Read the chip two or three times and compare the files; they must match:

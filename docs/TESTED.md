@@ -5,26 +5,44 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 
 | Процессор | Поколение | Версии | Итог |
 |---|---|---|---|
+| [Ryzen 5 1400](#ryzen-5-1400) | Summit Ridge | T2.1, T2.2 | ✅ работает с видеокартой GT 630 на T2.2 |
 | [Ryzen 5 1500X](#ryzen-5-1500x) | Summit Ridge | T2.1, T2.2 | ✅ работает с видеокартой GT 710 на T2.2 |
 | [Ryzen 5 1600](#ryzen-5-1600) | Summit Ridge | T2.2 | ✅ работает с видеокартой RX 6400 на T2.2, Linux, четыре планки памяти |
-| [Ryzen 3 2200G](#ryzen-3-2200g) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1 | ✅ работает; разгон ядер до 3900 МГц |
+| [Ryzen 3 2200G](#ryzen-3-2200g) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1, T2.2 | ✅ работает: сон, долгая нагрузка, память до 2866; разгон ядер до 3900 МГц |
 | [Ryzen 5 2400G](#ryzen-5-2400g) | Raven Ridge | T1.1 | ✅ работает, 2 × 16 ГБ до 3200 |
 | [Ryzen 5 2600](#ryzen-5-2600) | Pinnacle Ridge | T2.1, T2.2 | ✅ работает, деление слота x16 на четыре x4 |
-| [Ryzen 7 2700](#ryzen-7-2700) | Pinnacle Ridge | T2.2 | ✅ работает с видеокартами GT 710 и RTX 5050; ⚠️ меню тормозит в 4K |
+| [Ryzen 7 2700](#ryzen-7-2700) | Pinnacle Ridge | T2.2 | ✅ работает с видеокартами GT 710, GTX 1050 Ti и RTX 5050, четыре планки памяти до 3200; ⚠️ меню тормозит в 4K |
 | [Ryzen 3 3200G](#ryzen-3-3200g) | Picasso | T1.1 | ✅ работает, память до 2933 |
 | [Ryzen 5 3400G](#ryzen-5-3400g) | Picasso | T1.1 | ✅ работает, сон и включения |
 | [Athlon PRO 300GE](#athlon-pro-300ge) | Picasso | T2.1, T2.2 | ✅ работает, на T2.2 вместе с видеокартой RX 6400 |
+| [Athlon 3000G](#athlon-3000g) | Picasso | T2.2 | ✅ работает, Windows 10; ⚠️ один раз завис при перезагрузке, причина не найдена |
 | [Ryzen 3 3100](#ryzen-3-3100) | Matisse | T1.1, T1.2, T2.1, T2.2 | ✅ работает с видеокартой GTX 470 на T2.2 |
 | [Ryzen 3 3300X](#ryzen-3-3300x) | Matisse | T2.1, T2.2 | ✅ работает с видеокартой RX 6400 на T2.2; ⚠️ слот x16 только PCIe 3.0 |
 | [Ryzen 5 3500](#ryzen-5-3500) | Matisse | T2.2 | ✅ работает с видеокартой RTX 3070 Laptop GPU на T2.2: сон, четыре планки памяти на 2667 |
-| [Ryzen 3 4300GE](#ryzen-3-4300ge) | Renoir | T1.1r | ✅ работает, память до 3200 |
+| [Ryzen 5 3600](#ryzen-5-3600) | Matisse | T2.2 | ✅ работает с видеокартой RX 6400 на T2.2 (проверен тест-флешкой, без Windows) |
+| [Ryzen 3 4300GE](#ryzen-3-4300ge) | Renoir | T1.1r, T2.2 | ✅ работает, память до 3200; предел мощности можно поднять до класса 65 Вт |
 | [Ryzen 3 PRO 4350G](#ryzen-3-pro-4350g) | Renoir | T1.2, T2.0, T2.2 | ✅ работает: сон, четыре планки памяти, Resizable BAR, встроенная графика вместе с видеокартой; ⚠️ не работает PS/2 |
 | [Ryzen 5 4600G](#ryzen-5-4600g) | Renoir | T1.1, T1.2 | ✅ работает: перезагрузки, USB, четыре планки памяти на 3600 |
 | [Ryzen 5 PRO 4650G](#ryzen-5-pro-4650g) | Renoir | T1.2, T2.0, T2.1, T2.2 | ✅ работает: Windows и Linux, сон, 2 × 16 ГБ на 3200, видеокарта вместе со встроенной графикой; ⚠️ в Linux частотой процессора управляет старый драйвер |
-| [Ryzen 5 5600](#ryzen-5-5600) | Vermeer | T2.2 | ✅ работает с видеокартой GTX 1050 Ti на T2.2: память на 3600, долгая нагрузка без сброса частоты; ⚠️ меню тормозит с видеокартой (исправлено для следующей версии) |
+| [Ryzen 5 5600](#ryzen-5-5600) | Vermeer | T2.2 | ✅ работает с видеокартой GTX 1050 Ti на T2.2: память на 3600, долгая нагрузка без сброса частоты, сон; ⚠️ меню тормозит с видеокартой (исправлено для следующей версии); в Linux с драйвером NVIDIA компьютер может не проснуться |
+| [Ryzen 5 5600XT](#ryzen-5-5600xt) | Vermeer | T2.2 | ✅ работает с видеокартой RTX 3070 Laptop GPU на T2.2: сон, четыре планки памяти на 2667, долгая проверка без ошибок |
+| [Ryzen 7 5700X](#ryzen-7-5700x) | Vermeer | T2.2 | ✅ работает с видеокартой RX 6400, 64 ГБ памяти; ⚠️ с включённым Resizable BAR видеокарта перестала давать изображение |
 | [Ryzen 5 5600G](#ryzen-5-5600g) | Cezanne | T1.1, T1.1r, T1.2, T2.0, T2.1, T2.2 | ✅ работает: сон, четыре планки памяти, видеокарта вместе со встроенной графикой, деление слота x16 |
+| [Ryzen 5 PRO 5655G](#ryzen-5-pro-5655g) | Cezanne | T2.2 | ✅ работает: память на 3600, второй DisplayPort в режиме HDMI (4K 60 Гц), Curve Optimizer |
 
 [English version](#what-has-been-tested)
+
+## Ryzen 5 1400
+
+> Summit Ridge · 4 ядра / 8 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.1, T2.2 |
+| **Системы** | Windows 11 |
+| **Память** | 2 × 4 ГБ, «Авто» |
+| ✅ **Работает** | на T2.2 с видеокартой GeForce GT 630 компьютер запускается, изображение не застывает |
+| ⚠️ **Особенности** | на T2.1 с этой видеокартой картинка застывала при запуске (исправлено в T2.2, подтверждено) |
 
 ## Ryzen 5 1500X
 
@@ -55,13 +73,14 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 
 | | |
 |---|---|
-| **Версии** | T1, T1.1, T1.2, T2.0, T2.1 |
+| **Версии** | T1, T1.1, T1.2, T2.0, T2.1, T2.2 |
 | **Системы** | Windows 11, Windows 11 Pro, Linux |
-| **Память** | 2 × 8 ГБ DDR4-2666 (Crucial + Kingston) · 2 × 4 ГБ разные (2666 + 2400) — вместе работают на 2400 |
+| **Память** | 2 × 8 ГБ DDR4-2666 (Crucial + Kingston) · 2 × 4 ГБ разные (2666 + 2400) — вместе работают на 2400 · 2 × 8 ГБ Goodram IRDM PRO (набор DDR4-3600), вручную на 2866 |
 | ✅ **Работает** | перезагрузки, сон, включение по таймеру, по сети и после пропадания света · оба DisplayPort · USB 3.0 · сеть 1 Гбит/с · SATA · звук · TPM 2.0 · вентиляторы · обновление BIOS из меню · DASH: консоль, веб-страница, удалённое питание, ISO по сети |
 | ✅ **Новое в T2.0** | обновление из меню и возврат на предыдущую версию · заставка с подсказками Del/F9 · F6 «Сбросить всё на заводские» и его отмена · F12 снимок экрана · строка F-клавиш и окно F1 с QR-кодами · окно «Состояние» · вкладка «Другое» · сервисный режим · сон и пробуждение в Windows и Linux · DASH: включение после выдёргивания шнура, меню BIOS в консоли · разгон ядер 3900 МГц при 1,375 В · откат разгона после трёх неудачных запусков (проверен до последней доработки защиты) · «Память для графики» 11 ГБ · новое имя компьютера · нет «irq 7: nobody cared» в Linux |
 | ✅ **Новое в T2.1** | вентилятор после сна: два сна подряд, после каждого снова по кривой (около 900 об/мин в простое), под нагрузкой 2616 об/мин при 69 °C · защита от сбоя таймера после сна · «Тихо»: штатный кулер Lenovo 894 об/мин в простое вместо 1298 · четырёхпиновые вентиляторы на SYS_FAN, AUX1_FAN и AUX2_FAN, обороты AUX2 · трёхпиновые на CPU_FAN, SYS_FAN и AUX2_FAN не регулируются (так устроена плата) · защита от остановки: пинок полными оборотами и выход на 10 % выше · в Linux у устройств коды Lenovo (17AA:36C7) |
-| ⚠️ **Особенности** | COM-порт в Windows иногда не определяется · на 4000 МГц ядра зависают при любом напряжении · разгон графики 1200 МГц / 1,200 В под нагрузкой зависал · что ещё не проверено — в [истории версий](../CHANGELOG.md) |
+| ✅ **Новое в T2.2** | заставка без цифр и надписей родного BIOS · в системе верная дата BIOS · F9: Windows запускается сразу, без лишней перезагрузки · сон: 3 из 3 в Windows 11 и два подряд в Linux, вентилятор через 3 секунды снова по кривой · «Тихо»: 878 об/мин (25 %) при 32 °C · Windows 11: 51 минута нагрузки на все ядра и память, проверено 488 ГБ, ошибок нет · память на 2866 (16-20-20-48): два полных прохода memtest86+ без ошибок · VGA |
+| ⚠️ **Особенности** | COM-порт в Windows иногда не определяется · на 4000 МГц ядра зависают при любом напряжении · разгон графики 1200 МГц / 1,200 В под нагрузкой зависал · память Goodram на 3000 с задержками «Авто» не запустилась · DASH после двух снов в Linux замолчал до выдёргивания шнура ([известные проблемы](KNOWN_ISSUES.md)) · что ещё не проверено — в [истории версий](../CHANGELOG.md) |
 
 **Опыты**
 - Серии перезагрузок: 25, 10 и 100 подряд без зависаний.
@@ -100,9 +119,9 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 |---|---|
 | **Версии** | T2.2 |
 | **Системы** | Windows 11, Linux (тест-флешка) |
-| **Память** | 2 × 8 ГБ Kingston DDR4-3200, работают на 3200 |
-| ✅ **Работает** | видеокарты GeForce GT 710 и GeForce RTX 5050 (низкопрофильная): изображение с самого включения и в Windows · перезагрузки · сон (тест-флешка: 5 из 5) · USB · сеть · звук · SATA · M.2 · частота памяти вручную или XMP · Secure Boot · долгая проверка тест-флешкой без ошибок · проверка в системе (z3test) без замечаний |
-| ⚠️ **Особенности** | меню BIOS на мониторе 4K само выбирает 3840×2160 и сильно тормозит; в 1920×1080 (выбор разрешения в меню) работает нормально · звено к чипсету работает на 2,5 ГТ/с вместо 8: USB, SATA и сеть за чипсетом медленнее, чем могли бы · в корпусе штекеры HDMI и DisplayPort низкопрофильной RTX 5050 упирались в металл и не входили до конца — изображения не было (8 коротких сигналов) |
+| **Память** | 2 × 8 ГБ Kingston DDR4-3200, работают на 3200 · 4 × 8 ГБ DDR4-3200 (1,2 В): на 2933, а на 3200 — только с «Подача команд» 2T и «Gear Down» · 4 × 8 ГБ разные (Kingston + Samsung) на 2667 |
+| ✅ **Работает** | видеокарты GeForce GT 710 и GeForce RTX 5050 (низкопрофильная): изображение с самого включения и в Windows · видеокарта GeForce GTX 1050 Ti (низкопрофильная): 15 минут нагрузки, не выше 74 °C при открытом корпусе, слот работает как PCIe 3.0 x16 · перезагрузки · сон (тест-флешка: 5 из 5, Windows 11: 2 из 2) · USB · сеть · звук · SATA · M.2 · частота памяти вручную или XMP · четыре планки на 3200: ночь проверки TestMem5 без ошибок · Secure Boot · долгая проверка тест-флешкой без ошибок · проверка в системе (z3test) без замечаний |
+| ⚠️ **Особенности** | меню BIOS на мониторе 4K само выбирает 3840×2160 и сильно тормозит; в 1920×1080 (выбор разрешения в меню) работает нормально · звено к чипсету работает на 2,5 ГТ/с вместо 8: USB, SATA и сеть за чипсетом медленнее, чем могли бы · в корпусе штекеры HDMI и DisplayPort низкопрофильной RTX 5050 упирались в металл и не входили до конца — изображения не было (8 коротких сигналов) · под нагрузкой на все ядра частота около 3300 МГц — это обычно для этого процессора · Windows могла попросить задать PIN-код заново ([известные проблемы](KNOWN_ISSUES.md)) |
 
 ## Ryzen 3 3200G
 
@@ -140,6 +159,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | ✅ **Работает** | встроенная графика · звук (кодек Realtek и HDMI) · USB, 17 портов из 17 · на T2.2 с видеокартой Radeon RX 6400: запуск без перезапусков; «Две видеокарты сразу» = «Авто» — работают обе, «Выкл» — встроенная графика выключается чисто |
 | ⚠️ **Особенности** | на T2.1 с видеокартой перезапускался по кругу (исправлено в T2.2, подтверждено) · после установки видеокарты у встроенной графики был код 43 — ушёл после переустановки драйверов чипсета и видео AMD |
 
+## Athlon 3000G
+
+> Picasso · 2 ядра / 4 потока · встроенная Vega 3
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Windows 10 |
+| **Память** | 1 × 4 ГБ Patriot DDR4-2666, «Авто», работает на 2667 |
+| ✅ **Работает** | Windows запускается · встроенная графика, монитор через переходник DisplayPort → HDMI |
+| ⚠️ **Особенности** | один раз компьютер завис при перезагрузке, помогло вынуть шнур; причина не найдена · иногда при перезагрузке бывает лишний перезапуск на 1–2 секунды, это безвредно ([известные проблемы](KNOWN_ISSUES.md)) |
+
 ## Ryzen 3 3100
 
 > Matisse · 4 ядра / 8 потоков · без встроенной графики
@@ -176,17 +207,29 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | ✅ **Работает** | на T2.2 с видеокартой GeForce RTX 3070 Laptop GPU (настольная видеокарта на мобильном чипе): изображение с самого включения (UEFI) и в системе · включения и перезагрузки · сон: на тест-флешке 10 раз из 10, и в Windows · USB · сеть · накопитель M.2 NVMe · звук: система видит кодек Realtek и звук HDMI видеокарты · проверка памяти тест-флешкой (дважды по 15 минут) и 15 минут нагрузки на все ядра и память — ошибок нет |
 | ⚠️ **Особенности** | под долгой нагрузкой процессор нагревался до 94–95 °C, одну долгую проверку тест-флешка остановила на 95 °C; частота держалась около 3990 МГц, ошибок нет. Во всех заводских режимах вентилятора прошивка с 85 °C крутит вентилятор процессора на полную, так что, скорее всего, не хватает кулера или пора сменить термопасту · в меню видеокарта названа «NVIDIA 249D»: имён мобильных чипов NVIDIA меню пока не знает (исправлено для следующей версии) |
 
+## Ryzen 5 3600
+
+> Matisse · 6 ядер / 12 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Linux (тест-флешка) |
+| **Память** | 1 × 8 ГБ Crucial CT8G4DFS824A, 2400 |
+| ✅ **Работает** | на T2.2 с видеокартой Radeon RX 6400: изображение по HDMI с самого включения (UEFI) · USB, 16 портов из 16 · звук: система видит кодек Realtek и звук HDMI видеокарты · диск SATA · накопитель M.2 NVMe (Micron 2400) · вся проверка тест-флешкой без замечаний |
+| ⚠️ **Особенности** | сеть не проверяли: кабель не был подключён · один компьютер с этим процессором и видеокартой Intel Arc A750 через удлинитель слота на T2.2 не доходит до заставки; с другими прошивками было так же, причина не найдена |
+
 ## Ryzen 3 4300GE
 
 > Renoir · 4 ядра / 8 потоков · встроенная Vega 5
 
 | | |
 |---|---|
-| **Версии** | T1.1r |
-| **Системы** | Windows |
+| **Версии** | T1.1r, T2.2 |
+| **Системы** | Windows 10 |
 | **Память** | 2 × 8 ГБ Crucial (2666 + 2400) |
 | ✅ **Работает** | перезагрузки · все USB · сеть · оба DisplayPort и VGA · звук и микрофон спереди и сзади · M.2 NVMe (Samsung 970 EVO) |
-| ⚠️ **Особенности** | на T1.1r с ручной частотой памяти при старте бывает лишняя перезагрузка (в T2.0 исправлено, на этом процессоре не проверяли) |
+| ⚠️ **Особенности** | на T1.1r с ручной частотой памяти при старте бывает лишняя перезагрузка (в T2.0 исправлено, на этом процессоре не проверяли) · под долгой нагрузкой процессор держит 35 Вт, и «Свои пределы мощности (PBO)» этого не меняют |
 
 **Опыты**
 - Память на **3000** и **3200** с задержками «Авто»: на 3200 вышло CL 24-23-23-52, 1T, Gear Down; память, Infinity Fabric
@@ -194,6 +237,8 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 - Разные планки в разных каналах (двухранговая 2666 и одноранговая 2400): каждый канал получил свои задержки из своей
   планки — CL 24-23-23 и CL 22-22-22 при общей частоте 3200.
   AIDA64 (FPU, кэш, память) 15 минут и TestMem5 3 цикла — без ошибок.
+- T2.2, класс 65 Вт в меню AMD CBS ([как](LIMITS.md#3-питание-процессора-и-охлаждение)): Cinebench R23 на все ядра 5664 вместо
+  5525–5561, частота 3,92 ГГц вместо 3,83, мощность около 42 Вт вместо 35, температура 69 °C.
 
 ## Ryzen 3 PRO 4350G
 
@@ -238,10 +283,34 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | | |
 |---|---|
 | **Версии** | T2.2 |
-| **Системы** | Windows 11, Linux |
+| **Системы** | Windows 11, Linux (Zorin OS 18) |
 | **Память** | 2 × 4 ГБ Samsung M378A5244CB0-CTD (DDR4-2666), работают на 3600, выставлено вручную |
-| ✅ **Работает** | на T2.2 с видеокартой GeForce GTX 1050 Ti (низкопрофильная): изображение в меню и в Windows, слот x16 на PCIe 3.0 x16, драйвер NVIDIA · память на 3600: 15 минут проверки памяти, ошибок нет · в закрытом корпусе с блоком питания 210 Вт: 15 минут нагрузки на все ядра (84–85 °C, около 4170 МГц, частота не сбрасывалась), 15 минут нагрузки на видеокарту и 10 минут на процессор и видеокарту вместе — без перегрева и выключений |
-| ⚠️ **Особенности** | на T2.2 меню с этой видеокартой тормозит: прошивка не включала быстрый режим записи в видеопамять (исправлено для следующей версии, проверено на этой плате) · Windows без пакета драйверов чипсета AMD показывает два устройства без драйвера, ставятся из пакета |
+| ✅ **Работает** | на T2.2 с видеокартой GeForce GTX 1050 Ti (низкопрофильная): изображение в меню и в Windows, слот x16 на PCIe 3.0 x16, драйвер NVIDIA · память на 3600: 15 минут проверки памяти, ошибок нет · в закрытом корпусе с блоком питания 210 Вт: 15 минут нагрузки на все ядра (84–85 °C, около 4170 МГц, частота не сбрасывалась), 15 минут нагрузки на видеокарту и 10 минут на процессор и видеокарту вместе — без перегрева и выключений · сон в Linux с памятью на 3600: 13 пробуждений подряд; с драйвером nouveau компьютер проспал 8 часов и проснулся |
+| ⚠️ **Особенности** | на T2.2 меню с этой видеокартой тормозит: прошивка не включала быстрый режим записи в видеопамять (исправлено для следующей версии, проверено на этой плате) · Windows без пакета драйверов чипсета AMD показывает два устройства без драйвера, ставятся из пакета · в Linux с драйвером NVIDIA 580 компьютер может не проснуться ([известные проблемы](KNOWN_ISSUES.md)) |
+
+## Ryzen 5 5600XT
+
+> Vermeer · 6 ядер / 12 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Windows 11, Linux (тест-флешка) |
+| **Память** | 4 × 4 ГБ: три Micron 4ATF51264AZ-2G3H1R и одна A-DATA AM2P24HC4U1 (все DDR4-2400), вместе на 2667, вручную |
+| ✅ **Работает** | на T2.2 с видеокартой GeForce RTX 3070 Laptop GPU (настольная карта на мобильном чипе): изображение с самого включения (UEFI) и в системе, слот работает как PCIe 3.0 x16 · включение и перезагрузки · сон (тест-флешка: 5 из 5) · USB, 16 портов из 16 · сеть · накопитель M.2 NVMe (SK hynix PC611) · сброс F6 · часовая проверка тест-флешкой: память и 15 минут нагрузки на процессор, ошибок нет |
+| ⚠️ **Особенности** | под нагрузкой процессор держит около 4740 МГц и греется до 86 °C: ему нужен хороший кулер · два раза Windows не смогла продолжить быстрый запуск и записала в журнал внезапное выключение; это не зависание, помогает выключить быстрый запуск |
+
+## Ryzen 7 5700X
+
+> Vermeer · 8 ядер / 16 потоков · без встроенной графики
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Windows |
+| **Память** | 64 ГБ |
+| ✅ **Работает** | видеокарты Radeon RX 6400 и GeForce GT 710 · вентилятор процессора по своей кривой: шум ушёл · Curve Optimizer −20, заданный программой Ryzen Master |
+| ⚠️ **Особенности** | после установки процессора компьютер пару раз перезапустился сам, это нормально · с включённым Resizable BAR видеокарта RX 6400 через двое суток перестала давать изображение, с выключенным работает; причина не найдена ([известные проблемы](KNOWN_ISSUES.md)) |
 
 ## Ryzen 5 5600G
 
@@ -255,30 +324,60 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | ✅ **Работает** | запуск Windows · перезагрузки из Windows (с T1.1r) · четыре планки памяти · сон с T2.0: лампа мигает, будят кнопка питания и любая клавиша · на T2.1: вентилятор после сна сам возвращается к кривой (до обычных оборотов — плавно, за пару минут), GPU-Z показывает производителя Lenovo · на T2.2: Proxmox VE 9.2 четыре дня, включение и перезагрузки, включение после пропадания света, USB, сеть, DisplayPort, SATA, частота памяти вручную, окно «Состояние», F6 «Сбросить всё на заводские» · на T2.2 с видеокартой Radeon RX 6400: «Две видеокарты сразу» = «Авто» — работают обе, «Выкл» — только видеокарта · на T2.2 деление слота x16 на x8+x4+x4 через переходник: видеокарта Radeon RX 6400, NVMe Micron и Intel Optane работают одновременно, Windows видит оба накопителя |
 | ⚠️ **Особенности** | на T1.1 перезагрузка из Windows зависала (исправлено в T1.1r, подтверждено) · на T1.1 на одной из плат при включении было три перезапуска подряд, а передние USB и два задних под сетевым разъёмом не работали: в памяти CMOS остались данные прежней прошивки (исправлено в T1.2, подтверждено) · до T2.0 выход из сна зависал (исправлено в T2.0, подтверждено) · на T2.0 после сна вентилятор не возвращался к кривой, GPU-Z показывал производителя Biostar, в меню бывал второй курсор мыши (исправлено в T2.1) · после обновления на T2.1 Windows один раз поставила стандартный видеодрайвер (у устройств новые коды), драйвер AMD переустановили · на T2.1 с видеокартой не было изображения, а потом компьютер перестал запускаться, пока прошивку не записали заново (исправлено в T2.2, подтверждено) · после включения деления слота у встроенной графики в Windows был код 43 ([известные проблемы](KNOWN_ISSUES.md)) |
 
+## Ryzen 5 PRO 5655G
+
+> Cezanne · 6 ядер / 12 потоков · встроенная Vega 7
+
+| | |
+|---|---|
+| **Версии** | T2.2 |
+| **Системы** | Windows 11 |
+| **Память** | 2 × 8 ГБ Hynix CJR на 3600, вручную |
+| ✅ **Работает** | включение и перезагрузки · USB · DisplayPort · SATA · M.2 · частота памяти вручную · окно «Состояние» · вентиляторы на FAN2 и FAN3 · Curve Optimizer −30: по словам тестера, частоты под нагрузкой не падают · «Второй разъём DisplayPort» = «HDMI» с пассивным кабелем DP→HDMI: 4K 60 Гц (YCbCr 4:2:0), HDR при 4K 30 Гц |
+| ⚠️ **Особенности** | HDR при 4K 60 Гц не включился: такого формата телевизор и драйвер не предложили · разгон встроенной графики в меню закрыт: этой модели не было в нашем списке (исправлено для следующей версии) |
+
 ---
 
 # What has been tested
 
 | Processor | Family | Versions | Result |
 |---|---|---|---|
+| [Ryzen 5 1400](#ryzen-5-1400-1) | Summit Ridge | T2.1, T2.2 | ✅ works with a GT 630 card on T2.2 |
 | [Ryzen 5 1500X](#ryzen-5-1500x-1) | Summit Ridge | T2.1, T2.2 | ✅ works with a GT 710 card on T2.2 |
 | [Ryzen 5 1600](#ryzen-5-1600-1) | Summit Ridge | T2.2 | ✅ works with an RX 6400 card on T2.2, Linux, four memory sticks |
-| [Ryzen 3 2200G](#ryzen-3-2200g-1) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1 | ✅ works; core overclock up to 3900 MHz |
+| [Ryzen 3 2200G](#ryzen-3-2200g-1) | Raven Ridge | T1, T1.1, T1.2, T2.0, T2.1, T2.2 | ✅ works: sleep, long load, memory up to 2866; core overclock up to 3900 MHz |
 | [Ryzen 5 2400G](#ryzen-5-2400g-1) | Raven Ridge | T1.1 | ✅ works, 2 × 16 GB up to 3200 |
 | [Ryzen 5 2600](#ryzen-5-2600-1) | Pinnacle Ridge | T2.1, T2.2 | ✅ works, the x16 slot split into four x4 |
-| [Ryzen 7 2700](#ryzen-7-2700-1) | Pinnacle Ridge | T2.2 | ✅ works with GT 710 and RTX 5050 cards; ⚠️ the menu is slow at 4K |
+| [Ryzen 7 2700](#ryzen-7-2700-1) | Pinnacle Ridge | T2.2 | ✅ works with GT 710, GTX 1050 Ti and RTX 5050 cards, four memory sticks up to 3200; ⚠️ the menu is slow at 4K |
 | [Ryzen 3 3200G](#ryzen-3-3200g-1) | Picasso | T1.1 | ✅ works, memory up to 2933 |
 | [Ryzen 5 3400G](#ryzen-5-3400g-1) | Picasso | T1.1 | ✅ works, sleep and power-ons |
 | [Athlon PRO 300GE](#athlon-pro-300ge-1) | Picasso | T2.1, T2.2 | ✅ works, on T2.2 together with an RX 6400 card |
+| [Athlon 3000G](#athlon-3000g-1) | Picasso | T2.2 | ✅ works, Windows 10; ⚠️ hung once on a restart, cause not found |
 | [Ryzen 3 3100](#ryzen-3-3100-1) | Matisse | T1.1, T1.2, T2.1, T2.2 | ✅ works with a GTX 470 card on T2.2 |
 | [Ryzen 3 3300X](#ryzen-3-3300x-1) | Matisse | T2.1, T2.2 | ✅ works with an RX 6400 card on T2.2; ⚠️ the x16 slot is PCIe 3.0 only |
 | [Ryzen 5 3500](#ryzen-5-3500-1) | Matisse | T2.2 | ✅ works with an RTX 3070 Laptop GPU card on T2.2: sleep, four memory sticks at 2667 |
-| [Ryzen 3 4300GE](#ryzen-3-4300ge-1) | Renoir | T1.1r | ✅ works, memory up to 3200 |
+| [Ryzen 5 3600](#ryzen-5-3600-1) | Matisse | T2.2 | ✅ works with an RX 6400 card on T2.2 (checked with the test stick, not in Windows) |
+| [Ryzen 3 4300GE](#ryzen-3-4300ge-1) | Renoir | T1.1r, T2.2 | ✅ works, memory up to 3200; the power limit can be raised to the 65 W class |
 | [Ryzen 3 PRO 4350G](#ryzen-3-pro-4350g-1) | Renoir | T1.2, T2.0, T2.2 | ✅ works: sleep, four memory sticks, Resizable BAR, built-in graphics together with a card; ⚠️ PS/2 does not work |
 | [Ryzen 5 4600G](#ryzen-5-4600g-1) | Renoir | T1.1, T1.2 | ✅ works: restarts, USB, four memory sticks at 3600 |
 | [Ryzen 5 PRO 4650G](#ryzen-5-pro-4650g-1) | Renoir | T1.2, T2.0, T2.1, T2.2 | ✅ works: Windows and Linux, sleep, 2 × 16 GB at 3200, a card together with the built-in graphics; ⚠️ on Linux the older driver controls the processor clock |
-| [Ryzen 5 5600](#ryzen-5-5600-1) | Vermeer | T2.2 | ✅ works with a GTX 1050 Ti card on T2.2: memory at 3600, long load without clock drops; ⚠️ the menu is slow with the card (fixed for the next version) |
+| [Ryzen 5 5600](#ryzen-5-5600-1) | Vermeer | T2.2 | ✅ works with a GTX 1050 Ti card on T2.2: memory at 3600, long load without clock drops, sleep; ⚠️ the menu is slow with the card (fixed for the next version); on Linux with the NVIDIA driver the computer may not wake up |
+| [Ryzen 5 5600XT](#ryzen-5-5600xt-1) | Vermeer | T2.2 | ✅ works with an RTX 3070 Laptop GPU card on T2.2: sleep, four memory sticks at 2667, the long test without errors |
+| [Ryzen 7 5700X](#ryzen-7-5700x-1) | Vermeer | T2.2 | ✅ works with an RX 6400 card, 64 GB of memory; ⚠️ with Resizable BAR on, the card stopped giving a picture |
 | [Ryzen 5 5600G](#ryzen-5-5600g-1) | Cezanne | T1.1, T1.1r, T1.2, T2.0, T2.1, T2.2 | ✅ works: sleep, four memory sticks, a card together with the built-in graphics, x16 slot bifurcation |
+| [Ryzen 5 PRO 5655G](#ryzen-5-pro-5655g-1) | Cezanne | T2.2 | ✅ works: memory at 3600, the second DisplayPort socket in HDMI mode (4K 60 Hz), Curve Optimizer |
+
+## Ryzen 5 1400
+
+> Summit Ridge · 4 cores / 8 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.1, T2.2 |
+| **Systems** | Windows 11 |
+| **Memory** | 2 × 4 GB, Auto |
+| ✅ **Works** | on T2.2 the computer starts with a GeForce GT 630 card and the picture does not freeze |
+| ⚠️ **Notes** | on T2.1 the picture froze at start with this card (fixed in T2.2, confirmed) |
 
 ## Ryzen 5 1500X
 
@@ -309,13 +408,14 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 
 | | |
 |---|---|
-| **Versions** | T1, T1.1, T1.2, T2.0, T2.1 |
+| **Versions** | T1, T1.1, T1.2, T2.0, T2.1, T2.2 |
 | **Systems** | Windows 11, Windows 11 Pro, Linux |
-| **Memory** | 2 × 8 GB DDR4-2666 (Crucial + Kingston) · 2 × 4 GB of different kinds (2666 + 2400), together at 2400 |
+| **Memory** | 2 × 8 GB DDR4-2666 (Crucial + Kingston) · 2 × 4 GB of different kinds (2666 + 2400), together at 2400 · 2 × 8 GB Goodram IRDM PRO (a DDR4-3600 kit), set by hand to 2866 |
 | ✅ **Works** | restarts, sleep, power-on by timer, over the network and after a power cut · both DisplayPort sockets · USB 3.0 · 1 Gbit/s network · SATA · sound · TPM 2.0 · fans · BIOS update from the menu · DASH: console, web page, remote power, ISO over the network |
 | ✅ **New in T2.0** | updating from the menu and going back to the previous version · the boot screen with Del/F9 hints · F6 "Reset all to factory" and cancelling it · F12 screenshots · the F-key line and the F1 window with QR codes · the Health window · the Other tab · service mode · sleep and wake on Windows and Linux · DASH: power-on after the cord was out, the BIOS menu in the console · core overclock at 3900 MHz and 1.375 V · the overclock rollback after three failed starts (tested before the protection's last rework) · "Memory for graphics" at 11 GB · the new computer name · no "irq 7: nobody cared" on Linux |
 | ✅ **New in T2.1** | the fan after sleep: two sleeps in a row, back on the curve after each (about 900 rpm at idle), 2616 rpm at 69 °C under load · the timer guard after sleep · Quiet: Lenovo's stock cooler at 894 rpm at idle instead of 1298 · 4-pin fans on SYS_FAN, AUX1_FAN and AUX2_FAN, AUX2's speed · 3-pin fans on CPU_FAN, SYS_FAN and AUX2_FAN are not controlled (the board is built that way) · the stall guard: a kick at full speed and the output 10 % higher · Lenovo device IDs (17AA:36C7) on Linux |
-| ⚠️ **Notes** | the COM port is sometimes not detected in Windows · at 4000 MHz the cores freeze at any voltage · a graphics overclock of 1200 MHz / 1.200 V froze under load · what has not been tested yet: see the [version history](../CHANGELOG.md) |
+| ✅ **New in T2.2** | the boot screen without the stock BIOS digits and text · the right BIOS date in the system · F9: Windows starts at once, with no extra restart · sleep: 3 of 3 in Windows 11 and two in a row on Linux, the fan back on its curve after 3 seconds · Quiet: 878 rpm (25 %) at 32 °C · Windows 11: 51 minutes of load on all cores and the memory, 488 GB checked, no errors · memory at 2866 (16-20-20-48): two full memtest86+ passes, no errors · VGA |
+| ⚠️ **Notes** | the COM port is sometimes not detected in Windows · at 4000 MHz the cores freeze at any voltage · a graphics overclock of 1200 MHz / 1.200 V froze under load · the Goodram memory did not start at 3000 with delays on Auto · DASH went silent after two sleeps on Linux until the cord was pulled ([known issues](KNOWN_ISSUES.md#known-issues)) · what has not been tested yet: see the [version history](../CHANGELOG.md) |
 
 **Experiments**
 - Restart series: 25, 10 and 100 in a row without a hang.
@@ -354,9 +454,9 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 |---|---|
 | **Versions** | T2.2 |
 | **Systems** | Windows 11, Linux (test stick) |
-| **Memory** | 2 × 8 GB Kingston DDR4-3200, running at 3200 |
-| ✅ **Works** | GeForce GT 710 and GeForce RTX 5050 (low profile) cards: a picture from power-on and in Windows · restarts · sleep (test stick: 5 out of 5) · USB · network · sound · SATA · M.2 · a manual memory speed or XMP · Secure Boot · the test stick's long test without errors · the in-system test (z3test) with no notes |
-| ⚠️ **Notes** | on a 4K monitor the BIOS menu picks 3840×2160 by itself and is very slow; at 1920×1080 (the resolution list in the menu) it works normally · the link to the chipset runs at 2.5 GT/s instead of 8: USB, SATA and the network behind the chipset are slower than they could be · in the case the HDMI and DisplayPort plugs of the low-profile RTX 5050 hit the metal and did not go all the way in, so there was no picture (8 short beeps) |
+| **Memory** | 2 × 8 GB Kingston DDR4-3200, running at 3200 · 4 × 8 GB DDR4-3200 (1.2 V): at 2933, and at 3200 only with Command rate 2T and Gear Down · 4 × 8 GB of different kinds (Kingston + Samsung) at 2667 |
+| ✅ **Works** | GeForce GT 710 and GeForce RTX 5050 (low profile) cards: a picture from power-on and in Windows · a GeForce GTX 1050 Ti card (low profile): 15 minutes of load, no more than 74 °C with the case open, the slot runs as PCIe 3.0 x16 · restarts · sleep (test stick: 5 out of 5, Windows 11: 2 out of 2) · USB · network · sound · SATA · M.2 · a manual memory speed or XMP · four sticks at 3200: a night of TestMem5 without errors · Secure Boot · the test stick's long test without errors · the in-system test (z3test) with no notes |
+| ⚠️ **Notes** | on a 4K monitor the BIOS menu picks 3840×2160 by itself and is very slow; at 1920×1080 (the resolution list in the menu) it works normally · the link to the chipset runs at 2.5 GT/s instead of 8: USB, SATA and the network behind the chipset are slower than they could be · in the case the HDMI and DisplayPort plugs of the low-profile RTX 5050 hit the metal and did not go all the way in, so there was no picture (8 short beeps) · with all cores loaded the clock is about 3300 MHz, which is normal for this processor · Windows could ask to set the PIN again ([known issues](KNOWN_ISSUES.md#known-issues)) |
 
 ## Ryzen 3 3200G
 
@@ -394,6 +494,18 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | ✅ **Works** | built-in graphics · sound (Realtek codec and HDMI) · USB, 17 ports out of 17 · on T2.2 with a Radeon RX 6400 card: starts without restarts; with "Both graphics at once" = "Auto" both work, with "Off" the built-in graphics turns off cleanly |
 | ⚠️ **Notes** | on T2.1 it restarted in a loop with a card (fixed in T2.2, confirmed) · after the card went in, the built-in graphics showed code 43; it went away after reinstalling AMD's chipset and graphics drivers |
 
+## Athlon 3000G
+
+> Picasso · 2 cores / 4 threads · Vega 3 graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Windows 10 |
+| **Memory** | 1 × 4 GB Patriot DDR4-2666, Auto, running at 2667 |
+| ✅ **Works** | Windows starts · built-in graphics, a monitor through a DisplayPort → HDMI adapter |
+| ⚠️ **Notes** | once the computer hung on a restart, pulling the cord helped; the cause has not been found · a restart sometimes includes an extra one of 1–2 seconds, which is harmless ([known issues](KNOWN_ISSUES.md#known-issues)) |
+
 ## Ryzen 3 3100
 
 > Matisse · 4 cores / 8 threads · no built-in graphics
@@ -430,17 +542,29 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | ✅ **Works** | on T2.2 with a GeForce RTX 3070 Laptop GPU card (a desktop card built on the mobile chip): a picture from power-on (UEFI) and in the system · power-ons and restarts · sleep: 10 of 10 on the test stick, and in Windows · USB · network · an M.2 NVMe drive · sound: the system sees the Realtek codec and the card's HDMI sound · the test stick's memory check (twice for 15 minutes) and 15 minutes of load on all cores and the memory: no errors |
 | ⚠️ **Notes** | under long load the processor heated up to 94–95 °C, and the test stick stopped one long test at 95 °C; the clock held at about 3990 MHz, with no errors. In every factory fan mode the firmware runs the processor fan at full speed from 85 °C, so most likely the cooler is not enough or the thermal paste needs renewing · the menu shows the card as "NVIDIA 249D": it does not know the names of NVIDIA mobile chips yet (fixed for the next version) |
 
+## Ryzen 5 3600
+
+> Matisse · 6 cores / 12 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Linux (test stick) |
+| **Memory** | 1 × 8 GB Crucial CT8G4DFS824A, 2400 |
+| ✅ **Works** | on T2.2 with a Radeon RX 6400 card: a picture over HDMI from power-on (UEFI) · USB, 16 ports out of 16 · sound: the system sees the Realtek codec and the card's HDMI sound · a SATA drive · an M.2 NVMe drive (Micron 2400) · the whole test stick run with no notes |
+| ⚠️ **Notes** | the network was not tested: no cable was plugged in · one computer with this processor and an Intel Arc A750 card on a slot extension does not reach the boot screen on T2.2; it was the same with other firmware, and the cause has not been found |
+
 ## Ryzen 3 4300GE
 
 > Renoir · 4 cores / 8 threads · Vega 5 graphics
 
 | | |
 |---|---|
-| **Versions** | T1.1r |
-| **Systems** | Windows |
+| **Versions** | T1.1r, T2.2 |
+| **Systems** | Windows 10 |
 | **Memory** | 2 × 8 GB Crucial (2666 + 2400) |
 | ✅ **Works** | restarts · every USB socket · network · both DisplayPort sockets and VGA · sound and microphone front and back · M.2 NVMe (Samsung 970 EVO) |
-| ⚠️ **Notes** | on T1.1r with a manual memory speed there can be an extra restart at power-on (fixed in T2.0, not tested on this processor) |
+| ⚠️ **Notes** | on T1.1r with a manual memory speed there can be an extra restart at power-on (fixed in T2.0, not tested on this processor) · under long load the processor holds 35 W, and "Own power limits (PBO)" does not change that |
 
 **Experiments**
 - Memory at **3000** and **3200** with timings on Auto: at 3200 that gave CL 24-23-23-52, 1T, Gear Down; memory,
@@ -448,6 +572,8 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 - Different sticks in the two channels (dual-rank 2666 and single-rank 2400): each channel got its own timings from its
   stick, CL 24-23-23 and CL 22-22-22, at a common 3200.
   AIDA64 (FPU, cache, memory) for 15 minutes and TestMem5 for 3 cycles, no errors.
+- T2.2, the 65 W class in the AMD CBS menu ([how](LIMITS.md#3-processor-power-and-cooling)): Cinebench R23 on all cores 5664
+  instead of 5525–5561, 3.92 GHz instead of 3.83, about 42 W instead of 35, 69 °C.
 
 ## Ryzen 3 PRO 4350G
 
@@ -492,10 +618,34 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | | |
 |---|---|
 | **Versions** | T2.2 |
-| **Systems** | Windows 11, Linux |
+| **Systems** | Windows 11, Linux (Zorin OS 18) |
 | **Memory** | 2 × 4 GB Samsung M378A5244CB0-CTD (DDR4-2666), running at 3600, set by hand |
-| ✅ **Works** | on T2.2 with a GeForce GTX 1050 Ti card (low profile): a picture in the menu and in Windows, the x16 slot at PCIe 3.0 x16, the NVIDIA driver · memory at 3600: a 15-minute memory check, no errors · in a closed case with a 210 W power supply: 15 minutes of load on all cores (84–85 °C, about 4170 MHz, the clock never dropped), 15 minutes of load on the card and 10 minutes on the processor and the card together, with no overheating and no shutdowns |
-| ⚠️ **Notes** | on T2.2 the menu is slow with this card: the firmware did not turn on the fast write mode for video memory (fixed for the next version, checked on this board) · without AMD's chipset driver package Windows shows two devices with no driver; they install from the package |
+| ✅ **Works** | on T2.2 with a GeForce GTX 1050 Ti card (low profile): a picture in the menu and in Windows, the x16 slot at PCIe 3.0 x16, the NVIDIA driver · memory at 3600: a 15-minute memory check, no errors · in a closed case with a 210 W power supply: 15 minutes of load on all cores (84–85 °C, about 4170 MHz, the clock never dropped), 15 minutes of load on the card and 10 minutes on the processor and the card together, with no overheating and no shutdowns · sleep on Linux with the memory at 3600: 13 wake-ups in a row; with the nouveau driver the computer slept for 8 hours and woke up |
+| ⚠️ **Notes** | on T2.2 the menu is slow with this card: the firmware did not turn on the fast write mode for video memory (fixed for the next version, checked on this board) · without AMD's chipset driver package Windows shows two devices with no driver; they install from the package · on Linux with the NVIDIA 580 driver the computer may not wake up ([known issues](KNOWN_ISSUES.md#known-issues)) |
+
+## Ryzen 5 5600XT
+
+> Vermeer · 6 cores / 12 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Windows 11, Linux (test stick) |
+| **Memory** | 4 × 4 GB: three Micron 4ATF51264AZ-2G3H1R and one A-DATA AM2P24HC4U1 (all DDR4-2400), together at 2667, set by hand |
+| ✅ **Works** | on T2.2 with a GeForce RTX 3070 Laptop GPU card (a desktop card built on the mobile chip): a picture from power-on (UEFI) and in the system, the slot runs as PCIe 3.0 x16 · power-on and restarts · sleep (test stick: 5 out of 5) · USB, 16 ports out of 16 · network · an M.2 NVMe drive (SK hynix PC611) · the F6 reset · an hour of the test stick: the memory and 15 minutes of processor load, no errors |
+| ⚠️ **Notes** | under load the processor holds about 4740 MHz and heats up to 86 °C: it needs a good cooler · twice Windows could not resume Fast Startup and logged an unexpected shutdown; that is not a hang, and turning Fast Startup off helps |
+
+## Ryzen 7 5700X
+
+> Vermeer · 8 cores / 16 threads · no built-in graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Windows |
+| **Memory** | 64 GB |
+| ✅ **Works** | Radeon RX 6400 and GeForce GT 710 cards · the processor fan on a custom curve: the noise is gone · Curve Optimizer −20, set with Ryzen Master |
+| ⚠️ **Notes** | after the processor went in the computer restarted by itself a couple of times, which is normal · with Resizable BAR on, the RX 6400 card stopped giving a picture after two days; with it off the card works; the cause has not been found ([known issues](KNOWN_ISSUES.md#known-issues)) |
 
 ## Ryzen 5 5600G
 
@@ -508,3 +658,15 @@ Updated as the author's checks and testers' reports (the "Everything works" form
 | **Memory** | 4 × 8 GB, all different (two 2400, two 2666), together at 2667 · 4 × 8 GB: two Crucial 2400 and two TeamGroup 3200, together at 3600 · 2 × 16 + 8 + 4 GB, four different sticks from 2400 to 3200, together at 2667 · 1 × 8 GB Crucial 2400 |
 | ✅ **Works** | Windows starts · restarts from Windows (from T1.1r) · four memory sticks · sleep from T2.0: the light blinks, the power button and any key wake it · on T2.1: the fan goes back to its curve by itself after sleep (down to its usual speed smoothly, within a couple of minutes), GPU-Z shows Lenovo as the maker · on T2.2: Proxmox VE 9.2 for four days, power-on and restarts, power-on after a power cut, USB, network, DisplayPort, SATA, a manual memory speed, the Health window, F6 "Reset everything to factory" · on T2.2 with a Radeon RX 6400 card: with "Both graphics at once" = "Auto" both work, with "Off" only the card · on T2.2 the x16 slot split as x8+x4+x4 through an adapter: a Radeon RX 6400 card, a Micron NVMe drive and an Intel Optane work at the same time, Windows sees both drives |
 | ⚠️ **Notes** | on T1.1 a restart from Windows hung (fixed in T1.1r, confirmed) · on T1.1 one board restarted three times in a row at power-on, and the front USB sockets and the two rear ones under the network socket did not work: the CMOS memory held another firmware's leftovers (fixed in T1.2, confirmed) · before T2.0 waking from sleep hung (fixed in T2.0, confirmed) · on T2.0 the fan did not go back to its curve after sleep, GPU-Z showed Biostar as the maker, and a second mouse pointer sometimes showed in the menu (fixed in T2.1) · after the update to T2.1 Windows once put in its standard display driver (the devices have new IDs), AMD's driver was reinstalled · on T2.1 with a card there was no picture, and then the computer stopped starting until the firmware was written again (fixed in T2.2, confirmed) · after the slot was split, the built-in graphics showed code 43 in Windows ([known issues](KNOWN_ISSUES.md)) |
+
+## Ryzen 5 PRO 5655G
+
+> Cezanne · 6 cores / 12 threads · Vega 7 graphics
+
+| | |
+|---|---|
+| **Versions** | T2.2 |
+| **Systems** | Windows 11 |
+| **Memory** | 2 × 8 GB Hynix CJR at 3600, set by hand |
+| ✅ **Works** | power-on and restarts · USB · DisplayPort · SATA · M.2 · a manual memory speed · the Health window · fans on FAN2 and FAN3 · Curve Optimizer −30: the tester says the clocks hold under load · "Second DisplayPort socket" = "HDMI" with a passive DP→HDMI cable: 4K 60 Hz (YCbCr 4:2:0), HDR at 4K 30 Hz |
+| ⚠️ **Notes** | HDR did not turn on at 4K 60 Hz: the TV and the driver did not offer such a format · overclocking the built-in graphics is closed in the menu: this model was missing from our list (fixed for the next version) |

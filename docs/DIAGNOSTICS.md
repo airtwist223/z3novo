@@ -154,9 +154,9 @@ PCIe, NVMe, Secure Boot, TPM, активация Windows), сон с пробу�
 
 ## Secure Boot по шагам
 
-С T2.0 безопасная загрузка включается в нашем меню: Классика → Безопасность → «Ключи Secure Boot». **На плате автора
-этот порядок ещё не проверялся** — если решите включать, сначала сделайте копию микросхемы и будьте готовы вернуть её
-программатором.
+С T2.0 безопасная загрузка включается в нашем меню: Классика → Безопасность → «Ключи Secure Boot». На Ryzen 7 2700
+с Windows 11 (T2.2) безопасную загрузку включали и выключали, Windows загружалась; на других процессорах её ещё не
+проверяли. Если решите включать, сначала сделайте копию микросхемы и будьте готовы вернуть её программатором.
 
 **0. Подготовка.**
 - **Копия микросхемы BIOS.** Меню сохраняет её на флешку при обновлении прошивки; или прочитайте микросхему
@@ -211,7 +211,9 @@ PCIe, NVMe, Secure Boot, TPM, активация Windows), сон с пробу�
 
    ⚠️ Если после шага 1 или 2 компьютер включился — **сначала сделайте отчёт F11**, и только потом, если нужно,
    сбрасывайте настройки. Сброс батарейкой стирает журнал запусков, по которому видна причина.
-4. Если не помогло — верните родной BIOS программатором (см. [FLASHING.md](FLASHING.md)).
+4. Если не помогло — запишите программатором ту же Z3NOVO ещё раз и включите с другой планкой памяти: одному тестеру после
+   неудачного первого запуска помогло именно это.
+5. Если и это не помогло — верните родной BIOS программатором (см. [FLASHING.md](FLASHING.md)).
 
 ## Что в отчёты не попадает
 
@@ -385,9 +387,9 @@ on the author's board:
 
 ## Secure Boot step by step
 
-From T2.0 Secure Boot is turned on in our menu: Classic → Security → "Secure Boot keys". **This procedure has not been
-tested on the author's board yet**: if you decide to turn it on, make a copy of the chip first and be ready to write it
-back with a programmer.
+From T2.0 Secure Boot is turned on in our menu: Classic → Security → "Secure Boot keys". On a Ryzen 7 2700 with
+Windows 11 (T2.2) Secure Boot was turned on and off and Windows kept starting; it has not been tested on other processors yet.
+If you decide to turn it on, make a copy of the chip first and be ready to write it back with a programmer.
 
 **0. Preparation.**
 - **A copy of the BIOS chip.** The menu saves one to the stick when it updates the firmware; or read the chip with a
@@ -443,7 +445,9 @@ Then try, in this order:
 
    ⚠️ If the computer starts after step 1 or 2, **make the F11 report first**, and only then reset the settings if needed.
    The battery reset erases the boot log that shows the cause.
-4. If that does not help, go back to Lenovo's BIOS with a programmer (see [FLASHING.md](FLASHING.md)).
+4. If that does not help, write the same Z3NOVO with the programmer once more and start with another memory stick: this is
+   what helped one tester after a failed first start.
+5. If that does not help either, go back to Lenovo's BIOS with a programmer (see [FLASHING.md](FLASHING.md)).
 
 ## What the reports leave out
 

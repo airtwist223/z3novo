@@ -39,7 +39,9 @@
   настройках и покажет надпись «Memory OC fail». Так он и будет работать на обычной скорости, пока вы не откроете
   меню (Del): оно само предложит вернуть «Авто» и объяснит, что случилось. Если компьютер завис и ничего не пишет,
   поможет только сброс настроек BIOS перемычкой или батарейкой (сбросятся все настройки).
-- Четыре планки работают медленнее, чем две: обычно DDR4-1866–2133.
+- Четыре планки в «Авто» работают медленнее, чем две: обычно DDR4-1866–2133. Вручную часто можно больше: на Ryzen 7 2700
+  четыре планки DDR4-3200 на 1,2 В стабильны на 2933, а на 3200 — только вместе с «Подача команд» = 2T и включённым «Gear
+  Down»; на Ryzen 4000G и 5000G четыре планки работали на 3600. После такого разгона долго проверяйте память.
 - **Задержки** (с T2.0 видны в Классика → Память, ещё 24 — в свёрнутой группе «Тонкие задержки»): «Авто» берёт их из
   планки. Своё значение — это разгон памяти: подбирайте его только с долгой проверкой памяти. Сопротивление ODT задаётся
   только вместе со своей скоростью памяти.
@@ -79,6 +81,11 @@ Lenovo выпускала эту плату под процессоры с TDP �
   «Обычный» и «Повышенный» (до 88 Вт); на 2200G и 3200G «Повышенный» почти ничего не даёт: этим процессорам столько
   обычно не нужно. С T2.0 и для 65-ваттных Ryzen 4000G и 5000G — «Эко» (до 60 Вт) и «Обычный». У моделей GE (35 Вт) и
   на других процессорах пункт закрыт и объясняет почему.
+- **Модели GE (35 Вт): класс 65 Вт.** Под долгой нагрузкой процессор держит 35 Вт, и «Свои пределы мощности (PBO)» этого не
+  меняют. На Ryzen 3 4300GE (T2.2) проверено другое: Другое → AMD CBS → NBIO → SMU Common Options → «System Configuration
+  AM4» → 65 Вт (Consumer). Пределы становятся 88 Вт, 60 А и 90 А. Прибавка небольшая: на всех ядрах 3,92 ГГц вместо 3,83
+  (около 2 % в Cinebench R23), мощность около 42 Вт, 69 °C. AMD предупреждает, что с неподходящим классом компьютер может не
+  запуститься; тогда сбросьте настройки BIOS батарейкой.
 - **Пределы тока** с T2.0 — этой платы, а не платы-донора: прошивка сообщает процессору числа Lenovo для M715s. На
   Ryzen 2000G и 3000G ток встроенной графики и контроллера памяти ограничен 40 А, как у Lenovo.
 - Программы в Windows и Linux, которые сами меняют пределы процессора (Ryzen Master и подобные), работают мимо прошивки.
@@ -154,8 +161,9 @@ Optimizer — что именно, зависит от процессора (т�
 - **Почему закрыто.** У Ryzen 5000 своя частота выключила бы буст и при допустимом на плате напряжении была бы медленнее
   заводской — поэтому у них Curve Optimizer. У Athlon, кроме 3000G, множитель заблокирован в самом процессоре. Ryzen без
   графики работают только с видеокартой, а штатный блок питания — 180–210 Вт, и схема питания рассчитана на 65 Вт.
-- На этой плате проверен только разгон Ryzen 3 2200G. Разгон Ryzen 4000G и 5000G, Athlon и Curve Optimizer ещё никто не
-  проверял.
+- Свою частоту и напряжение на этой плате проверяли только на Ryzen 3 2200G; разгон Ryzen 4000G, 5000G и Athlon ещё никто не
+  проверял. Curve Optimizer −30 работает у тестера с Ryzen 5 PRO 5655G (T2.2), −20 — на Ryzen 7 5700X (там его задали
+  программой Ryzen Master). Это их процессоры: ваш может столько не выдержать.
 
 ## 7. Датчики напряжения
 
@@ -189,7 +197,7 @@ Optimizer — что именно, зависит от процессора (т�
 - Без записанных ключей безопасная загрузка не действует, даже если переключатель стоит на «Вкл».
 - Включение и выключение безопасной загрузки меняют измерения TPM: если в Windows включён BitLocker или «Шифрование
   устройства», заранее сохраните ключ восстановления. Порядок по шагам — в
-  [DIAGNOSTICS.md](DIAGNOSTICS.md#secure-boot-по-шагам); на плате автора безопасная загрузка с T2.0 ещё не проверялась.
+  [DIAGNOSTICS.md](DIAGNOSTICS.md#secure-boot-по-шагам); безопасная загрузка проверена на Ryzen 7 2700 с Windows 11 (T2.2).
 
 ## 10. Вентиляторы
 
@@ -313,7 +321,9 @@ What this means in practice:
   and shows "Memory OC fail". It keeps running at the normal speed until you open the menu (Del), which then offers Auto
   by itself and explains what happened. If the computer hangs with nothing on screen, only resetting the BIOS
   settings with the jumper or the battery helps (it resets all settings).
-- Four sticks run slower than two, usually DDR4-1866–2133.
+- On Auto four sticks run slower than two, usually DDR4-1866–2133. By hand you can often get more: on a Ryzen 7 2700 four
+  DDR4-3200 1.2 V sticks are stable at 2933, and at 3200 only together with Command rate = 2T and Gear Down on; on the
+  Ryzen 4000G and 5000G four sticks have run at 3600. Test the memory for a long time after such an overclock.
 - **Delays** (from T2.0 shown in Classic → Memory, 24 more in the folded Fine delays group): Auto takes them from the
   stick. A value of your own is a memory overclock: tune it only with a long memory test. The ODT resistance can only be
   set together with a memory speed of your own.
@@ -355,6 +365,11 @@ What follows from that:
   Normal and Boosted (up to 88 W); on the 2200G and 3200G Boosted makes little difference, these processors rarely need
   that much. From T2.0 also for the 65 W Ryzen 4000G and 5000G: Eco (up to 60 W) and Normal. On the GE models (35 W) and
   other processors the item is closed and says why.
+- **GE models (35 W): the 65 W class.** Under long load the processor holds 35 W, and "Own power limits (PBO)" does not
+  change that. Something else was tested on a Ryzen 3 4300GE (T2.2): Other → AMD CBS → NBIO → SMU Common Options → "System
+  Configuration AM4" → 65 W (Consumer). The limits become 88 W, 60 A and 90 A. The gain is small: 3.92 GHz on all cores
+  instead of 3.83 (about 2 % in Cinebench R23), about 42 W, 69 °C. AMD warns that the computer may not start with a class
+  that does not suit the processor; then reset the BIOS settings with the battery.
 - **Current limits** from T2.0 are this board's, not the donor's: the firmware gives the processor Lenovo's numbers for
   the M715s. On the Ryzen 2000G and 3000G the current of the built-in graphics and the memory controller is capped at
   40 A, as Lenovo does.
@@ -434,8 +449,9 @@ With a clock of your own the boost is off: the cores run at that clock.
   board allows, so they get Curve Optimizer instead. On the Athlon, except the 3000G, the multiplier is locked in the
   processor itself. Ryzen without graphics only work with a graphics card, while the stock power supply is 180–210 W and
   the power circuit is built for 65 W.
-- On this board only the Ryzen 3 2200G overclock has been tested. Overclocking the Ryzen 4000G and 5000G and the Athlon,
-  and Curve Optimizer, nobody has tried yet.
+- Your own clock and voltage have been tested on this board only with the Ryzen 3 2200G; nobody has tried overclocking the
+  Ryzen 4000G, 5000G and the Athlon yet. Curve Optimizer −30 works for a tester with a Ryzen 5 PRO 5655G (T2.2), and −20 on
+  a Ryzen 7 5700X (set with Ryzen Master there). Those are their processors: yours may not take as much.
 
 ## 7. Voltage sensors
 
@@ -469,8 +485,8 @@ With a clock of your own the boost is off: the cores run at that clock.
   boot from it, turn Secure Boot off first.
 - Without keys installed, Secure Boot does nothing, even with its switch on.
 - Turning Secure Boot on or off changes the TPM measurements: if BitLocker or "Device encryption" is on in Windows, save
-  the recovery key first. Step by step: [DIAGNOSTICS.md](DIAGNOSTICS.md#secure-boot-step-by-step); Secure Boot on T2.0 has
-  not been tested on the author's board yet.
+  the recovery key first. Step by step: [DIAGNOSTICS.md](DIAGNOSTICS.md#secure-boot-step-by-step); Secure Boot has
+  been tested on a Ryzen 7 2700 with Windows 11 (T2.2).
 
 ## 10. Fans
 

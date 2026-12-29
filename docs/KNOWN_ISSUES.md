@@ -17,7 +17,8 @@
   DisplayPort (как у Lenovo), и с пассивным переходником драйвер AMD ограничивает частоту его паспортным пределом: для
   1440p обычно 60–75 Гц. Для 144 Гц возьмите кабель DP→DP (если у монитора есть вход DisplayPort) или активный
   переходник DP 1.4 → HDMI 2.0. В T2.0 второй разъём можно переключить в «HDMI» (Классика → Устройства → «Второй разъём
-  DisplayPort»); на плате автора это ещё не проверено. Первый разъём остаётся DisplayPort.
+  DisplayPort»). На Ryzen 5 PRO 5655G (T2.2) это проверено с пассивным кабелем и телевизором: 4K 60 Гц есть, HDR — при
+  4K 30 Гц. Больше 60 Гц в этом режиме ещё никто не проверял. Первый разъём остаётся DisplayPort.
 - **Windows может попросить активацию заново.** Новый BIOS называет компьютер по-другому, и в нём нет ключа Windows,
   который Lenovo записала в родной BIOS. С T2.0 имя меняется ещё раз (см. следующий пункт), поэтому Windows может
   попросить подтвердить активацию и после обновления с T1.x. Windows 11: Параметры → Система → Активация → «Устранение
@@ -49,6 +50,8 @@
   возвращения питания сам включается на несколько секунд, готовит DASH и выключается — так и задумано. Если в эти секунды нажать кнопку питания,
   компьютер может выключиться сам — нажмите кнопку ещё раз. При «Автовключение: Как было» компьютер, который был выключен,
   когда пропало питание, по DASH не включится, пока его хоть раз не включат кнопкой или по сети (Wake-on-LAN).
+- **DASH может замолчать после сна** (видели один раз: Ryzen 3 2200G, Linux, два сна подряд и перезагрузка). Сам компьютер
+  работает, не отвечает только DASH. Помогает выключить компьютер и вынуть шнур из розетки на 30 секунд.
 - **Батарейка стирает больше, чем кажется.** Если вынуть батарейку (или заменить процессор), прошивка сбрасывает все
   настройки BIOS, а записи Windows и Linux в меню загрузки пропадают. С T2.2 со следующего запуска встают заводские
   значения Z3NOVO: CSM выключен, «Две видеокарты сразу» — «Авто»; Windows или Linux, установленные в режиме MBR, тогда
@@ -63,9 +66,35 @@
   включении выводит встроенная графика, а на мониторе видеокарты до загрузки Windows пусто: страховка CSM не
   срабатывает, потому что UEFI-драйвер у встроенной графики есть. Включите CSM (Классика → Загрузка → «Поддержка старых
   систем») или подключите монитор к разъёму на плате.
+- **Старая видеокарта без UEFI-драйвера и Ryzen без встроенной графики** (одно сообщение: Ryzen 3 1200 и Radeon HD 4650,
+  T2.2). После сброса настроек или замены процессора при каждом включении слышно 8 коротких сигналов, меню BIOS не видно, а
+  изображение появляется только при входе в Windows: прошивка включает CSM для такой карты, но на следующем запуске сама
+  его выключает. Исправлено для следующей версии. До неё нужна видеокарта с UEFI-драйвером.
+- **Resizable BAR и Radeon RX 6400: видеокарта перестала давать изображение** (одно сообщение: Ryzen 7 5700X, T2.2). Двое
+  суток всё работало, потом после выключения и включения изображения не стало, а Windows показала у видеокарты код 12. С
+  выключенным Resizable BAR карта работает. Причина пока не найдена. Если меню BIOS не видно, выключить Resizable BAR можно
+  с другой видеокартой.
 - **`shutdown /r /fw` в первый раз — ошибка 203.** Команда Windows «перезагрузиться в настройки BIOS» в первый раз может
   закончиться ошибкой 203. Компьютер всё равно откроет наше меню при следующей перезагрузке, а дальше команда работает
   сразу. Исправление — в следующей версии.
+- **Windows просит задать PIN-код заново** (два сообщения; подробный журнал есть с Ryzen 7 2700, T2.2). После установки
+  Z3NOVO безопасная загрузка выключена, а ключи в TPM могут стереться, и Windows больше не принимает PIN. Перед установкой
+  вспомните пароль своей учётной записи: по нему можно войти и задать PIN снова. Если это повторяется, выключите быстрый
+  запуск Windows (Панель управления → Электропитание → «Действия кнопок питания») или заходите в меню BIOS только через
+  «Перезагрузку»: в этом журнале сбои TPM были только после быстрого запуска, после обычного сна — ни одного.
+- **Linux и драйвер NVIDIA: компьютер может не проснуться** (Ryzen 5 5600, GeForce GTX 1050 Ti, Zorin OS 18, драйвер 580,
+  T2.2). В сеансе Wayland экран становился чёрным ещё до сна; в сеансе Xorg короткий сон работал, а после почти 10 часов
+  система зависла при пробуждении. С драйвером nouveau компьютер проспал 8 часов и проснулся. Похоже на драйвер NVIDIA, но
+  причина ещё не доказана.
+- **Athlon 3000G, Athlon PRO 300GE и Ryzen 3 3200G: иногда лишний перезапуск при перезагрузке.** Экран остаётся чёрным на
+  секунду-две дольше, потом компьютер запускается как обычно. Это делает код AMD, вреда нет; в отчёте F11 такой запуск
+  записан как «не дошёл до ОС». Один компьютер с Athlon 3000G (T2.2) при перезагрузке однажды завис, помогло вынуть шнур;
+  причина не найдена.
+- **«Сколько ядер включено» на Ryzen 1000 и 2000 стало серым** (T2.2). Так бывает, когда после неудачного разгона прошивка
+  сама вернула заводские значения. Исправлено для следующей версии.
+- **Первый запуск с неподходящей памятью: потом нет ни изображения, ни сигналов** (одно сообщение: Ryzen 3 2200G, T2.2).
+  Первый запуск завис с одной из планок, и компьютер замолчал даже без памяти; батарейка не помогла. Помогло записать
+  Z3NOVO программатором ещё раз и включить с другой планкой.
 - **«Какие системы загружать» однажды само сменилось на «Только старые»** (одно сообщение): после сохранения «Только
   UEFI» и перезагрузки пункт показал «Только старые», со второго раза значение сохранилось. Ни прошивка, ни меню этот
   пункт сами не меняют, причина пока не найдена. Если у вас так — сразу сделайте отчёт F11 и пришлите его.
@@ -77,8 +106,9 @@
   падает с синим экраном; с «Авто» всё работает. Оставьте «Авто» (Классика → Процессор → «Точное управление
   частотой»). Вопреки описанию T2.0, с «Авто» драйвер amd-pstate в Linux на этом процессоре пока не запускается:
   частотой управляет acpi-cpufreq, буст работает как обычно.
-- **Автор проверяет Z3NOVO только на своей плате AM4P2MS ревизии 1.1 с Ryzen 3 2200G.** Что тестеры проверили
-  на других процессорах — в [списке проверенного](TESTED.md). Другие ревизии платы ещё никто не проверял.
+- **Перед выпуском каждая версия проверяется только с Ryzen 3 2200G** на плате AM4P2MS ревизии 1.1; T2.2 после выпуска
+  проверили ещё с Ryzen 7 2700 и Ryzen 5 5600. Что проверено на других процессорах — в [списке проверенного](TESTED.md).
+  О проверке на других ревизиях платы сообщений нет.
 - **Не всякая память заводится на этой плате.** Одноранговый модуль 16 ГБ на чипах 16 Гбит (AMD R7 16G DDR4-2666, чипы
   Nanya) не стартует на ней ни с одной прошивкой, включая родную Lenovo: писки и перезагрузка по кругу. Не помогает и
   пониженная частота (2133, 2T). На платах Intel тот же модуль работает. Обычные модули (на чипах 8 Гбит) работают.
@@ -137,22 +167,24 @@
 - **Режим памяти «Авто» и планки разной скорости.** «Авто» могло выставить скорость быстрой планки, и медленная работала
   выше своей паспортной скорости. В T2.0 частота — по более медленной планке (на плате автора ещё не проверено).
 - **Ручная частота памяти: лишняя перезагрузка перед каждым запуском системы.** В T2.0 компьютер перезапускается сам
-  только один раз — сразу после сохранения новых настроек памяти или после обновления прошивки (на плате автора ещё не
-  проверено).
-- **Меню загрузки F9: диск (например, Windows Boot Manager) запускался через перезагрузку.** В T2.0 — сразу (на плате автора ещё не проверено).
+  только один раз — сразу после сохранения новых настроек памяти или после обновления прошивки (подтверждено на Ryzen 5
+  5600 с памятью на 3600). На одном компьютере с Ryzen 5 PRO 4650G и двумя разными планками лишние перезапуски бывали и на
+  T2.1, причина не найдена.
+- **Меню загрузки F9: диск (например, Windows Boot Manager) запускался через перезагрузку.** В T2.0 — сразу (подтверждено
+  на Ryzen 3 2200G).
 - **Linux писал при загрузке `irq 7: nobody cared`** (безвредно). В T2.0 неиспользуемый контроллер GPIO снова скрыт.
 - **Разгон процессора и графики был закрыт.** В T2.0 он открыт вместе с защитой от неудачного разгона
   ([пределы](LIMITS.md#6-разгон-процессора)).
 - **Настройки иногда переставали сохраняться** (окно «Сохранено не всё» при каждом сохранении, часть изменений не
-  записывалась), а включённая безопасная загрузка не сохранялась вовсе. Исправлено в T2.0 (на плате автора ещё не
-  проверено).
+  записывалась), а включённая безопасная загрузка не сохранялась вовсе. Исправлено в T2.0 (безопасная загрузка —
+  подтверждено на Ryzen 7 2700 с T2.2).
 - **Пустая вкладка «Питание»** при очень раннем нажатии Del. Исправлено в T2.0 (на плате автора не воспроизводится,
   поэтому не проверено).
 - **Ryzen без встроенной графики без видеокарты перезагружался по кругу**, если загрузиться было не с чего. Исправлено в
   T2.0 (на плате автора ещё не проверено).
 - **Экран BIOS в текстовой консоли DASH не работал.** В T2.0 Del и F9 в консоли открывают наше меню текстом.
 - **DASH после выдёргивания шнура не включал компьютер** и иногда замолкал до выдёргивания шнура. Исправлено в T2.0
-  (оговорки — в пункте «DASH после пропадания питания» выше).
+  (оговорки — в пунктах «DASH после пропадания питания» и «DASH может замолчать после сна» выше).
 
 ## Исправлено раньше
 
@@ -188,7 +220,8 @@
   Lenovo has them), and with a passive adapter the AMD driver caps the refresh rate at the adapter's rated limit: for
   1440p usually 60–75 Hz. For 144 Hz use a DP→DP cable (if the monitor has a DisplayPort input) or an active DP 1.4 →
   HDMI 2.0 adapter. In T2.0 the second socket can be switched to "HDMI" (Classic → Devices → "Second DisplayPort
-  socket"); this has not been tested on the author's board yet. The first socket stays DisplayPort.
+  socket"). On a Ryzen 5 PRO 5655G (T2.2) this was tested with a passive cable and a TV: 4K 60 Hz works, HDR at 4K 30 Hz.
+  Nobody has tried more than 60 Hz in this mode yet. The first socket stays DisplayPort.
 - **Windows may ask to be activated again.** The new BIOS gives the computer a different name and does not carry the
   Windows key Lenovo put in its BIOS. From T2.0 the name changes once more (see the next item), so Windows may ask to
   confirm activation after updating from T1.x too. Windows 11: Settings → System → Activation → Troubleshoot → "I changed
@@ -222,6 +255,8 @@
   those seconds, the computer may turn itself off: press the button again. With Auto power-on at As it was, a computer
   that was off when the power went cannot be turned on over DASH until it has been turned on once with the button or over
   the network (Wake-on-LAN).
+- **DASH may go silent after sleep** (seen once: Ryzen 3 2200G, Linux, two sleeps in a row and a restart). The computer
+  itself works, only DASH does not answer. Shutting down and unplugging the cord for 30 seconds helps.
 - **The battery clears more than it seems.** Taking the battery out (or changing the processor) makes the firmware reset
   every BIOS setting, and the Windows and Linux entries in the boot menu disappear. From T2.2 Z3NOVO's factory values
   come in from the next start: CSM off, "Both graphics at once" Auto; Windows or Linux installed in MBR mode then do not
@@ -236,9 +271,35 @@
   the picture at power-on, and the card's monitor stays blank until Windows starts: the CSM safety net does not fire,
   because the built-in graphics have a UEFI driver. Turn CSM on (Classic → Boot → "Legacy system support") or plug the
   monitor into a socket on the board.
+- **An old card without a UEFI driver and a Ryzen without built-in graphics** (one report: Ryzen 3 1200 and Radeon HD 4650,
+  T2.2). After a settings reset or a processor change there are 8 short beeps at every power-on, the BIOS menu is not
+  visible, and the picture appears only at the Windows sign-in: the firmware turns CSM on for such a card but turns it off
+  again at the next start. Fixed for the next version. Until then a card with a UEFI driver is needed.
+- **Resizable BAR and a Radeon RX 6400: the card stopped giving a picture** (one report: Ryzen 7 5700X, T2.2). It worked for
+  two days, then after a shutdown and a start there was no picture, and Windows showed code 12 on the card. With Resizable
+  BAR off the card works. The cause has not been found yet. If the BIOS menu is not visible, another graphics card lets you
+  turn Resizable BAR off.
 - **`shutdown /r /fw` fails with error 203 the first time.** The Windows command "restart into the BIOS settings" may
   end with error 203 the first time. The computer still opens our menu at the next restart, and from then on the command
   works at once. The fix is in the next version.
+- **Windows asks to set the PIN again** (two reports; a detailed log comes from a Ryzen 7 2700, T2.2). After installing
+  Z3NOVO Secure Boot is off, and the keys in the TPM may be erased, so Windows no longer accepts the PIN. Before
+  installing, recall your account password: it lets you sign in and set the PIN again. If it keeps happening, turn Windows
+  Fast Startup off (Control Panel → Power Options → "Choose what the power buttons do") or open the BIOS menu only through
+  Restart: in that log the TPM errors came only after Fast Startup, never after ordinary sleep.
+- **Linux and the NVIDIA driver: the computer may not wake up** (Ryzen 5 5600, GeForce GTX 1050 Ti, Zorin OS 18, driver
+  580, T2.2). In a Wayland session the screen went black before the sleep even began; in an Xorg session short sleeps
+  worked, but after almost 10 hours the system hung on waking. With the nouveau driver the computer slept for 8 hours and
+  woke up. It looks like the NVIDIA driver, but that has not been proved yet.
+- **Athlon 3000G, Athlon PRO 300GE and Ryzen 3 3200G: sometimes an extra restart during a restart.** The screen stays black
+  for a second or two longer, then the computer starts as usual. AMD's code does this and it is harmless; the F11 report
+  lists such a start as one that did not reach the OS. One computer with an Athlon 3000G (T2.2) once hung on a restart, and
+  pulling the cord helped; the cause has not been found.
+- **"Active cores" is greyed out on the Ryzen 1000 and 2000** (T2.2). It happens after the firmware has put the factory
+  values back by itself following a failed overclock. Fixed for the next version.
+- **First start with memory that does not suit: then neither picture nor beeps** (one report: Ryzen 3 2200G, T2.2). The
+  first start hung with one of the sticks, and the computer went silent even without memory; the battery did not help.
+  Writing Z3NOVO with the programmer once more and starting with another stick did.
 - **"Which systems to boot" once changed to Legacy only by itself** (one report): after saving UEFI only and restarting,
   the item showed Legacy only; the second time the value stayed. Neither the firmware nor the menu changes this item by
   itself, and the cause has not been found yet. If it happens to you, make an F11 report right away and send it.
@@ -250,9 +311,9 @@
   up), and Windows crashes with a blue screen; with "Auto" everything works. Leave it at "Auto" (Classic → Processor →
   "Fine clock control"). Contrary to the T2.0 notes, with "Auto" the Linux amd-pstate driver does not start on this
   processor yet: acpi-cpufreq drives the clocks, and boost works as usual.
-- **The author tests Z3NOVO only on the author's own AM4P2MS revision 1.1 board with a Ryzen 3 2200G.** What
-  testers have checked on other processors is in [the tested list](TESTED.md). Nobody has tried other board revisions
-  yet.
+- **Before release every version is tested only with a Ryzen 3 2200G** on an AM4P2MS revision 1.1 board; T2.2 was also
+  tested after its release with a Ryzen 7 2700 and a Ryzen 5 5600. What has been checked on other processors is in
+  [the tested list](TESTED.md). There are no reports about other board revisions.
 - **Not every memory stick starts on this board.** A single-rank 16 GB stick built on 16 Gbit chips (AMD R7 16G
   DDR4-2666, Nanya chips) does not start on it with any firmware, Lenovo's own included: beeps and a restart in a loop.
   A lower speed (2133, 2T) does not help either. The same stick works on Intel boards. Ordinary sticks (on 8 Gbit chips)
@@ -311,21 +372,23 @@
 - **Memory mode Auto with sticks of different speeds.** Auto could set the faster stick's speed, and the slower one then
   ran above its rated speed. In T2.0 the speed follows the slower stick (not yet tested on the author's board).
 - **Manual memory speed: an extra restart before every start of the system.** In T2.0 the computer restarts by itself
-  only once, right after you save new memory settings or after a firmware update (not yet tested on the author's board).
-- **F9 boot menu: a disk (Windows Boot Manager, for example) started through a restart.** In T2.0 it starts at once (not yet tested on the author's
-  board).
+  only once, right after you save new memory settings or after a firmware update (confirmed on a Ryzen 5 5600 with memory at
+  3600). One computer with a Ryzen 5 PRO 4650G and two different sticks still had extra restarts on T2.1; the cause has not
+  been found.
+- **F9 boot menu: a disk (Windows Boot Manager, for example) started through a restart.** In T2.0 it starts at once
+  (confirmed on the Ryzen 3 2200G).
 - **Linux printed `irq 7: nobody cared` at boot** (harmless). In T2.0 the unused GPIO controller is hidden again.
 - **Processor and graphics overclocking was closed.** In T2.0 it is open together with the protection against a failed
   overclock ([limits](LIMITS.md#6-processor-overclocking)).
 - **Settings sometimes stopped being saved** ("Not everything was saved" at every save, some changes never written), and
-  Secure Boot turned on was not saved at all. Fixed in T2.0 (not yet tested on the author's board).
+  Secure Boot turned on was not saved at all. Fixed in T2.0 (Secure Boot: confirmed on a Ryzen 7 2700 with T2.2).
 - **An empty Power tab** after a very early Del. Fixed in T2.0 (it does not happen on the author's board, so it has not
   been tested).
 - **A Ryzen without built-in graphics and no graphics card restarted in a loop** when there was nothing to boot. Fixed in
   T2.0 (not yet tested on the author's board).
 - **The BIOS screen in the DASH text console did not work.** In T2.0 Del and F9 in the console open our menu as text.
 - **DASH did not turn the computer on after the power cord was out**, and sometimes went silent until the cord was
-  pulled. Fixed in T2.0 (caveats: the "DASH after a power cut" item above).
+  pulled. Fixed in T2.0 (caveats: the "DASH after a power cut" and "DASH may go silent after sleep" items above).
 
 ## Fixed earlier
 
